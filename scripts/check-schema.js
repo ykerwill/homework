@@ -35,8 +35,18 @@ function checkSchema(db) {
     }
 
     if (sql("SELECT DATABASE()").fetchOne()[0] !== "core_banking" || !emptyTables()) {
-        throw new Error("Use an empty core_banking schema with V1 applied.");
+        throw new Error("Use an empty core_banking schema migrated through V2.");
     }
+
+    assertTrue(Number(sql("SELECT COUNT(*) FROM information_schema.columns " +
+        "WHERE table_schema=DATABASE() AND table_name='transaction_detail' " +
+        "AND column_name='id' AND data_type='bigint' AND column_key='PRI' " +
+        "AND extra='auto_increment'").fetchOne()[0]) === 1, "auto-increment BIGINT primary key");
+    assertTrue(Number(sql("SELECT COUNT(*) FROM information_schema.statistics " +
+        "WHERE table_schema=DATABASE() AND table_name='transaction_detail' " +
+        "AND index_name='uk_transaction_id' AND non_unique=0 " +
+        "AND column_name='transaction_id' AND sub_part IS NULL").fetchOne()[0]) === 1,
+        "unique index on the caller's transaction ID");
 
     const account = "INSERT INTO account_balance " +
         "(account_no,currency_code,account_status,balance_amount,updated_datetime) " +
@@ -72,6 +82,8 @@ function checkSchema(db) {
         sql(transfer, failed);
         assertTrue(Number(sql("SELECT COUNT(*) FROM transaction_detail").fetchOne()[0]) === 3,
             "case-sensitive ID and rejection for missing account");
+        assertTrue(Number(sql("SELECT COUNT(DISTINCT id) FROM transaction_detail WHERE id > 0")
+            .fetchOne()[0]) === 3, "distinct generated keys for successful and failed transfers");
         assertTrue(Number(sql("SELECT COUNT(*) FROM transaction_detail WHERE transaction_id='TX-1' " +
             "AND MICROSECOND(posting_datetime)=126789 AND transaction_note='转账测试'").fetchOne()[0]) === 1,
             "microseconds and UTF-8");
