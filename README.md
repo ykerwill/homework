@@ -9,7 +9,7 @@
 
 ## 数据模型
 
-目标版本为 MySQL 8.4 LTS，存储引擎为 InnoDB。两张表共用一个写入事务。V1 只创建表，数据库由部署环境指定。
+本地数据库名为 `core_banking`，目标版本为 MySQL 8.4 LTS，存储引擎为 InnoDB。两张表共用一个写入事务。V1 只创建表，数据库由部署环境指定。
 
 | 表 | 主键与访问路径 | 数据约束 |
 | --- | --- | --- |
@@ -45,15 +45,15 @@ mysql -h localhost -P 3306 -u YOUR_USER -p --default-character-set=utf8mb4
 在 MySQL 客户端逐条执行。若同名库已存在则先核实用途，避免重复初始化。
 
 ```sql
-CREATE DATABASE homework_ddl_check CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin;
-USE homework_ddl_check;
+CREATE DATABASE core_banking CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin;
+USE core_banking;
 SOURCE src/main/resources/db/migration/V1__create_account_balance_and_transaction_detail.sql
 ```
 
 退出客户端后运行 [约束检查](scripts/check-schema.js)。脚本只接受指定的两表空库，所有演示数据均在事务内回滚。已初始化的空库可以直接重复执行该命令。
 
 ```sh
-mysqlsh --mysql --js -h localhost -P 3306 -u YOUR_USER --schema=homework_ddl_check --save-passwords=never -p --file=scripts/check-schema.js
+mysqlsh --mysql --js -h localhost -P 3306 -u YOUR_USER --schema=core_banking --save-passwords=never -p --file=scripts/check-schema.js
 ```
 
 上述流程仅验证 SQL，不登记 Flyway 版本。应用环境应使用独立的空库，由 Flyway 从 V1 开始管理迁移。仓库内的 PNG 为原题与早期讨论资料，当前事务顺序以 PRD 第 3.2 节为准。

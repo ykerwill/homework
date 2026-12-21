@@ -34,8 +34,8 @@ function checkSchema(db) {
             "(SELECT COUNT(*) FROM transaction_detail)").fetchOne()[0]) === 0;
     }
 
-    if (sql("SELECT DATABASE()").fetchOne()[0] !== "homework_ddl_check" || !emptyTables()) {
-        throw new Error("Use an empty homework_ddl_check schema with V1 applied.");
+    if (sql("SELECT DATABASE()").fetchOne()[0] !== "core_banking" || !emptyTables()) {
+        throw new Error("Use an empty core_banking schema with V1 applied.");
     }
 
     const account = "INSERT INTO account_balance " +
