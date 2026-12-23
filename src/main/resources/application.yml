@@ -1,0 +1,76 @@
+server:
+  address: 127.0.0.1
+
+spring:
+  application:
+    name: transaction-service
+  threads:
+    virtual:
+      enabled: true
+  data:
+    redis:
+      connect-timeout: 300ms
+      timeout: 150ms
+      repositories:
+        enabled: false
+  datasource:
+    url: jdbc:mysql://localhost:3306/core_banking
+    hikari:
+      maximum-pool-size: 15
+      minimum-idle: 2
+      connection-timeout: 3000
+      validation-timeout: 1000
+      initialization-fail-timeout: 10000
+      connection-init-sql: "SET time_zone = '+00:00', SESSION innodb_lock_wait_timeout = 1"
+      data-source-properties:
+        connectionTimeZone: UTC
+        connectTimeout: 2000
+        socketTimeout: 3000
+  flyway:
+    baseline-on-migrate: false
+    clean-disabled: true
+  jackson:
+    property-naming-strategy: SNAKE_CASE
+
+logging:
+  level:
+    root: INFO
+    com.abcbank.transaction.mapper: INFO
+  pattern:
+    console: "%d{HH:mm:ss.SSS} %5p [requestId=%X{requestId:--} transactionId=%X{transactionId:--}] %logger{36} : %msg%n"
+
+transaction:
+  transfer:
+    timeout-seconds: 3
+    retry:
+      max-attempts: 3
+      initial-delay: 20ms
+      jitter: 10ms
+      timeout: 4s
+  cache:
+    ttl: 5s
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.abcbank.transaction.entity
+  type-handlers-package: com.abcbank.transaction.mapper.type
+  configuration:
+    map-underscore-to-camel-case: true
+    cache-enabled: false
+    local-cache-scope: STATEMENT
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus
+  endpoint:
+    health:
+      show-details: never
+      probes:
+        enabled: true
+      group:
+        liveness:
+          include: livenessState
+        readiness:
+          include: readinessState,db

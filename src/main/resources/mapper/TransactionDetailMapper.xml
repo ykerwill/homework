@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.abcbank.transaction.mapper.TransactionDetailMapper">
+
+    <sql id="detailColumns">
+        transaction_id, transaction_type_code, channel_code,
+        source_account_no, destination_account_no, currency_code,
+        transaction_amount, transaction_note, transaction_datetime,
+        posting_datetime, transaction_status, status_code
+    </sql>
+
+    <select id="findByTransactionId" resultType="transaction_detail">
+        SELECT <include refid="detailColumns"/>
+        FROM transaction_detail
+        WHERE transaction_id = #{transactionId}
+    </select>
+
+    <insert id="insertDetail" parameterType="transaction_detail">
+        INSERT INTO transaction_detail (<include refid="detailColumns"/>)
+        VALUES (
+            #{transactionId}, #{transactionTypeCode}, #{channelCode},
+            #{sourceAccountNo}, #{destinationAccountNo}, #{currencyCode},
+            #{transactionAmount,jdbcType=DECIMAL}, #{transactionNote,jdbcType=VARCHAR}, #{transactionDatetime},
+            #{postingDatetime,jdbcType=TIMESTAMP}, #{transactionStatus}, #{statusCode,jdbcType=VARCHAR}
+        )
+    </insert>
+</mapper>

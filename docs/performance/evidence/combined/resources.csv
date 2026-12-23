@@ -1,0 +1,13 @@
+group,utc,pod,cpu,memory
+perf-combined,2026-12-23T10:18:48.5449519Z,perf-combined,1001m,68Mi
+perf-combined,2026-12-23T10:18:48.5449519Z,performance-console-6f75995d44-mg87w,1m,96Mi
+perf-combined,2026-12-23T10:18:48.5449519Z,transaction-service-5948c47df5-cfsrh,6m,196Mi
+perf-combined,2026-12-23T10:18:48.5449519Z,transaction-service-5948c47df5-vjz5j,4m,194Mi
+perf-combined,2026-12-23T10:19:18.2334324Z,perf-combined,991m,180Mi
+perf-combined,2026-12-23T10:19:18.2334324Z,performance-console-6f75995d44-mg87w,1m,96Mi
+perf-combined,2026-12-23T10:19:18.2334324Z,transaction-service-5948c47df5-cfsrh,1943m,302Mi
+perf-combined,2026-12-23T10:19:18.2334324Z,transaction-service-5948c47df5-vjz5j,1922m,297Mi
+perf-combined,2026-12-23T10:19:47.8802614Z,perf-combined,470m,204Mi
+perf-combined,2026-12-23T10:19:47.8802614Z,performance-console-6f75995d44-mg87w,1m,96Mi
+perf-combined,2026-12-23T10:19:47.8802614Z,transaction-service-5948c47df5-cfsrh,1125m,311Mi
+perf-combined,2026-12-23T10:19:47.8802614Z,transaction-service-5948c47df5-vjz5j,832m,292Mi

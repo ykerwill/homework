@@ -1,0 +1,7 @@
+2026-12-23T09:56:29.656335112Z START retry PT9b3a84435e794774-
+2026-12-23T09:56:31.579546599Z TRANSIENT_LOCK retries=1 response=0000
+2026-12-23T09:56:35.119602210Z EXHAUSTED retries=2 response=9001 beforeRetryRows=0 balancesUnchanged=true resubmit=0000
+2026-12-23T09:56:35.564349364Z CLIENT_TIMEOUT deadlineMs=250 committedBeforeReplay=1 identicalReceipt=true changedAmount=1003
+2026-12-23T09:56:35.636613424Z CONCURRENT replicas=2 requests=16 identicalReceipts=16 posted=1
+2026-12-23T09:56:35.706676596Z AUDIT {"opening":"640000.00","closing":"640000.00","difference":"0.00","posted":4,"rejected":0,"unresolved":0,"invalidDetails":0,"mismatches":0,"negatives":0,"passed":true}
+2026-12-23T09:56:35.721213250Z PASS retry

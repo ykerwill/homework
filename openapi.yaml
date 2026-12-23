@@ -1,0 +1,351 @@
+openapi: 3.0.3
+info:
+  title: Real-time account balance service
+  version: 0.4.0
+  description: Same-bank CNY transfers for synthetic accounts on an isolated network. Check status_code on every HTTP 200 response. Amounts are decimal strings. Timestamps use UTC. Retry with the original transaction ID and instruction.
+servers:
+  - url: /api/v1
+paths:
+  /transfers:
+    post:
+      operationId: transfer
+      summary: Submit or replay a transfer
+      parameters:
+        - $ref: '#/components/parameters/RequestId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TransferRequest'
+      responses:
+        '200':
+          description: The original receipt or a recorded business rejection.
+          headers:
+            X-Request-Id:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/TransferReceipt'
+                  - $ref: '#/components/schemas/TransferRejection'
+        '400':
+          $ref: '#/components/responses/Error400'
+        '409':
+          $ref: '#/components/responses/Error409'
+        '415':
+          $ref: '#/components/responses/Error415'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+  /transfers/{transactionId}:
+    get:
+      operationId: getReceipt
+      summary: Look up a transfer by transaction ID
+      parameters:
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/TransactionId'
+      responses:
+        '200':
+          description: The original receipt or a recorded business rejection.
+          headers:
+            X-Request-Id:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/TransferReceipt'
+                  - $ref: '#/components/schemas/TransferRejection'
+        '400':
+          $ref: '#/components/responses/Error400'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+  /accounts/{accountNo}/balance:
+    get:
+      operationId: getBalance
+      summary: Read the current balance from the primary
+      parameters:
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/AccountNo'
+      responses:
+        '200':
+          description: The current balance or an account error.
+          headers:
+            X-Request-Id:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/BalanceResponse'
+                  - $ref: '#/components/schemas/AccountUnavailable'
+        '400':
+          $ref: '#/components/responses/Error400'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+  /accounts/{accountNo}/summary:
+    get:
+      operationId: getAccountSummary
+      summary: Read an account summary
+      parameters:
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/AccountNo'
+      responses:
+        '200':
+          description: Account details and balance, potentially served from Redis, or an account error.
+          headers:
+            X-Request-Id:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/AccountSummary'
+                  - $ref: '#/components/schemas/AccountUnavailable'
+        '400':
+          $ref: '#/components/responses/Error400'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+components:
+  headers:
+    RequestId:
+      description: Correlation ID for this HTTP request.
+      schema:
+        type: string
+        maxLength: 64
+  parameters:
+    RequestId:
+      name: X-Request-Id
+      in: header
+      description: Optional correlation ID. The server generates a replacement if omitted or invalid.
+      schema:
+        type: string
+        pattern: '^[!-~]{1,64}$'
+    AccountNo:
+      name: accountNo
+      in: path
+      required: true
+      schema:
+        $ref: '#/components/schemas/AccountNo'
+    TransactionId:
+      name: transactionId
+      in: path
+      required: true
+      schema:
+        $ref: '#/components/schemas/TransactionId'
+  schemas:
+    AccountNo:
+      type: string
+      pattern: '^[A-Za-z0-9_-]+$'
+      minLength: 1
+      maxLength: 32
+      example: A001
+    TransactionId:
+      type: string
+      pattern: '^[A-Za-z0-9_-]+$'
+      minLength: 1
+      maxLength: 64
+      example: TX-0001
+    TransferRequest:
+      type: object
+      additionalProperties: false
+      required: [transaction_id, source_account_no, destination_account_no, currency_code, transaction_amount]
+      properties:
+        transaction_id:
+          $ref: '#/components/schemas/TransactionId'
+        source_account_no:
+          $ref: '#/components/schemas/AccountNo'
+        destination_account_no:
+          type: string
+          minLength: 1
+          maxLength: 32
+          pattern: '^[A-Za-z0-9_-]+$'
+          description: Must differ from source_account_no.
+          example: B001
+        currency_code:
+          type: string
+          pattern: '^[A-Z]{3}$'
+          description: Only CNY can post. Other three-letter uppercase codes produce a currency rejection for eligible accounts.
+          example: CNY
+        transaction_amount:
+          type: string
+          description: Positive decimal amount in CNY. Zero is invalid.
+          pattern: '^[0-9]{1,17}([.][0-9]{1,2})?$'
+          example: '12.50'
+        transaction_note:
+          type: string
+          nullable: true
+          description: At most 140 Unicode code points after trimming. Blank notes become null. Control characters and unpaired surrogates are invalid.
+          example: June rent
+    TransferReceipt:
+      type: object
+      additionalProperties: false
+      required: [status_code, transaction_id, transaction_status, transaction_datetime, posting_datetime]
+      properties:
+        status_code:
+          type: string
+          enum: ['0000']
+        transaction_id:
+          $ref: '#/components/schemas/TransactionId'
+        transaction_status:
+          type: string
+          enum: [SUCCESS]
+        transaction_datetime:
+          type: string
+          format: date-time
+          example: '2026-01-01T10:00:00.123456Z'
+        posting_datetime:
+          type: string
+          format: date-time
+          example: '2026-01-01T10:00:00.126789Z'
+    BalanceAmount:
+      type: string
+      pattern: '^[0-9]{1,17}[.][0-9]{2}$'
+      example: '87.50'
+    BalanceResponse:
+      type: object
+      additionalProperties: false
+      required: [status_code, account_no, balance_amount]
+      properties:
+        status_code:
+          type: string
+          enum: ['0000']
+        account_no:
+          $ref: '#/components/schemas/AccountNo'
+        balance_amount:
+          $ref: '#/components/schemas/BalanceAmount'
+    AccountSummary:
+      type: object
+      additionalProperties: false
+      required: [status_code, account_no, balance_amount, currency_code, account_status, updated_datetime]
+      properties:
+        status_code:
+          type: string
+          enum: ['0000']
+        account_no:
+          $ref: '#/components/schemas/AccountNo'
+        balance_amount:
+          $ref: '#/components/schemas/BalanceAmount'
+        currency_code:
+          type: string
+          enum: [CNY]
+        account_status:
+          type: string
+          enum: [ACTIVE, FROZEN, CLOSED]
+        updated_datetime:
+          type: string
+          format: date-time
+          example: '2026-01-01T10:00:00.126789Z'
+    TransferRejection:
+      type: object
+      description: 2001 account unavailable, 2002 insufficient funds, 2003 currency mismatch, 2004 destination balance limit exceeded.
+      required: [status_code]
+      additionalProperties: false
+      properties:
+        status_code:
+          type: string
+          enum: ['2001', '2002', '2003', '2004']
+    AccountUnavailable:
+      type: object
+      description: 2001 account unavailable or 2003 unsupported account currency.
+      required: [status_code]
+      additionalProperties: false
+      properties:
+        status_code:
+          type: string
+          enum: ['2001', '2003']
+  responses:
+    Error400:
+      description: Malformed request or invalid parameter.
+      headers:
+        X-Request-Id:
+          $ref: '#/components/headers/RequestId'
+      content:
+        application/json:
+          schema:
+            type: object
+            additionalProperties: false
+            required: [status_code]
+            properties:
+              status_code:
+                type: string
+                enum: ['1001']
+          example:
+            status_code: '1001'
+    Error409:
+      description: The transaction ID is already associated with a different instruction.
+      headers:
+        X-Request-Id:
+          $ref: '#/components/headers/RequestId'
+      content:
+        application/json:
+          schema:
+            type: object
+            additionalProperties: false
+            required: [status_code]
+            properties:
+              status_code:
+                type: string
+                enum: ['1003']
+          example:
+            status_code: '1003'
+    Error415:
+      description: Send the request body as application/json.
+      headers:
+        X-Request-Id:
+          $ref: '#/components/headers/RequestId'
+      content:
+        application/json:
+          schema:
+            type: object
+            additionalProperties: false
+            required: [status_code]
+            properties:
+              status_code:
+                type: string
+                enum: ['1001']
+          example:
+            status_code: '1001'
+    Error500:
+      description: Internal error. Check the original transaction ID after submission.
+      headers:
+        X-Request-Id:
+          $ref: '#/components/headers/RequestId'
+      content:
+        application/json:
+          schema:
+            type: object
+            additionalProperties: false
+            required: [status_code]
+            properties:
+              status_code:
+                type: string
+                enum: ['9999']
+          example:
+            status_code: '9999'
+    Error503:
+      description: 9001 temporarily unavailable or 9002 outcome unknown. Keep the same transaction ID when retrying.
+      headers:
+        X-Request-Id:
+          $ref: '#/components/headers/RequestId'
+      content:
+        application/json:
+          schema:
+            type: object
+            additionalProperties: false
+            required: [status_code]
+            properties:
+              status_code:
+                type: string
+                enum: ['9001', '9002']
+          example:
+            status_code: '9001'

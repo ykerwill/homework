@@ -1,0 +1,16 @@
+[
+  {
+    "role": "target",
+    "restarts": 1,
+    "start": "2026-12-23T12:57:12Z",
+    "ready": "2026-12-23T12:57:19Z",
+    "status": "True"
+  },
+  {
+    "role": "survivor",
+    "restarts": 0,
+    "start": "2026-12-23T12:32:17Z",
+    "ready": "2026-12-23T12:32:27Z",
+    "status": "True"
+  }
+]

@@ -1,0 +1,4 @@
+name,endpoint,requests,p50,p95,p99
+endurance,balance,44999,0.723,1.132,1.698
+endurance,summary,45000,1.195,1.873,6.839
+endurance,transfer,89999,4.275,5.175,19.599

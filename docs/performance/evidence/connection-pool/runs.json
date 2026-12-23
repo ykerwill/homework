@@ -1,0 +1,1298 @@
+[
+  {
+    "end": "2026-12-23T08:43:16.517161655Z",
+    "run": {
+      "phase": "complete",
+      "batch": "PT7b10a18b44894d13-",
+      "message": "",
+      "done": true,
+      "plan": {
+        "scenario": "transfer",
+        "users": 32,
+        "seconds": 45,
+        "warmup": 45,
+        "ramp": 0,
+        "sleepMs": 0,
+        "rate": 0,
+        "accounts": 10000,
+        "opening": 100000,
+        "amount": 1,
+        "hot": 0,
+        "repeats": 0,
+        "seed": 42
+      },
+      "stats": {
+        "elapsed": 45.010468058,
+        "requests": 143484,
+        "posted": 143484,
+        "reads": 0,
+        "replays": 0,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 0,
+        "rps": 3187.7917780172397,
+        "tps": 3187.7917780172397,
+        "average": 10.022409711187311,
+        "p50": 7.607,
+        "p95": 24.495,
+        "p99": 29.007,
+        "max": 116.735,
+        "late": 0,
+        "busy": 0,
+        "endpoints": {
+          "transfer": {
+            "requests": 143484,
+            "p50": 7.607,
+            "p95": 24.495,
+            "p99": 29.007
+          }
+        },
+        "scheduled": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "dispatch": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "audit": {
+        "opening": "1000000000.00",
+        "closing": "1000000000.00",
+        "difference": "0.00",
+        "posted": 143484,
+        "rejected": 0,
+        "unresolved": 0,
+        "invalidDetails": 0,
+        "mismatches": 0,
+        "negatives": 0,
+        "passed": true
+      }
+    },
+    "name": "pool-10-32-42",
+    "start": "2026-12-23T08:41:43.295462376Z",
+    "measuredAt": "2026-12-23T08:42:30.503173267Z"
+  },
+  {
+    "end": "2026-12-23T08:45:48.448451685Z",
+    "run": {
+      "phase": "complete",
+      "batch": "PT40d2ee866e1c43cc-",
+      "message": "",
+      "done": true,
+      "plan": {
+        "scenario": "transfer",
+        "users": 128,
+        "seconds": 45,
+        "warmup": 45,
+        "ramp": 0,
+        "sleepMs": 0,
+        "rate": 0,
+        "accounts": 10000,
+        "opening": 100000,
+        "amount": 1,
+        "hot": 0,
+        "repeats": 0,
+        "seed": 42
+      },
+      "stats": {
+        "elapsed": 45.052109913,
+        "requests": 140048,
+        "posted": 140048,
+        "reads": 0,
+        "replays": 0,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 0,
+        "rps": 3108.578050405326,
+        "tps": 3108.578050405326,
+        "average": 41.13537718496515,
+        "p50": 22.159,
+        "p95": 90.239,
+        "p99": 140.799,
+        "max": 403.455,
+        "late": 0,
+        "busy": 0,
+        "endpoints": {
+          "transfer": {
+            "requests": 140048,
+            "p50": 22.159,
+            "p95": 90.239,
+            "p99": 140.799
+          }
+        },
+        "scheduled": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "dispatch": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "audit": {
+        "opening": "1000000000.00",
+        "closing": "1000000000.00",
+        "difference": "0.00",
+        "posted": 140048,
+        "rejected": 0,
+        "unresolved": 0,
+        "invalidDetails": 0,
+        "mismatches": 0,
+        "negatives": 0,
+        "passed": true
+      }
+    },
+    "name": "pool-10-128-42",
+    "start": "2026-12-23T08:44:16.572217248Z",
+    "measuredAt": "2026-12-23T08:45:02.694072258Z"
+  },
+  {
+    "end": "2026-12-23T08:48:20.298045769Z",
+    "run": {
+      "phase": "complete",
+      "batch": "PT900773034c07446e-",
+      "message": "",
+      "done": true,
+      "plan": {
+        "scenario": "transfer",
+        "users": 128,
+        "seconds": 45,
+        "warmup": 45,
+        "ramp": 0,
+        "sleepMs": 0,
+        "rate": 0,
+        "accounts": 10000,
+        "opening": 100000,
+        "amount": 1,
+        "hot": 0,
+        "repeats": 0,
+        "seed": 43
+      },
+      "stats": {
+        "elapsed": 45.050470406,
+        "requests": 140129,
+        "posted": 140129,
+        "reads": 0,
+        "replays": 0,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 0,
+        "rps": 3110.4891633126445,
+        "tps": 3110.4891633126445,
+        "average": 41.110483804208975,
+        "p50": 22.127,
+        "p95": 90.431,
+        "p99": 143.615,
+        "max": 409.087,
+        "late": 0,
+        "busy": 0,
+        "endpoints": {
+          "transfer": {
+            "requests": 140129,
+            "p50": 22.127,
+            "p95": 90.431,
+            "p99": 143.615
+          }
+        },
+        "scheduled": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "dispatch": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "audit": {
+        "opening": "1000000000.00",
+        "closing": "1000000000.00",
+        "difference": "0.00",
+        "posted": 140129,
+        "rejected": 0,
+        "unresolved": 0,
+        "invalidDetails": 0,
+        "mismatches": 0,
+        "negatives": 0,
+        "passed": true
+      }
+    },
+    "name": "pool-10-128-43",
+    "start": "2026-12-23T08:46:48.450815118Z",
+    "measuredAt": "2026-12-23T08:47:34.390650927Z"
+  },
+  {
+    "end": "2026-12-23T08:50:51.913716919Z",
+    "run": {
+      "phase": "complete",
+      "batch": "PTd79f202ade6f4f4a-",
+      "message": "",
+      "done": true,
+      "plan": {
+        "scenario": "transfer",
+        "users": 32,
+        "seconds": 45,
+        "warmup": 45,
+        "ramp": 0,
+        "sleepMs": 0,
+        "rate": 0,
+        "accounts": 10000,
+        "opening": 100000,
+        "amount": 1,
+        "hot": 0,
+        "repeats": 0,
+        "seed": 43
+      },
+      "stats": {
+        "elapsed": 45.010260701,
+        "requests": 142975,
+        "posted": 142975,
+        "reads": 0,
+        "replays": 0,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 0,
+        "rps": 3176.4979312111273,
+        "tps": 3176.4979312111273,
+        "average": 10.060591592935827,
+        "p50": 7.651,
+        "p95": 24.655,
+        "p99": 29.263,
+        "max": 210.559,
+        "late": 0,
+        "busy": 0,
+        "endpoints": {
+          "transfer": {
+            "requests": 142975,
+            "p50": 7.651,
+            "p95": 24.655,
+            "p99": 29.263
+          }
+        },
+        "scheduled": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "dispatch": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "audit": {
+        "opening": "1000000000.00",
+        "closing": "1000000000.00",
+        "difference": "0.00",
+        "posted": 142975,
+        "rejected": 0,
+        "unresolved": 0,
+        "invalidDetails": 0,
+        "mismatches": 0,
+        "negatives": 0,
+        "passed": true
+      }
+    },
+    "name": "pool-10-32-43",
+    "start": "2026-12-23T08:49:20.301586808Z",
+    "measuredAt": "2026-12-23T08:50:06.178864046Z"
+  },
+  {
+    "start": "2026-12-23T09:13:53.281142311Z",
+    "measuredAt": "2026-12-23T09:14:40.509992192Z",
+    "end": "2026-12-23T09:15:26.597243761Z",
+    "run": {
+      "phase": "complete",
+      "batch": "PTbbce8af5addc4d3d-",
+      "message": "",
+      "done": true,
+      "plan": {
+        "scenario": "transfer",
+        "users": 32,
+        "seconds": 45,
+        "warmup": 45,
+        "ramp": 0,
+        "sleepMs": 0,
+        "rate": 0,
+        "accounts": 10000,
+        "opening": 100000,
+        "amount": 1,
+        "hot": 0,
+        "repeats": 0,
+        "seed": 42
+      },
+      "stats": {
+        "elapsed": 45.028312021,
+        "requests": 153464,
+        "posted": 153464,
+        "reads": 0,
+        "replays": 0,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 0,
+        "rps": 3408.1668424174663,
+        "tps": 3408.1668424174663,
+        "average": 9.373937138351666,
+        "p50": 5.711,
+        "p95": 25.887,
+        "p99": 29.999,
+        "max": 123.327,
+        "late": 0,
+        "busy": 0,
+        "endpoints": {
+          "transfer": {
+            "requests": 153464,
+            "p50": 5.711,
+            "p95": 25.887,
+            "p99": 29.999
+          }
+        },
+        "scheduled": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "dispatch": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "audit": {
+        "opening": "1000000000.00",
+        "closing": "1000000000.00",
+        "difference": "0.00",
+        "posted": 153464,
+        "rejected": 0,
+        "unresolved": 0,
+        "invalidDetails": 0,
+        "mismatches": 0,
+        "negatives": 0,
+        "passed": true
+      }
+    },
+    "name": "pool-15-32-42"
+  },
+  {
+    "start": "2026-12-23T09:16:26.695797384Z",
+    "measuredAt": "2026-12-23T09:17:12.898756422Z",
+    "end": "2026-12-23T09:17:58.719741455Z",
+    "run": {
+      "phase": "complete",
+      "batch": "PT38b2e7c82736427e-",
+      "message": "",
+      "done": true,
+      "plan": {
+        "scenario": "transfer",
+        "users": 128,
+        "seconds": 45,
+        "warmup": 45,
+        "ramp": 0,
+        "sleepMs": 0,
+        "rate": 0,
+        "accounts": 10000,
+        "opening": 100000,
+        "amount": 1,
+        "hot": 0,
+        "repeats": 0,
+        "seed": 42
+      },
+      "stats": {
+        "elapsed": 45.049842371,
+        "requests": 158696,
+        "posted": 158696,
+        "reads": 0,
+        "replays": 0,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 0,
+        "rps": 3522.6760327613847,
+        "tps": 3522.6760327613847,
+        "average": 36.29812037480466,
+        "p50": 26.079,
+        "p95": 91.967,
+        "p99": 133.759,
+        "max": 328.703,
+        "late": 0,
+        "busy": 0,
+        "endpoints": {
+          "transfer": {
+            "requests": 158696,
+            "p50": 26.079,
+            "p95": 91.967,
+            "p99": 133.759
+          }
+        },
+        "scheduled": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "dispatch": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "audit": {
+        "opening": "1000000000.00",
+        "closing": "1000000000.00",
+        "difference": "0.00",
+        "posted": 158696,
+        "rejected": 0,
+        "unresolved": 0,
+        "invalidDetails": 0,
+        "mismatches": 0,
+        "negatives": 0,
+        "passed": true
+      }
+    },
+    "name": "pool-15-128-42"
+  },
+  {
+    "start": "2026-12-23T09:18:58.722223625Z",
+    "measuredAt": "2026-12-23T09:19:44.686411384Z",
+    "end": "2026-12-23T09:20:30.601849034Z",
+    "run": {
+      "phase": "complete",
+      "batch": "PT9ca8a5df33074692-",
+      "message": "",
+      "done": true,
+      "plan": {
+        "scenario": "transfer",
+        "users": 128,
+        "seconds": 45,
+        "warmup": 45,
+        "ramp": 0,
+        "sleepMs": 0,
+        "rate": 0,
+        "accounts": 10000,
+        "opening": 100000,
+        "amount": 1,
+        "hot": 0,
+        "repeats": 0,
+        "seed": 43
+      },
+      "stats": {
+        "elapsed": 45.03743134,
+        "requests": 153740,
+        "posted": 153740,
+        "reads": 0,
+        "replays": 0,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 0,
+        "rps": 3413.604982028711,
+        "tps": 3413.604982028711,
+        "average": 37.46474805515806,
+        "p50": 25.487,
+        "p95": 93.439,
+        "p99": 139.135,
+        "max": 359.679,
+        "late": 0,
+        "busy": 0,
+        "endpoints": {
+          "transfer": {
+            "requests": 153740,
+            "p50": 25.487,
+            "p95": 93.439,
+            "p99": 139.135
+          }
+        },
+        "scheduled": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "dispatch": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "audit": {
+        "opening": "1000000000.00",
+        "closing": "1000000000.00",
+        "difference": "0.00",
+        "posted": 153740,
+        "rejected": 0,
+        "unresolved": 0,
+        "invalidDetails": 0,
+        "mismatches": 0,
+        "negatives": 0,
+        "passed": true
+      }
+    },
+    "name": "pool-15-128-43"
+  },
+  {
+    "start": "2026-12-23T09:21:30.604991521Z",
+    "measuredAt": "2026-12-23T09:22:16.553250039Z",
+    "end": "2026-12-23T09:23:02.341942784Z",
+    "run": {
+      "phase": "complete",
+      "batch": "PT1ab0456a3e7249f0-",
+      "message": "",
+      "done": true,
+      "plan": {
+        "scenario": "transfer",
+        "users": 32,
+        "seconds": 45,
+        "warmup": 45,
+        "ramp": 0,
+        "sleepMs": 0,
+        "rate": 0,
+        "accounts": 10000,
+        "opening": 100000,
+        "amount": 1,
+        "hot": 0,
+        "repeats": 0,
+        "seed": 43
+      },
+      "stats": {
+        "elapsed": 45.010460465,
+        "requests": 154126,
+        "posted": 154126,
+        "reads": 0,
+        "replays": 0,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 0,
+        "rps": 3424.2262444715025,
+        "tps": 3424.2262444715025,
+        "average": 9.334269960941048,
+        "p50": 5.563,
+        "p95": 26.319,
+        "p99": 30.591,
+        "max": 213.375,
+        "late": 0,
+        "busy": 0,
+        "endpoints": {
+          "transfer": {
+            "requests": 154126,
+            "p50": 5.563,
+            "p95": 26.319,
+            "p99": 30.591
+          }
+        },
+        "scheduled": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "dispatch": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "audit": {
+        "opening": "1000000000.00",
+        "closing": "1000000000.00",
+        "difference": "0.00",
+        "posted": 154126,
+        "rejected": 0,
+        "unresolved": 0,
+        "invalidDetails": 0,
+        "mismatches": 0,
+        "negatives": 0,
+        "passed": true
+      }
+    },
+    "name": "pool-15-32-43"
+  },
+  {
+    "end": "2026-12-23T08:53:26.519158255Z",
+    "run": {
+      "phase": "complete",
+      "batch": "PT9d9525fadde44be6-",
+      "message": "",
+      "done": true,
+      "plan": {
+        "scenario": "transfer",
+        "users": 32,
+        "seconds": 45,
+        "warmup": 45,
+        "ramp": 0,
+        "sleepMs": 0,
+        "rate": 0,
+        "accounts": 10000,
+        "opening": 100000,
+        "amount": 1,
+        "hot": 0,
+        "repeats": 0,
+        "seed": 42
+      },
+      "stats": {
+        "elapsed": 45.064088549,
+        "requests": 154623,
+        "posted": 154623,
+        "reads": 0,
+        "replays": 0,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 0,
+        "rps": 3431.180014478096,
+        "tps": 3431.180014478096,
+        "average": 9.314659287428132,
+        "p50": 5.635,
+        "p95": 26.271,
+        "p99": 30.671,
+        "max": 209.407,
+        "late": 0,
+        "busy": 0,
+        "endpoints": {
+          "transfer": {
+            "requests": 154623,
+            "p50": 5.635,
+            "p95": 26.271,
+            "p99": 30.671
+          }
+        },
+        "scheduled": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "dispatch": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "audit": {
+        "opening": "1000000000.00",
+        "closing": "1000000000.00",
+        "difference": "0.00",
+        "posted": 154623,
+        "rejected": 0,
+        "unresolved": 0,
+        "invalidDetails": 0,
+        "mismatches": 0,
+        "negatives": 0,
+        "passed": true
+      }
+    },
+    "name": "pool-20-32-42",
+    "start": "2026-12-23T08:51:53.168676343Z",
+    "measuredAt": "2026-12-23T08:52:40.495958739Z"
+  },
+  {
+    "end": "2026-12-23T08:55:58.694718955Z",
+    "run": {
+      "phase": "complete",
+      "batch": "PTfd41d5bf60fe455d-",
+      "message": "",
+      "done": true,
+      "plan": {
+        "scenario": "transfer",
+        "users": 128,
+        "seconds": 45,
+        "warmup": 45,
+        "ramp": 0,
+        "sleepMs": 0,
+        "rate": 0,
+        "accounts": 10000,
+        "opening": 100000,
+        "amount": 1,
+        "hot": 0,
+        "repeats": 0,
+        "seed": 42
+      },
+      "stats": {
+        "elapsed": 45.049917753,
+        "requests": 163371,
+        "posted": 163371,
+        "reads": 0,
+        "replays": 0,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 0,
+        "rps": 3626.4439126333514,
+        "tps": 3626.4439126333514,
+        "average": 35.268776869823895,
+        "p50": 28.655,
+        "p95": 97.855,
+        "p99": 136.703,
+        "max": 290.047,
+        "late": 0,
+        "busy": 0,
+        "endpoints": {
+          "transfer": {
+            "requests": 163371,
+            "p50": 28.655,
+            "p95": 97.855,
+            "p99": 136.703
+          }
+        },
+        "scheduled": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "dispatch": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "audit": {
+        "opening": "1000000000.00",
+        "closing": "1000000000.00",
+        "difference": "0.00",
+        "posted": 163371,
+        "rejected": 0,
+        "unresolved": 0,
+        "invalidDetails": 0,
+        "mismatches": 0,
+        "negatives": 0,
+        "passed": true
+      }
+    },
+    "name": "pool-20-128-42",
+    "start": "2026-12-23T08:54:26.639291532Z",
+    "measuredAt": "2026-12-23T08:55:12.856922091Z"
+  },
+  {
+    "end": "2026-12-23T08:58:30.571351408Z",
+    "run": {
+      "phase": "complete",
+      "batch": "PT00c15198df0347aa-",
+      "message": "",
+      "done": true,
+      "plan": {
+        "scenario": "transfer",
+        "users": 128,
+        "seconds": 45,
+        "warmup": 45,
+        "ramp": 0,
+        "sleepMs": 0,
+        "rate": 0,
+        "accounts": 10000,
+        "opening": 100000,
+        "amount": 1,
+        "hot": 0,
+        "repeats": 0,
+        "seed": 43
+      },
+      "stats": {
+        "elapsed": 45.036385266,
+        "requests": 165853,
+        "posted": 165853,
+        "reads": 0,
+        "replays": 0,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 0,
+        "rps": 3682.6445777212475,
+        "tps": 3682.6445777212475,
+        "average": 34.727213025992896,
+        "p50": 28.223,
+        "p95": 96.639,
+        "p99": 132.735,
+        "max": 350.207,
+        "late": 0,
+        "busy": 0,
+        "endpoints": {
+          "transfer": {
+            "requests": 165853,
+            "p50": 28.223,
+            "p95": 96.639,
+            "p99": 132.735
+          }
+        },
+        "scheduled": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "dispatch": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "audit": {
+        "opening": "1000000000.00",
+        "closing": "1000000000.00",
+        "difference": "0.00",
+        "posted": 165853,
+        "rejected": 0,
+        "unresolved": 0,
+        "invalidDetails": 0,
+        "mismatches": 0,
+        "negatives": 0,
+        "passed": true
+      }
+    },
+    "name": "pool-20-128-43",
+    "start": "2026-12-23T08:56:58.697443555Z",
+    "measuredAt": "2026-12-23T08:57:44.727703346Z"
+  },
+  {
+    "end": "2026-12-23T09:01:02.370768781Z",
+    "run": {
+      "phase": "complete",
+      "batch": "PT069b8df49f1b4ad9-",
+      "message": "",
+      "done": true,
+      "plan": {
+        "scenario": "transfer",
+        "users": 32,
+        "seconds": 45,
+        "warmup": 45,
+        "ramp": 0,
+        "sleepMs": 0,
+        "rate": 0,
+        "accounts": 10000,
+        "opening": 100000,
+        "amount": 1,
+        "hot": 0,
+        "repeats": 0,
+        "seed": 43
+      },
+      "stats": {
+        "elapsed": 45.025896052,
+        "requests": 150258,
+        "posted": 150258,
+        "reads": 0,
+        "replays": 0,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 0,
+        "rps": 3337.146246383823,
+        "tps": 3337.146246383823,
+        "average": 9.57725252565587,
+        "p50": 5.611,
+        "p95": 27.535,
+        "p99": 31.711,
+        "max": 133.375,
+        "late": 0,
+        "busy": 0,
+        "endpoints": {
+          "transfer": {
+            "requests": 150258,
+            "p50": 5.611,
+            "p95": 27.535,
+            "p99": 31.711
+          }
+        },
+        "scheduled": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "dispatch": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "audit": {
+        "opening": "1000000000.00",
+        "closing": "1000000000.00",
+        "difference": "0.00",
+        "posted": 150258,
+        "rejected": 0,
+        "unresolved": 0,
+        "invalidDetails": 0,
+        "mismatches": 0,
+        "negatives": 0,
+        "passed": true
+      }
+    },
+    "name": "pool-20-32-43",
+    "start": "2026-12-23T08:59:30.574680301Z",
+    "measuredAt": "2026-12-23T09:00:16.618041850Z"
+  },
+  {
+    "run": {
+      "phase": "complete",
+      "batch": "PTba72f4c8dc494688-",
+      "message": "",
+      "done": true,
+      "plan": {
+        "scenario": "transfer",
+        "users": 32,
+        "seconds": 45,
+        "warmup": 45,
+        "ramp": 0,
+        "sleepMs": 0,
+        "rate": 0,
+        "accounts": 10000,
+        "opening": 100000,
+        "amount": 1,
+        "hot": 0,
+        "repeats": 0,
+        "seed": 42
+      },
+      "stats": {
+        "elapsed": 45.018628943,
+        "requests": 105995,
+        "posted": 105995,
+        "reads": 0,
+        "replays": 0,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 0,
+        "rps": 2354.469749272124,
+        "tps": 2354.469749272124,
+        "average": 13.57679485824803,
+        "p50": 13.255,
+        "p95": 27.103,
+        "p99": 39.391,
+        "max": 125.695,
+        "late": 0,
+        "busy": 0,
+        "endpoints": {
+          "transfer": {
+            "requests": 105995,
+            "p50": 13.255,
+            "p95": 27.103,
+            "p99": 39.391
+          }
+        },
+        "scheduled": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "dispatch": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "audit": {
+        "opening": "1000000000.00",
+        "closing": "1000000000.00",
+        "difference": "0.00",
+        "posted": 105995,
+        "rejected": 0,
+        "unresolved": 0,
+        "invalidDetails": 0,
+        "mismatches": 0,
+        "negatives": 0,
+        "passed": true
+      }
+    },
+    "end": "2026-12-23T09:04:01.014739617Z",
+    "measuredAt": "2026-12-23T09:03:15.287798193Z",
+    "start": "2026-12-23T09:02:28.258373247Z",
+    "name": "pool-5-32-42"
+  },
+  {
+    "run": {
+      "phase": "complete",
+      "batch": "PTf2a3a8d1ab754820-",
+      "message": "",
+      "done": true,
+      "plan": {
+        "scenario": "transfer",
+        "users": 128,
+        "seconds": 45,
+        "warmup": 45,
+        "ramp": 0,
+        "sleepMs": 0,
+        "rate": 0,
+        "accounts": 10000,
+        "opening": 100000,
+        "amount": 1,
+        "hot": 0,
+        "repeats": 0,
+        "seed": 42
+      },
+      "stats": {
+        "elapsed": 45.081636428,
+        "requests": 105277,
+        "posted": 105277,
+        "reads": 0,
+        "replays": 0,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 0,
+        "rps": 2335.2524074439525,
+        "tps": 2335.2524074439525,
+        "average": 54.74662808590671,
+        "p50": 15.263,
+        "p95": 117.055,
+        "p99": 179.455,
+        "max": 386.303,
+        "late": 0,
+        "busy": 0,
+        "endpoints": {
+          "transfer": {
+            "requests": 105277,
+            "p50": 15.263,
+            "p95": 117.055,
+            "p99": 179.455
+          }
+        },
+        "scheduled": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "dispatch": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "audit": {
+        "opening": "1000000000.00",
+        "closing": "1000000000.00",
+        "difference": "0.00",
+        "posted": 105277,
+        "rejected": 0,
+        "unresolved": 0,
+        "invalidDetails": 0,
+        "mismatches": 0,
+        "negatives": 0,
+        "passed": true
+      }
+    },
+    "end": "2026-12-23T09:06:32.945730589Z",
+    "measuredAt": "2026-12-23T09:05:47.267508610Z",
+    "start": "2026-12-23T09:05:01.062905219Z",
+    "name": "pool-5-128-42"
+  },
+  {
+    "run": {
+      "phase": "complete",
+      "batch": "PTaf3cef84a5924088-",
+      "message": "",
+      "done": true,
+      "plan": {
+        "scenario": "transfer",
+        "users": 128,
+        "seconds": 45,
+        "warmup": 45,
+        "ramp": 0,
+        "sleepMs": 0,
+        "rate": 0,
+        "accounts": 10000,
+        "opening": 100000,
+        "amount": 1,
+        "hot": 0,
+        "repeats": 0,
+        "seed": 43
+      },
+      "stats": {
+        "elapsed": 45.073507252,
+        "requests": 105469,
+        "posted": 105469,
+        "reads": 0,
+        "replays": 0,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 0,
+        "rps": 2339.9332874261772,
+        "tps": 2339.9332874261772,
+        "average": 54.64147800775583,
+        "p50": 15.767,
+        "p95": 117.119,
+        "p99": 189.439,
+        "max": 389.631,
+        "late": 0,
+        "busy": 0,
+        "endpoints": {
+          "transfer": {
+            "requests": 105469,
+            "p50": 15.767,
+            "p95": 117.119,
+            "p99": 189.439
+          }
+        },
+        "scheduled": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "dispatch": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "audit": {
+        "opening": "1000000000.00",
+        "closing": "1000000000.00",
+        "difference": "0.00",
+        "posted": 105469,
+        "rejected": 0,
+        "unresolved": 0,
+        "invalidDetails": 0,
+        "mismatches": 0,
+        "negatives": 0,
+        "passed": true
+      }
+    },
+    "end": "2026-12-23T09:09:04.459895919Z",
+    "measuredAt": "2026-12-23T09:08:18.834276550Z",
+    "start": "2026-12-23T09:07:32.948375172Z",
+    "name": "pool-5-128-43"
+  },
+  {
+    "run": {
+      "phase": "complete",
+      "batch": "PTfe4d19daaf2b4e11-",
+      "message": "",
+      "done": true,
+      "plan": {
+        "scenario": "transfer",
+        "users": 32,
+        "seconds": 45,
+        "warmup": 45,
+        "ramp": 0,
+        "sleepMs": 0,
+        "rate": 0,
+        "accounts": 10000,
+        "opening": 100000,
+        "amount": 1,
+        "hot": 0,
+        "repeats": 0,
+        "seed": 43
+      },
+      "stats": {
+        "elapsed": 45.020785062,
+        "requests": 105405,
+        "posted": 105405,
+        "reads": 0,
+        "replays": 0,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 0,
+        "rps": 2341.2519318541954,
+        "tps": 2341.2519318541954,
+        "average": 13.653694255490725,
+        "p50": 13.823,
+        "p95": 27.359,
+        "p99": 40.063,
+        "max": 240.511,
+        "late": 0,
+        "busy": 0,
+        "endpoints": {
+          "transfer": {
+            "requests": 105405,
+            "p50": 13.823,
+            "p95": 27.359,
+            "p99": 40.063
+          }
+        },
+        "scheduled": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "dispatch": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "audit": {
+        "opening": "1000000000.00",
+        "closing": "1000000000.00",
+        "difference": "0.00",
+        "posted": 105405,
+        "rejected": 0,
+        "unresolved": 0,
+        "invalidDetails": 0,
+        "mismatches": 0,
+        "negatives": 0,
+        "passed": true
+      }
+    },
+    "end": "2026-12-23T09:11:35.769871447Z",
+    "measuredAt": "2026-12-23T09:10:50.181484406Z",
+    "start": "2026-12-23T09:10:04.463061859Z",
+    "name": "pool-5-32-43"
+  }
+]

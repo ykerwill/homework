@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.abcbank.transaction.mapper.AccountBalanceMapper">
+
+    <sql id="accountColumns">
+        account_no, currency_code, account_status, balance_amount, updated_datetime
+    </sql>
+
+    <select id="findByAccountNo" resultType="account_balance">
+        SELECT <include refid="accountColumns"/>
+        FROM account_balance
+        WHERE account_no = #{accountNo}
+    </select>
+
+    <select id="lockAccounts" resultType="account_balance" useCache="false">
+        SELECT account_no, currency_code, account_status, balance_amount
+        FROM account_balance
+        WHERE account_no IN (#{sourceAccountNo}, #{destinationAccountNo})
+        FOR UPDATE
+    </select>
+
+    <update id="transferFunds">
+        UPDATE account_balance AS src
+        JOIN account_balance AS dst ON dst.account_no = #{destinationAccountNo}
+        SET src.balance_amount = src.balance_amount - #{transactionAmount,jdbcType=DECIMAL},
+            dst.balance_amount = dst.balance_amount + #{transactionAmount,jdbcType=DECIMAL},
+            src.updated_datetime = #{postingDatetime},
+            dst.updated_datetime = #{postingDatetime}
+        WHERE src.account_no = #{sourceAccountNo}
+          AND src.account_no &lt;> dst.account_no
+          AND src.account_status = 'ACTIVE' AND dst.account_status = 'ACTIVE'
+          AND #{transactionAmount,jdbcType=DECIMAL} > 0
+          AND src.balance_amount >= #{transactionAmount,jdbcType=DECIMAL}
+          AND dst.balance_amount &lt;= 99999999999999999.99 - #{transactionAmount,jdbcType=DECIMAL}
+    </update>
+</mapper>

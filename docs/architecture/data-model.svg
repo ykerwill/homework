@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 702" width="1120" height="702" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif">
+<title id="title">Physical keys and account references</title>
+<desc id="desc">Flyway V3 model. Both account numbers identify account_balance rows by convention. Rejections can retain missing account numbers.</desc>
+<defs>
+<marker id="a23588c" viewBox="0 0 10 10" markerWidth="8" markerHeight="8" refX="9" refY="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#23588c"/></marker>
+<marker id="a076b68" viewBox="0 0 10 10" markerWidth="8" markerHeight="8" refX="9" refY="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#076b68"/></marker>
+<marker id="a44617a" viewBox="0 0 10 10" markerWidth="8" markerHeight="8" refX="9" refY="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#44617a"/></marker>
+<marker id="a995212" viewBox="0 0 10 10" markerWidth="8" markerHeight="8" refX="9" refY="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#995212"/></marker>
+</defs>
+<rect x="1" y="1" width="1118" height="700" rx="16" fill="#ffffff" stroke="#c8d8e3" stroke-width="1.5"/>
+<rect x="28" y="24" width="52" height="38" rx="7" fill="#123450" stroke="#123450" stroke-width="1.5"/>
+<text x="54" y="50" font-size="20" fill="#ffffff" font-weight="700" text-anchor="middle">04</text>
+<text x="98" y="52" font-size="27" fill="#123450" font-weight="700" text-anchor="start">Physical keys and account references</text>
+<path d="M28 82H1092" stroke="#c8d8e3" stroke-width="1.5" fill="none"/>
+<g id="account_balance">
+<rect x="30" y="206" width="422" height="235" rx="10" fill="#ffffff" stroke="#c8d8e3" stroke-width="1.5"/>
+<rect x="30" y="206" width="422" height="54" rx="7" fill="#123450" stroke="#123450" stroke-width="1.5"/>
+<text x="47" y="241" font-size="23" fill="#ffffff" font-weight="700" text-anchor="start" font-family="Consolas, monospace">account_balance</text>
+<rect x="32" y="263" width="418" height="34" rx="0" fill="#f5f8fb" stroke="#f5f8fb" stroke-width="1.5"/>
+<text x="44" y="286" font-size="17" fill="#173b57" font-weight="500" text-anchor="start" font-family="Consolas, monospace">account_no</text>
+<text x="438" y="286" font-size="16" fill="#44617a" font-weight="400" text-anchor="end" font-family="Consolas, monospace">VARCHAR(32)</text>
+<text x="297" y="286" font-size="15" fill="#076b68" font-weight="700" text-anchor="end">PK</text>
+<text x="44" y="321" font-size="17" fill="#173b57" font-weight="500" text-anchor="start" font-family="Consolas, monospace">currency_code</text>
+<text x="438" y="321" font-size="16" fill="#44617a" font-weight="400" text-anchor="end" font-family="Consolas, monospace">CHAR(3)</text>
+<rect x="32" y="333" width="418" height="34" rx="0" fill="#f5f8fb" stroke="#f5f8fb" stroke-width="1.5"/>
+<text x="44" y="356" font-size="17" fill="#173b57" font-weight="500" text-anchor="start" font-family="Consolas, monospace">account_status</text>
+<text x="438" y="356" font-size="16" fill="#44617a" font-weight="400" text-anchor="end" font-family="Consolas, monospace">VARCHAR(16)</text>
+<text x="44" y="391" font-size="17" fill="#173b57" font-weight="500" text-anchor="start" font-family="Consolas, monospace">balance_amount</text>
+<text x="438" y="391" font-size="16" fill="#44617a" font-weight="400" text-anchor="end" font-family="Consolas, monospace">DECIMAL(19,2)</text>
+<rect x="32" y="403" width="418" height="34" rx="0" fill="#f5f8fb" stroke="#f5f8fb" stroke-width="1.5"/>
+<text x="44" y="426" font-size="17" fill="#173b57" font-weight="500" text-anchor="start" font-family="Consolas, monospace">updated_datetime</text>
+<text x="438" y="426" font-size="16" fill="#44617a" font-weight="400" text-anchor="end" font-family="Consolas, monospace">DATETIME(6)</text>
+</g>
+<g id="transaction_detail">
+<rect x="570" y="108" width="520" height="515" rx="10" fill="#ffffff" stroke="#c8d8e3" stroke-width="1.5"/>
+<rect x="570" y="108" width="520" height="54" rx="7" fill="#123450" stroke="#123450" stroke-width="1.5"/>
+<text x="587" y="143" font-size="23" fill="#ffffff" font-weight="700" text-anchor="start" font-family="Consolas, monospace">transaction_detail</text>
+<rect x="572" y="165" width="516" height="34" rx="0" fill="#f5f8fb" stroke="#f5f8fb" stroke-width="1.5"/>
+<text x="584" y="188" font-size="17" fill="#173b57" font-weight="500" text-anchor="start" font-family="Consolas, monospace">id</text>
+<text x="1076" y="188" font-size="16" fill="#44617a" font-weight="400" text-anchor="end" font-family="Consolas, monospace">BIGINT</text>
+<text x="935" y="188" font-size="15" fill="#076b68" font-weight="700" text-anchor="end">AI·PK</text>
+<text x="584" y="223" font-size="17" fill="#173b57" font-weight="500" text-anchor="start" font-family="Consolas, monospace">transaction_id</text>
+<text x="1076" y="223" font-size="16" fill="#44617a" font-weight="400" text-anchor="end" font-family="Consolas, monospace">VARCHAR(64)</text>
+<text x="935" y="223" font-size="15" fill="#076b68" font-weight="700" text-anchor="end">UK</text>
+<rect x="572" y="235" width="516" height="34" rx="0" fill="#f5f8fb" stroke="#f5f8fb" stroke-width="1.5"/>
+<text x="584" y="258" font-size="17" fill="#173b57" font-weight="500" text-anchor="start" font-family="Consolas, monospace">transaction_type_code</text>
+<text x="1076" y="258" font-size="16" fill="#44617a" font-weight="400" text-anchor="end" font-family="Consolas, monospace">VARCHAR(32)</text>
+<text x="584" y="293" font-size="17" fill="#173b57" font-weight="500" text-anchor="start" font-family="Consolas, monospace">channel_code</text>
+<text x="1076" y="293" font-size="16" fill="#44617a" font-weight="400" text-anchor="end" font-family="Consolas, monospace">VARCHAR(16)</text>
+<rect x="572" y="305" width="516" height="34" rx="0" fill="#f5f8fb" stroke="#f5f8fb" stroke-width="1.5"/>
+<text x="584" y="328" font-size="17" fill="#173b57" font-weight="500" text-anchor="start" font-family="Consolas, monospace">source_account_no</text>
+<text x="1076" y="328" font-size="16" fill="#44617a" font-weight="400" text-anchor="end" font-family="Consolas, monospace">VARCHAR(32)</text>
+<text x="584" y="363" font-size="17" fill="#173b57" font-weight="500" text-anchor="start" font-family="Consolas, monospace">destination_account_no</text>
+<text x="1076" y="363" font-size="16" fill="#44617a" font-weight="400" text-anchor="end" font-family="Consolas, monospace">VARCHAR(32)</text>
+<rect x="572" y="375" width="516" height="34" rx="0" fill="#f5f8fb" stroke="#f5f8fb" stroke-width="1.5"/>
+<text x="584" y="398" font-size="17" fill="#173b57" font-weight="500" text-anchor="start" font-family="Consolas, monospace">currency_code</text>
+<text x="1076" y="398" font-size="16" fill="#44617a" font-weight="400" text-anchor="end" font-family="Consolas, monospace">CHAR(3)</text>
+<text x="584" y="433" font-size="17" fill="#173b57" font-weight="500" text-anchor="start" font-family="Consolas, monospace">transaction_amount</text>
+<text x="1076" y="433" font-size="16" fill="#44617a" font-weight="400" text-anchor="end" font-family="Consolas, monospace">DECIMAL(19,2)</text>
+<rect x="572" y="445" width="516" height="34" rx="0" fill="#f5f8fb" stroke="#f5f8fb" stroke-width="1.5"/>
+<text x="584" y="468" font-size="17" fill="#173b57" font-weight="500" text-anchor="start" font-family="Consolas, monospace">transaction_note</text>
+<text x="1076" y="468" font-size="16" fill="#44617a" font-weight="400" text-anchor="end" font-family="Consolas, monospace">VARCHAR(140)</text>
+<text x="935" y="468" font-size="15" fill="#44617a" font-weight="700" text-anchor="end">NULL</text>
+<text x="584" y="503" font-size="17" fill="#173b57" font-weight="500" text-anchor="start" font-family="Consolas, monospace">transaction_datetime</text>
+<text x="1076" y="503" font-size="16" fill="#44617a" font-weight="400" text-anchor="end" font-family="Consolas, monospace">DATETIME(6)</text>
+<rect x="572" y="515" width="516" height="34" rx="0" fill="#f5f8fb" stroke="#f5f8fb" stroke-width="1.5"/>
+<text x="584" y="538" font-size="17" fill="#173b57" font-weight="500" text-anchor="start" font-family="Consolas, monospace">posting_datetime</text>
+<text x="1076" y="538" font-size="16" fill="#44617a" font-weight="400" text-anchor="end" font-family="Consolas, monospace">DATETIME(6)</text>
+<text x="935" y="538" font-size="15" fill="#44617a" font-weight="700" text-anchor="end">NULL</text>
+<text x="584" y="573" font-size="17" fill="#173b57" font-weight="500" text-anchor="start" font-family="Consolas, monospace">transaction_status</text>
+<text x="1076" y="573" font-size="16" fill="#44617a" font-weight="400" text-anchor="end" font-family="Consolas, monospace">VARCHAR(16)</text>
+<rect x="572" y="585" width="516" height="34" rx="0" fill="#f5f8fb" stroke="#f5f8fb" stroke-width="1.5"/>
+<text x="584" y="608" font-size="17" fill="#173b57" font-weight="500" text-anchor="start" font-family="Consolas, monospace">status_code</text>
+<text x="1076" y="608" font-size="16" fill="#44617a" font-weight="400" text-anchor="end" font-family="Consolas, monospace">VARCHAR(32)</text>
+<text x="935" y="608" font-size="15" fill="#44617a" font-weight="700" text-anchor="end">NULL</text>
+</g>
+<path d="M570 322H527V276H452" stroke="#076b68" stroke-width="2" fill="none" stroke-dasharray="7 5" marker-end="url(#a076b68)"/>
+<path d="M570 357H495V291H452" stroke="#076b68" stroke-width="2" fill="none" stroke-dasharray="7 5" marker-end="url(#a076b68)"/>
+<text x="42" y="143" font-size="16" fill="#44617a" font-weight="700" text-anchor="start">ONE ROW PER ACCOUNT</text>
+<text x="42" y="172" font-size="17" fill="#44617a" font-weight="400" text-anchor="start">The payer and beneficiary use the same table.</text>
+<text x="42" y="491" font-size="16" fill="#44617a" font-weight="700" text-anchor="start">ONE FINAL OUTCOME PER ID</text>
+<text x="42" y="525" font-size="18" fill="#076b68" font-weight="600" text-anchor="start">SUCCESS   ·   posting time, no reason</text>
+<text x="42" y="557" font-size="18" fill="#995212" font-weight="600" text-anchor="start">FAILED      ·   reason, no posting time</text>
+<text x="42" y="601" font-size="17" fill="#44617a" font-weight="400" text-anchor="start">AI = auto-increment     UK = unique key</text>
+<path d="M42 652h65" stroke="#076b68" stroke-width="2" fill="none" stroke-dasharray="7 5" marker-end="url(#a076b68)"/>
+<text x="123" y="658" font-size="18" fill="#173b57" font-weight="400" text-anchor="start">Logical account reference. No foreign key. Only columns marked NULL are nullable.</text>
+</svg>

@@ -1,0 +1,8 @@
+UTC                    REASON
+2026-12-23T12:56:25Z   Starting
+2026-12-23T12:56:25Z   NodeAllocatableEnforced
+2026-12-23T12:56:27Z   NodeHasSufficientMemory
+2026-12-23T12:56:27Z   NodeHasNoDiskPressure
+2026-12-23T12:56:27Z   NodeHasSufficientPID
+2026-12-23T12:56:27Z   Rebooted
+<nil>                  Starting

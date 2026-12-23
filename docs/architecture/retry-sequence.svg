@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 704" width="1120" height="704" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif">
+<title id="title">What happens when an attempt fails?</title>
+<desc id="desc">Lock conflicts can start a new transaction. A duplicate ID or an uncertain commit requires a primary lookup. Only a matching instruction can return the stored result.</desc>
+<defs>
+<marker id="a23588c" viewBox="0 0 10 10" markerWidth="8" markerHeight="8" refX="9" refY="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#23588c"/></marker>
+<marker id="a076b68" viewBox="0 0 10 10" markerWidth="8" markerHeight="8" refX="9" refY="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#076b68"/></marker>
+<marker id="a44617a" viewBox="0 0 10 10" markerWidth="8" markerHeight="8" refX="9" refY="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#44617a"/></marker>
+<marker id="a995212" viewBox="0 0 10 10" markerWidth="8" markerHeight="8" refX="9" refY="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#995212"/></marker>
+</defs>
+<rect x="1" y="1" width="1118" height="702" rx="16" fill="#ffffff" stroke="#c8d8e3" stroke-width="1.5"/>
+<rect x="28" y="24" width="52" height="38" rx="7" fill="#123450" stroke="#123450" stroke-width="1.5"/>
+<text x="54" y="50" font-size="20" fill="#ffffff" font-weight="700" text-anchor="middle">05</text>
+<text x="98" y="52" font-size="27" fill="#123450" font-weight="700" text-anchor="start">What happens when an attempt fails?</text>
+<path d="M28 82H1092" stroke="#c8d8e3" stroke-width="1.5" fill="none"/>
+<text x="34" y="123" font-size="16" fill="#44617a" font-weight="700" text-anchor="start">ATTEMPT ENDS</text>
+<text x="400" y="123" font-size="16" fill="#44617a" font-weight="700" text-anchor="start">SERVICE ACTION</text>
+<text x="764" y="123" font-size="16" fill="#44617a" font-weight="700" text-anchor="start">CLIENT RESULT</text>
+<rect x="30" y="148" width="300" height="90" rx="10" fill="#ecf3fc" stroke="#c8d8e3" stroke-width="1.5"/>
+<text x="180" y="189" font-size="21" fill="#23588c" font-weight="700" text-anchor="middle">Lock conflict</text>
+<text x="180" y="215" font-size="17" fill="#44617a" font-weight="400" text-anchor="middle">Timeout or deadlock</text>
+<rect x="393" y="148" width="308" height="84" rx="10" fill="#ffffff" stroke="#c8d8e3" stroke-width="1.5"/>
+<text x="547" y="186" font-size="21" fill="#173b57" font-weight="700" text-anchor="middle">Roll back and back off</text>
+<text x="547" y="212" font-size="17" fill="#44617a" font-weight="400" text-anchor="middle">Up to three attempts in total</text>
+<rect x="764" y="148" width="326" height="90" rx="10" fill="#ecf3fc" stroke="#c8d8e3" stroke-width="1.5"/>
+<text x="927" y="189" font-size="21" fill="#23588c" font-weight="700" text-anchor="middle">New attempt or 9001</text>
+<text x="927" y="215" font-size="17" fill="#44617a" font-weight="400" text-anchor="middle">HTTP 503 if retries run out</text>
+<path d="M330 193H393" stroke="#23588c" stroke-width="2" fill="none" marker-end="url(#a23588c)"/>
+<path d="M701 193H764" stroke="#23588c" stroke-width="2" fill="none" marker-end="url(#a23588c)"/>
+<rect x="30" y="262" width="300" height="90" rx="10" fill="#e5f5f1" stroke="#c8d8e3" stroke-width="1.5"/>
+<text x="180" y="303" font-size="21" fill="#076b68" font-weight="700" text-anchor="middle">Duplicate ID</text>
+<text x="180" y="329" font-size="17" fill="#44617a" font-weight="400" text-anchor="middle">1062 on uk_transaction_id</text>
+<rect x="393" y="262" width="308" height="84" rx="10" fill="#ffffff" stroke="#c8d8e3" stroke-width="1.5"/>
+<text x="547" y="300" font-size="21" fill="#173b57" font-weight="700" text-anchor="middle">Exit failed transaction</text>
+<text x="547" y="326" font-size="17" fill="#44617a" font-weight="400" text-anchor="middle">Read detail from primary</text>
+<rect x="764" y="262" width="326" height="90" rx="10" fill="#e5f5f1" stroke="#c8d8e3" stroke-width="1.5"/>
+<text x="927" y="303" font-size="21" fill="#076b68" font-weight="700" text-anchor="middle">Compare instruction</text>
+<text x="927" y="329" font-size="17" fill="#44617a" font-weight="400" text-anchor="middle">Match, conflict or unknown</text>
+<path d="M330 307H393" stroke="#076b68" stroke-width="2" fill="none" marker-end="url(#a076b68)"/>
+<path d="M701 307H764" stroke="#076b68" stroke-width="2" fill="none" marker-end="url(#a076b68)"/>
+<rect x="30" y="376" width="300" height="90" rx="10" fill="#e5f5f1" stroke="#c8d8e3" stroke-width="1.5"/>
+<text x="180" y="417" font-size="21" fill="#076b68" font-weight="700" text-anchor="middle">Uncertain commit</text>
+<text x="180" y="443" font-size="17" fill="#44617a" font-weight="400" text-anchor="middle">Connection or commit error</text>
+<rect x="393" y="376" width="308" height="84" rx="10" fill="#ffffff" stroke="#c8d8e3" stroke-width="1.5"/>
+<text x="547" y="414" font-size="21" fill="#173b57" font-weight="700" text-anchor="middle">Read detail from primary</text>
+<text x="547" y="440" font-size="17" fill="#44617a" font-weight="400" text-anchor="middle">No automatic second debit</text>
+<rect x="764" y="376" width="326" height="90" rx="10" fill="#e5f5f1" stroke="#c8d8e3" stroke-width="1.5"/>
+<text x="927" y="417" font-size="21" fill="#076b68" font-weight="700" text-anchor="middle">Compare instruction</text>
+<text x="927" y="443" font-size="17" fill="#44617a" font-weight="400" text-anchor="middle">Match, conflict or unknown</text>
+<path d="M330 421H393" stroke="#076b68" stroke-width="2" fill="none" marker-end="url(#a076b68)"/>
+<path d="M701 421H764" stroke="#076b68" stroke-width="2" fill="none" marker-end="url(#a076b68)"/>
+<rect x="30" y="494" width="1060" height="173" rx="10" fill="#f5f8fb" stroke="#c8d8e3" stroke-width="1.5"/>
+<text x="54" y="526" font-size="16" fill="#076b68" font-weight="700" text-anchor="start">PRIMARY LOOKUP OUTCOMES</text>
+<text x="54" y="568" font-size="20" fill="#123450" font-weight="700" text-anchor="start">Match</text>
+<text x="54" y="600" font-size="18" fill="#076b68" font-weight="700" text-anchor="start">200   /   original code</text>
+<text x="54" y="634" font-size="17" fill="#44617a" font-weight="400" text-anchor="start">Return the stored outcome.</text>
+<text x="407" y="568" font-size="20" fill="#123450" font-weight="700" text-anchor="start">Different instruction</text>
+<text x="407" y="600" font-size="18" fill="#995212" font-weight="700" text-anchor="start">409   /   1003</text>
+<text x="407" y="634" font-size="17" fill="#44617a" font-weight="400" text-anchor="start">Preserve the original transfer.</text>
+<text x="747" y="568" font-size="20" fill="#123450" font-weight="700" text-anchor="start">Absent or unreadable</text>
+<text x="747" y="600" font-size="18" fill="#995212" font-weight="700" text-anchor="start">503   /   9002</text>
+<text x="747" y="634" font-size="17" fill="#44617a" font-weight="400" text-anchor="start">Check again with the same ID.</text>
+</svg>

@@ -1,0 +1,2 @@
+name,from,to,samples,stable,generatorCores,throttledPeriods,periods,activePeak,waitingPeak,acquireMs,holdMs,acquisitions,poolTimeouts,retries,rowWaits,rowWaitMs,logWaits,commits
+combined-128,2026-12-23T10:19:34.813048850Z,2026-12-23T10:19:49.870543428Z,2,true,0.4675742179717075,1,150,29,83,27.0268020268115,7.554419211900614,50538,0,0,374,2162,0,50533

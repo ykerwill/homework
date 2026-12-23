@@ -1,0 +1,9 @@
+{
+  "observed": "2026-12-23T12:30:33.1372143Z",
+  "restarts": 1,
+  "ready": true,
+  "exitCode": 137,
+  "ended": "2026-12-23T12:30:13Z",
+  "started": "2026-12-23T12:30:13Z",
+  "readyTransition": "2026-12-23T12:30:26Z"
+}

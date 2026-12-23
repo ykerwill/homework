@@ -34,8 +34,8 @@ function checkSchema(db) {
             "(SELECT COUNT(*) FROM transaction_detail)").fetchOne()[0]) === 0;
     }
 
-    if (sql("SELECT DATABASE()").fetchOne()[0] !== "core_banking" || !emptyTables()) {
-        throw new Error("Use an empty core_banking schema migrated through V2.");
+    if (sql("SELECT DATABASE()").fetchOne()[0] !== "core_banking_test" || !emptyTables()) {
+        throw new Error("Use core_banking_test migrated through V3 with empty business tables.");
     }
 
     assertTrue(Number(sql("SELECT COUNT(*) FROM information_schema.columns " +
@@ -47,6 +47,10 @@ function checkSchema(db) {
         "AND index_name='uk_transaction_id' AND non_unique=0 " +
         "AND column_name='transaction_id' AND sub_part IS NULL").fetchOne()[0]) === 1,
         "unique index on the caller's transaction ID");
+
+    assertTrue(Number(sql("SELECT COUNT(*) FROM information_schema.check_constraints " +
+        "WHERE constraint_schema=DATABASE() AND check_clause LIKE '%currency_code%'").fetchOne()[0]) === 0,
+        "currency checks delegated to Java");
 
     const account = "INSERT INTO account_balance " +
         "(account_no,currency_code,account_status,balance_amount,updated_datetime) " +
@@ -91,8 +95,6 @@ function checkSchema(db) {
         const invalid = [
             ["same account", "0001", "CNY", "1.00", posted, "SUCCESS", null],
             ["non-positive amount", "0002", "CNY", "0.00", posted, "SUCCESS", null],
-            ["wrong currency", "0002", "USD", "1.00", posted, "SUCCESS", null],
-            ["invalid currency format", "0002", "cny", "1.00", null, "FAILED", "CURRENCY_MISMATCH"],
             ["success without time", "0002", "CNY", "1.00", null, "SUCCESS", null],
             ["success with error", "0002", "CNY", "1.00", posted, "SUCCESS", "INSUFFICIENT_FUNDS"],
             ["failed without code", "0002", "CNY", "1.00", null, "FAILED", null],

@@ -1,0 +1,83 @@
+[
+  {
+    "run": {
+      "phase": "complete",
+      "batch": "PT6bbb1a220fc44c0a-",
+      "message": "",
+      "done": true,
+      "plan": {
+        "scenario": "spike",
+        "users": 128,
+        "seconds": 210,
+        "warmup": 30,
+        "ramp": 0,
+        "sleepMs": 12,
+        "rate": 0,
+        "accounts": 10000,
+        "opening": 100000,
+        "amount": 1,
+        "hot": 0,
+        "repeats": 0,
+        "seed": 42
+      },
+      "stats": {
+        "elapsed": 210.005186337,
+        "requests": 148349,
+        "posted": 148349,
+        "reads": 0,
+        "replays": 0,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 0,
+        "rps": 706.4063635168565,
+        "tps": 706.4063635168565,
+        "average": 18.106250308394397,
+        "p50": 15.087,
+        "p95": 38.879,
+        "p99": 60.063,
+        "max": 458.751,
+        "late": 0,
+        "busy": 0,
+        "endpoints": {
+          "transfer": {
+            "requests": 148349,
+            "p50": 15.087,
+            "p95": 38.879,
+            "p99": 60.063
+          }
+        },
+        "scheduled": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "dispatch": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "audit": {
+        "opening": "1000000000.00",
+        "closing": "1000000000.00",
+        "difference": "0.00",
+        "posted": 148349,
+        "rejected": 0,
+        "unresolved": 0,
+        "invalidDetails": 0,
+        "mismatches": 0,
+        "negatives": 0,
+        "passed": true
+      }
+    },
+    "name": "spike",
+    "start": "2026-12-23T11:44:18.034752648Z",
+    "measuredAt": "2026-12-23T11:44:49.543860313Z",
+    "end": "2026-12-23T11:48:20.669026703Z"
+  }
+]

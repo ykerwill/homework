@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 704" width="1120" height="704" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif">
+<title id="title">ACK deployment during the worker reboot</title>
+<desc id="desc">Beijing VPC with two ECS workers. Each runs a test and demo replica. The runner stays on the survivor. Only the test namespace uses the test schema and Redis database 15.</desc>
+<defs>
+<marker id="a23588c" viewBox="0 0 10 10" markerWidth="8" markerHeight="8" refX="9" refY="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#23588c"/></marker>
+<marker id="a076b68" viewBox="0 0 10 10" markerWidth="8" markerHeight="8" refX="9" refY="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#076b68"/></marker>
+<marker id="a44617a" viewBox="0 0 10 10" markerWidth="8" markerHeight="8" refX="9" refY="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#44617a"/></marker>
+<marker id="a995212" viewBox="0 0 10 10" markerWidth="8" markerHeight="8" refX="9" refY="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#995212"/></marker>
+</defs>
+<rect x="1" y="1" width="1118" height="702" rx="16" fill="#ffffff" stroke="#c8d8e3" stroke-width="1.5"/>
+<rect x="28" y="24" width="52" height="38" rx="7" fill="#123450" stroke="#123450" stroke-width="1.5"/>
+<text x="54" y="50" font-size="20" fill="#ffffff" font-weight="700" text-anchor="middle">02</text>
+<text x="98" y="52" font-size="27" fill="#123450" font-weight="700" text-anchor="start">ACK deployment during the worker reboot</text>
+<path d="M28 82H1092" stroke="#c8d8e3" stroke-width="1.5" fill="none"/>
+<rect x="24" y="102" width="1072" height="570" rx="10" fill="#f5f8fb" stroke="#c8d8e3" stroke-width="1.5"/>
+<text x="46" y="134" font-size="16" fill="#44617a" font-weight="700" text-anchor="start">BEIJING VPC   /   PRIVATE ENDPOINTS</text>
+<rect x="44" y="153" width="716" height="495" rx="10" fill="#ffffff" stroke="#c8d8e3" stroke-width="1.5"/>
+<text x="66" y="184" font-size="16" fill="#44617a" font-weight="700" text-anchor="start">ACK PRO    /    TWO WORKERS</text>
+<text x="735" y="184" font-size="17" fill="#23588c" font-weight="600" text-anchor="end">HPA  2–4 replicas  ·  CPU 65%</text>
+<rect x="72" y="206" width="660" height="84" rx="10" fill="#123450" stroke="#c8d8e3" stroke-width="1.5"/>
+<text x="402" y="244" font-size="21" fill="#ffffff" font-weight="700" text-anchor="middle">banking-perf  /  transaction-service</text>
+<text x="402" y="270" font-size="17" fill="#ffffff" font-weight="400" text-anchor="middle">ClusterIP   ·   HTTP 8080   ·   two ready endpoints before the reboot</text>
+<g id="survivor">
+<rect x="70" y="331" width="321" height="292" rx="10" fill="#f5f8fb" stroke="#c8d8e3" stroke-width="1.5"/>
+<text x="230" y="363" font-size="21" fill="#123450" font-weight="700" text-anchor="middle">Surviving worker</text>
+<text x="230" y="389" font-size="17" fill="#44617a" font-weight="400" text-anchor="middle">4 vCPU   /   8 GiB</text>
+<rect x="84" y="408" width="293" height="49" rx="10" fill="#ecf3fc" stroke="#c8d8e3" stroke-width="1.5"/>
+<text x="230" y="439" font-size="18" fill="#23588c" font-weight="600" text-anchor="middle">Test replica   ·   banking-perf</text>
+<rect x="84" y="477" width="293" height="49" rx="10" fill="#e5f5f1" stroke="#c8d8e3" stroke-width="1.5"/>
+<text x="230" y="508" font-size="17" fill="#076b68" font-weight="600" text-anchor="middle">Demo replica   ·   banking-demo</text>
+<rect x="84" y="548" width="293" height="53" rx="10" fill="#ecf3fc" stroke="#c8d8e3" stroke-width="1.5"/>
+<text x="230" y="580" font-size="18" fill="#23588c" font-weight="600" text-anchor="middle">R6 runner and console</text>
+<path d="M356 290V408" stroke="#23588c" stroke-width="2" fill="none" marker-end="url(#a23588c)"/>
+</g>
+<g id="target">
+<rect x="413" y="331" width="321" height="292" rx="10" fill="#f5f8fb" stroke="#c8d8e3" stroke-width="1.5"/>
+<text x="573" y="363" font-size="21" fill="#123450" font-weight="700" text-anchor="middle">Target worker</text>
+<text x="573" y="389" font-size="17" fill="#44617a" font-weight="400" text-anchor="middle">4 vCPU   /   8 GiB</text>
+<rect x="427" y="408" width="293" height="49" rx="10" fill="#ecf3fc" stroke="#c8d8e3" stroke-width="1.5"/>
+<text x="573" y="439" font-size="18" fill="#23588c" font-weight="600" text-anchor="middle">Test replica   ·   banking-perf</text>
+<rect x="427" y="477" width="293" height="49" rx="10" fill="#e5f5f1" stroke="#c8d8e3" stroke-width="1.5"/>
+<text x="573" y="508" font-size="17" fill="#076b68" font-weight="600" text-anchor="middle">Demo replica   ·   banking-demo</text>
+<rect x="427" y="548" width="293" height="53" rx="10" fill="#fff3df" stroke="#c8d8e3" stroke-width="1.5"/>
+<text x="573" y="580" font-size="18" fill="#995212" font-weight="600" text-anchor="middle">Prometheus collector</text>
+<path d="M699 290V408" stroke="#23588c" stroke-width="2" fill="none" marker-end="url(#a23588c)"/>
+</g>
+<path d="M84 575H57V248H72" stroke="#23588c" stroke-width="2" fill="none" marker-end="url(#a23588c)"/>
+<g id="dependencies">
+<rect x="805" y="152" width="265" height="84" rx="10" fill="#123450" stroke="#c8d8e3" stroke-width="1.5"/>
+<text x="937.5" y="190" font-size="21" fill="#ffffff" font-weight="700" text-anchor="middle">RDS MySQL 8.0</text>
+<text x="937.5" y="216" font-size="17" fill="#ffffff" font-weight="400" text-anchor="middle">Single-zone HA</text>
+<rect x="805" y="249" width="265" height="106" rx="10" fill="#ecf3fc" stroke="#c8d8e3" stroke-width="1.5"/>
+<text x="824" y="278" font-size="16" fill="#23588c" font-weight="700" text-anchor="start">SCHEMAS</text>
+<text x="824" y="307" font-size="18" fill="#23588c" font-weight="500" text-anchor="start" font-family="Consolas, monospace">core_banking_test</text>
+<text x="824" y="332" font-size="18" fill="#23588c" font-weight="500" text-anchor="start" font-family="Consolas, monospace">core_banking</text>
+<rect x="805" y="386" width="265" height="84" rx="10" fill="#e5f5f1" stroke="#c8d8e3" stroke-width="1.5"/>
+<text x="937.5" y="424" font-size="21" fill="#076b68" font-weight="700" text-anchor="middle">Tair Redis</text>
+<text x="937.5" y="450" font-size="17" fill="#44617a" font-weight="400" text-anchor="middle">Test DB 15   /   Demo DB 0</text>
+<rect x="805" y="538" width="265" height="84" rx="10" fill="#fff3df" stroke="#c8d8e3" stroke-width="1.5"/>
+<text x="937.5" y="576" font-size="21" fill="#995212" font-weight="700" text-anchor="middle">Managed Prometheus</text>
+<text x="937.5" y="602" font-size="17" fill="#44617a" font-weight="400" text-anchor="middle">PodMonitor  /  30 s</text>
+<path d="M760 317H805" stroke="#23588c" stroke-width="2" fill="none" marker-end="url(#a23588c)"/>
+<path d="M760 429H805" stroke="#076b68" stroke-width="2" fill="none" marker-end="url(#a076b68)"/>
+<path d="M720 574H805" stroke="#995212" stroke-width="2" fill="none" stroke-dasharray="7 5" marker-end="url(#a995212)"/>
+</g>
+<text x="560" y="694" font-size="17" fill="#44617a" font-weight="400" text-anchor="middle">Placement observed in R6. Both namespaces share the worker pool and managed data services.</text>
+</svg>

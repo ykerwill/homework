@@ -1,0 +1,4733 @@
+[
+  {
+    "end": "2026-12-23T02:25:55.514768005Z",
+    "run": {
+      "phase": "complete",
+      "batch": "",
+      "message": "",
+      "done": true,
+      "plan": {
+        "scenario": "calibration",
+        "users": 128,
+        "seconds": 60,
+        "warmup": 30,
+        "ramp": 0,
+        "sleepMs": 0,
+        "rate": 100,
+        "accounts": 10000,
+        "opening": 100000,
+        "amount": 1,
+        "hot": 0,
+        "repeats": 0,
+        "seed": 42
+      },
+      "stats": {
+        "elapsed": 60.000092335,
+        "requests": 5992,
+        "posted": 0,
+        "reads": 5992,
+        "replays": 0,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 8,
+        "rps": 99.8665129804254,
+        "tps": 0,
+        "average": 0.9602052736982644,
+        "p50": 0.32,
+        "p95": 0.759,
+        "p99": 28.863,
+        "max": 57.055,
+        "late": 8,
+        "busy": 0,
+        "endpoints": {
+          "calibration": {
+            "requests": 5992,
+            "p50": 0.32,
+            "p95": 0.759,
+            "p99": 28.863
+          }
+        },
+        "scheduled": {
+          "requests": 5992,
+          "p50": 0.427,
+          "p95": 0.955,
+          "p99": 29.311
+        },
+        "dispatch": {
+          "requests": 5992,
+          "p50": 0.103,
+          "p95": 0.159,
+          "p99": 0.263
+        }
+      },
+      "audit": null
+    },
+    "start": "2026-12-23T02:24:25.501941682Z",
+    "name": "P0-100"
+  },
+  {
+    "end": "2026-12-23T02:28:25.702764719Z",
+    "run": {
+      "phase": "complete",
+      "batch": "",
+      "message": "",
+      "done": true,
+      "plan": {
+        "scenario": "calibration",
+        "users": 128,
+        "seconds": 60,
+        "warmup": 30,
+        "ramp": 0,
+        "sleepMs": 0,
+        "rate": 250,
+        "accounts": 10000,
+        "opening": 100000,
+        "amount": 1,
+        "hot": 0,
+        "repeats": 0,
+        "seed": 42
+      },
+      "stats": {
+        "elapsed": 60.000090992,
+        "requests": 15000,
+        "posted": 0,
+        "reads": 15000,
+        "replays": 0,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 0,
+        "rps": 249.99962086724165,
+        "tps": 0,
+        "average": 0.16826033333333335,
+        "p50": 0.149,
+        "p95": 0.264,
+        "p99": 0.537,
+        "max": 2.231,
+        "late": 0,
+        "busy": 0,
+        "endpoints": {
+          "calibration": {
+            "requests": 15000,
+            "p50": 0.149,
+            "p95": 0.264,
+            "p99": 0.537
+          }
+        },
+        "scheduled": {
+          "requests": 15000,
+          "p50": 0.223,
+          "p95": 0.355,
+          "p99": 0.643
+        },
+        "dispatch": {
+          "requests": 15000,
+          "p50": 0.072,
+          "p95": 0.089,
+          "p99": 0.105
+        }
+      },
+      "audit": null
+    },
+    "start": "2026-12-23T02:26:55.700837969Z",
+    "name": "P0-250"
+  },
+  {
+    "end": "2026-12-23T02:30:55.706825875Z",
+    "run": {
+      "phase": "complete",
+      "batch": "",
+      "message": "",
+      "done": true,
+      "plan": {
+        "scenario": "calibration",
+        "users": 128,
+        "seconds": 60,
+        "warmup": 30,
+        "ramp": 0,
+        "sleepMs": 0,
+        "rate": 500,
+        "accounts": 10000,
+        "opening": 100000,
+        "amount": 1,
+        "hot": 0,
+        "repeats": 0,
+        "seed": 42
+      },
+      "stats": {
+        "elapsed": 60.000115024,
+        "requests": 29992,
+        "posted": 0,
+        "reads": 29992,
+        "replays": 0,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 8,
+        "rps": 499.8657083907793,
+        "tps": 0,
+        "average": 0.14309265804214458,
+        "p50": 0.125,
+        "p95": 0.223,
+        "p99": 0.495,
+        "max": 19.679,
+        "late": 8,
+        "busy": 0,
+        "endpoints": {
+          "calibration": {
+            "requests": 29992,
+            "p50": 0.125,
+            "p95": 0.223,
+            "p99": 0.495
+          }
+        },
+        "scheduled": {
+          "requests": 29992,
+          "p50": 0.194,
+          "p95": 0.305,
+          "p99": 0.575
+        },
+        "dispatch": {
+          "requests": 29992,
+          "p50": 0.068,
+          "p95": 0.08,
+          "p99": 0.094
+        }
+      },
+      "audit": null
+    },
+    "start": "2026-12-23T02:29:25.704907663Z",
+    "name": "P0-500"
+  },
+  {
+    "end": "2026-12-23T02:33:25.751929059Z",
+    "run": {
+      "phase": "complete",
+      "batch": "",
+      "message": "",
+      "done": true,
+      "plan": {
+        "scenario": "calibration",
+        "users": 128,
+        "seconds": 60,
+        "warmup": 30,
+        "ramp": 0,
+        "sleepMs": 0,
+        "rate": 1000,
+        "accounts": 10000,
+        "opening": 100000,
+        "amount": 1,
+        "hot": 0,
+        "repeats": 0,
+        "seed": 42
+      },
+      "stats": {
+        "elapsed": 60.000128678,
+        "requests": 59981,
+        "posted": 0,
+        "reads": 59981,
+        "replays": 0,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 19,
+        "rps": 999.6811893837319,
+        "tps": 0,
+        "average": 0.1338138243777196,
+        "p50": 0.119,
+        "p95": 0.198,
+        "p99": 0.508,
+        "max": 2.565,
+        "late": 19,
+        "busy": 0,
+        "endpoints": {
+          "calibration": {
+            "requests": 59981,
+            "p50": 0.119,
+            "p95": 0.198,
+            "p99": 0.508
+          }
+        },
+        "scheduled": {
+          "requests": 59981,
+          "p50": 0.186,
+          "p95": 0.271,
+          "p99": 0.587
+        },
+        "dispatch": {
+          "requests": 59981,
+          "p50": 0.066,
+          "p95": 0.075,
+          "p99": 0.086
+        }
+      },
+      "audit": null
+    },
+    "start": "2026-12-23T02:31:55.709593021Z",
+    "name": "P0-1000"
+  },
+  {
+    "end": "2026-12-23T02:35:55.836323816Z",
+    "run": {
+      "phase": "complete",
+      "batch": "",
+      "message": "",
+      "done": true,
+      "plan": {
+        "scenario": "calibration",
+        "users": 128,
+        "seconds": 60,
+        "warmup": 30,
+        "ramp": 0,
+        "sleepMs": 0,
+        "rate": 1500,
+        "accounts": 10000,
+        "opening": 100000,
+        "amount": 1,
+        "hot": 0,
+        "repeats": 0,
+        "seed": 42
+      },
+      "stats": {
+        "elapsed": 60.039844462,
+        "requests": 87752,
+        "posted": 0,
+        "reads": 87752,
+        "replays": 0,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 2248,
+        "rps": 1461.5627469777905,
+        "tps": 0,
+        "average": 26.907073251891696,
+        "p50": 40.479,
+        "p95": 42.111,
+        "p99": 47.871,
+        "max": 70.015,
+        "late": 2248,
+        "busy": 0,
+        "endpoints": {
+          "calibration": {
+            "requests": 87752,
+            "p50": 40.479,
+            "p95": 42.111,
+            "p99": 47.871
+          }
+        },
+        "scheduled": {
+          "requests": 87752,
+          "p50": 40.703,
+          "p95": 42.239,
+          "p99": 48.127
+        },
+        "dispatch": {
+          "requests": 87752,
+          "p50": 0.064,
+          "p95": 0.073,
+          "p99": 0.086
+        }
+      },
+      "audit": null
+    },
+    "start": "2026-12-23T02:34:25.753549886Z",
+    "name": "P0-1500"
+  },
+  {
+    "measuredAt": "2026-12-23T02:37:31.874561853Z",
+    "end": "2026-12-23T02:39:02.287286001Z",
+    "run": {
+      "phase": "complete",
+      "batch": "PT444a3c2176004adf-",
+      "message": "",
+      "done": true,
+      "plan": {
+        "scenario": "transfer",
+        "users": 1,
+        "seconds": 90,
+        "warmup": 30,
+        "ramp": 0,
+        "sleepMs": 0,
+        "rate": 0,
+        "accounts": 10000,
+        "opening": 100000,
+        "amount": 1,
+        "hot": 0,
+        "repeats": 0,
+        "seed": 42
+      },
+      "stats": {
+        "elapsed": 90.002338359,
+        "requests": 24981,
+        "posted": 24981,
+        "reads": 0,
+        "replays": 0,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 0,
+        "rps": 277.559455181666,
+        "tps": 277.559455181666,
+        "average": 3.5896741123253673,
+        "p50": 3.397,
+        "p95": 4.115,
+        "p99": 5.399,
+        "max": 63.199,
+        "late": 0,
+        "busy": 0,
+        "endpoints": {
+          "transfer": {
+            "requests": 24981,
+            "p50": 3.397,
+            "p95": 4.115,
+            "p99": 5.399
+          }
+        },
+        "scheduled": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "dispatch": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "audit": {
+        "opening": "1000000000.00",
+        "closing": "1000000000.00",
+        "difference": "0.00",
+        "posted": 24981,
+        "rejected": 0,
+        "unresolved": 0,
+        "invalidDetails": 0,
+        "mismatches": 0,
+        "negatives": 0,
+        "passed": true
+      }
+    },
+    "name": "P1-1",
+    "start": "2026-12-23T02:36:58.873857497Z"
+  },
+  {
+    "measuredAt": "2026-12-23T02:40:33.477583380Z",
+    "end": "2026-12-23T02:42:04.360363374Z",
+    "run": {
+      "phase": "complete",
+      "batch": "PT0d982055b99044dc-",
+      "message": "",
+      "done": true,
+      "plan": {
+        "scenario": "transfer",
+        "users": 4,
+        "seconds": 90,
+        "warmup": 30,
+        "ramp": 0,
+        "sleepMs": 0,
+        "rate": 0,
+        "accounts": 10000,
+        "opening": 100000,
+        "amount": 1,
+        "hot": 0,
+        "repeats": 0,
+        "seed": 42
+      },
+      "stats": {
+        "elapsed": 90.002356146,
+        "requests": 98078,
+        "posted": 98078,
+        "reads": 0,
+        "replays": 0,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 0,
+        "rps": 1089.727027155821,
+        "tps": 1089.727027155821,
+        "average": 3.6607148494055752,
+        "p50": 3.357,
+        "p95": 5.043,
+        "p99": 6.719,
+        "max": 59.231,
+        "late": 0,
+        "busy": 0,
+        "endpoints": {
+          "transfer": {
+            "requests": 98078,
+            "p50": 3.357,
+            "p95": 5.043,
+            "p99": 6.719
+          }
+        },
+        "scheduled": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "dispatch": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "audit": {
+        "opening": "1000000000.00",
+        "closing": "1000000000.00",
+        "difference": "0.00",
+        "posted": 98078,
+        "rejected": 0,
+        "unresolved": 0,
+        "invalidDetails": 0,
+        "mismatches": 0,
+        "negatives": 0,
+        "passed": true
+      }
+    },
+    "name": "P1-4",
+    "start": "2026-12-23T02:40:02.572997594Z"
+  },
+  {
+    "measuredAt": "2026-12-23T02:43:34.872944940Z",
+    "end": "2026-12-23T02:45:05.877585073Z",
+    "run": {
+      "phase": "complete",
+      "batch": "PT24e034cf02d94bf9-",
+      "message": "",
+      "done": true,
+      "plan": {
+        "scenario": "transfer",
+        "users": 8,
+        "seconds": 90,
+        "warmup": 30,
+        "ramp": 0,
+        "sleepMs": 0,
+        "rate": 0,
+        "accounts": 10000,
+        "opening": 100000,
+        "amount": 1,
+        "hot": 0,
+        "repeats": 0,
+        "seed": 42
+      },
+      "stats": {
+        "elapsed": 90.002587955,
+        "requests": 171775,
+        "posted": 171775,
+        "reads": 0,
+        "replays": 0,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 0,
+        "rps": 1908.5562304706732,
+        "tps": 1908.5562304706732,
+        "average": 4.1821779187891135,
+        "p50": 3.581,
+        "p95": 6.575,
+        "p99": 9.647,
+        "max": 165.503,
+        "late": 0,
+        "busy": 0,
+        "endpoints": {
+          "transfer": {
+            "requests": 171775,
+            "p50": 3.581,
+            "p95": 6.575,
+            "p99": 9.647
+          }
+        },
+        "scheduled": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "dispatch": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "audit": {
+        "opening": "1000000000.00",
+        "closing": "1000000000.00",
+        "difference": "0.00",
+        "posted": 171775,
+        "rejected": 0,
+        "unresolved": 0,
+        "invalidDetails": 0,
+        "mismatches": 0,
+        "negatives": 0,
+        "passed": true
+      }
+    },
+    "name": "P1-8",
+    "start": "2026-12-23T02:43:04.364546756Z"
+  },
+  {
+    "measuredAt": "2026-12-23T02:46:36.874146152Z",
+    "end": "2026-12-23T02:47:51.605779411Z",
+    "run": {
+      "phase": "complete",
+      "batch": "PT827d02adb06142fe-",
+      "message": "达到单阶段请求上限，已提前结束。",
+      "done": true,
+      "plan": {
+        "scenario": "transfer",
+        "users": 16,
+        "seconds": 90,
+        "warmup": 30,
+        "ramp": 0,
+        "sleepMs": 0,
+        "rate": 0,
+        "accounts": 10000,
+        "opening": 100000,
+        "amount": 1,
+        "hot": 0,
+        "repeats": 0,
+        "seed": 42
+      },
+      "stats": {
+        "elapsed": 73.055841926,
+        "requests": 200000,
+        "posted": 200000,
+        "reads": 0,
+        "replays": 0,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 0,
+        "rps": 2737.631854309266,
+        "tps": 2737.631854309266,
+        "average": 5.8347075450000006,
+        "p50": 4.411,
+        "p95": 15.399,
+        "p99": 18.815,
+        "max": 182.783,
+        "late": 0,
+        "busy": 0,
+        "endpoints": {
+          "transfer": {
+            "requests": 200000,
+            "p50": 4.411,
+            "p95": 15.399,
+            "p99": 18.815
+          }
+        },
+        "scheduled": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "dispatch": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "audit": {
+        "opening": "1000000000.00",
+        "closing": "1000000000.00",
+        "difference": "0.00",
+        "posted": 200000,
+        "rejected": 0,
+        "unresolved": 0,
+        "invalidDetails": 0,
+        "mismatches": 0,
+        "negatives": 0,
+        "passed": true
+      }
+    },
+    "name": "P1-16",
+    "start": "2026-12-23T02:46:05.879799053Z"
+  },
+  {
+    "measuredAt": "2026-12-23T02:49:22.396617754Z",
+    "end": "2026-12-23T02:50:26.954164744Z",
+    "run": {
+      "phase": "complete",
+      "batch": "PT3da76e548a4a49b4-",
+      "message": "达到单阶段请求上限，已提前结束。",
+      "done": true,
+      "plan": {
+        "scenario": "transfer",
+        "users": 32,
+        "seconds": 90,
+        "warmup": 30,
+        "ramp": 0,
+        "sleepMs": 0,
+        "rate": 0,
+        "accounts": 10000,
+        "opening": 100000,
+        "amount": 1,
+        "hot": 0,
+        "repeats": 0,
+        "seed": 42
+      },
+      "stats": {
+        "elapsed": 63.063836127,
+        "requests": 200000,
+        "posted": 200000,
+        "reads": 0,
+        "replays": 0,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 0,
+        "rps": 3171.389694677525,
+        "tps": 3171.389694677525,
+        "average": 10.07592091,
+        "p50": 7.715,
+        "p95": 24.543,
+        "p99": 30.031,
+        "max": 204.159,
+        "late": 0,
+        "busy": 0,
+        "endpoints": {
+          "transfer": {
+            "requests": 200000,
+            "p50": 7.715,
+            "p95": 24.543,
+            "p99": 30.031
+          }
+        },
+        "scheduled": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "dispatch": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "audit": {
+        "opening": "1000000000.00",
+        "closing": "1000000000.00",
+        "difference": "0.00",
+        "posted": 200000,
+        "rejected": 0,
+        "unresolved": 0,
+        "invalidDetails": 0,
+        "mismatches": 0,
+        "negatives": 0,
+        "passed": true
+      }
+    },
+    "name": "P1-32",
+    "start": "2026-12-23T02:48:51.608777804Z"
+  },
+  {
+    "measuredAt": "2026-12-23T02:51:57.807872506Z",
+    "end": "2026-12-23T02:53:02.221065246Z",
+    "run": {
+      "phase": "complete",
+      "batch": "PTbb13915d833f45c1-",
+      "message": "达到单阶段请求上限，已提前结束。",
+      "done": true,
+      "plan": {
+        "scenario": "transfer",
+        "users": 64,
+        "seconds": 90,
+        "warmup": 30,
+        "ramp": 0,
+        "sleepMs": 0,
+        "rate": 0,
+        "accounts": 10000,
+        "opening": 100000,
+        "amount": 1,
+        "hot": 0,
+        "repeats": 0,
+        "seed": 42
+      },
+      "stats": {
+        "elapsed": 63.007180667,
+        "requests": 200000,
+        "posted": 200000,
+        "reads": 0,
+        "replays": 0,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 0,
+        "rps": 3174.241378248971,
+        "tps": 3174.241378248971,
+        "average": 20.144993494999998,
+        "p50": 19.695,
+        "p95": 42.143,
+        "p99": 58.527,
+        "max": 265.471,
+        "late": 0,
+        "busy": 0,
+        "endpoints": {
+          "transfer": {
+            "requests": 200000,
+            "p50": 19.695,
+            "p95": 42.143,
+            "p99": 58.527
+          }
+        },
+        "scheduled": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "dispatch": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "audit": {
+        "opening": "1000000000.00",
+        "closing": "1000000000.00",
+        "difference": "0.00",
+        "posted": 200000,
+        "rejected": 0,
+        "unresolved": 0,
+        "invalidDetails": 0,
+        "mismatches": 0,
+        "negatives": 0,
+        "passed": true
+      }
+    },
+    "name": "P1-64",
+    "start": "2026-12-23T02:51:26.956523029Z"
+  },
+  {
+    "measuredAt": "2026-12-23T02:54:33.009494302Z",
+    "end": "2026-12-23T02:55:38.397319419Z",
+    "run": {
+      "phase": "complete",
+      "batch": "PT99c5d3c56f4e40cc-",
+      "message": "达到单阶段请求上限，已提前结束。",
+      "done": true,
+      "plan": {
+        "scenario": "transfer",
+        "users": 128,
+        "seconds": 90,
+        "warmup": 30,
+        "ramp": 0,
+        "sleepMs": 0,
+        "rate": 0,
+        "accounts": 10000,
+        "opening": 100000,
+        "amount": 1,
+        "hot": 0,
+        "repeats": 0,
+        "seed": 42
+      },
+      "stats": {
+        "elapsed": 64.1887438,
+        "requests": 200000,
+        "posted": 200000,
+        "reads": 0,
+        "replays": 0,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 0,
+        "rps": 3115.811093346245,
+        "tps": 3115.811093346245,
+        "average": 41.049195489999995,
+        "p50": 21.407,
+        "p95": 89.855,
+        "p99": 141.695,
+        "max": 430.079,
+        "late": 0,
+        "busy": 0,
+        "endpoints": {
+          "transfer": {
+            "requests": 200000,
+            "p50": 21.407,
+            "p95": 89.855,
+            "p99": 141.695
+          }
+        },
+        "scheduled": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "dispatch": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "audit": {
+        "opening": "1000000000.00",
+        "closing": "1000000000.00",
+        "difference": "0.00",
+        "posted": 200000,
+        "rejected": 0,
+        "unresolved": 0,
+        "invalidDetails": 0,
+        "mismatches": 0,
+        "negatives": 0,
+        "passed": true
+      }
+    },
+    "name": "P1-128",
+    "start": "2026-12-23T02:54:02.222951789Z"
+  },
+  {
+    "measuredAt": "2026-12-23T02:57:09.311807776Z",
+    "end": "2026-12-23T02:58:15.669330379Z",
+    "run": {
+      "phase": "complete",
+      "batch": "PTa3587290d4944fdf-",
+      "message": "达到单阶段请求上限，已提前结束。",
+      "done": true,
+      "plan": {
+        "scenario": "transfer",
+        "users": 256,
+        "seconds": 90,
+        "warmup": 30,
+        "ramp": 0,
+        "sleepMs": 0,
+        "rate": 0,
+        "accounts": 10000,
+        "opening": 100000,
+        "amount": 1,
+        "hot": 0,
+        "repeats": 0,
+        "seed": 42
+      },
+      "stats": {
+        "elapsed": 64.947311353,
+        "requests": 200000,
+        "posted": 200000,
+        "reads": 0,
+        "replays": 0,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 0,
+        "rps": 3079.419237433325,
+        "tps": 3079.419237433325,
+        "average": 83.03125253500001,
+        "p50": 38.271,
+        "p95": 184.703,
+        "p99": 290.559,
+        "max": 649.727,
+        "late": 0,
+        "busy": 0,
+        "endpoints": {
+          "transfer": {
+            "requests": 200000,
+            "p50": 38.271,
+            "p95": 184.703,
+            "p99": 290.559
+          }
+        },
+        "scheduled": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "dispatch": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "audit": {
+        "opening": "1000000000.00",
+        "closing": "1000000000.00",
+        "difference": "0.00",
+        "posted": 200000,
+        "rejected": 0,
+        "unresolved": 0,
+        "invalidDetails": 0,
+        "mismatches": 0,
+        "negatives": 0,
+        "passed": true
+      }
+    },
+    "name": "P1-256",
+    "start": "2026-12-23T02:56:38.399105579Z"
+  },
+  {
+    "measuredAt": "2026-12-23T02:59:58.839889961Z",
+    "start": "2026-12-23T02:59:25.632817259Z",
+    "name": "M-8",
+    "run": {
+      "phase": "complete",
+      "batch": "PTa2d7cea725a84e2c-",
+      "message": "",
+      "done": true,
+      "plan": {
+        "scenario": "transfer",
+        "users": 8,
+        "seconds": 45,
+        "warmup": 30,
+        "ramp": 0,
+        "sleepMs": 0,
+        "rate": 0,
+        "accounts": 10000,
+        "opening": 100000,
+        "amount": 1,
+        "hot": 0,
+        "repeats": 0,
+        "seed": 42
+      },
+      "stats": {
+        "elapsed": 45.006669986,
+        "requests": 84779,
+        "posted": 84779,
+        "reads": 0,
+        "replays": 0,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 0,
+        "rps": 1883.698572375423,
+        "tps": 1883.698572375423,
+        "average": 4.236826171575508,
+        "p50": 3.591,
+        "p95": 5.375,
+        "p99": 10.367,
+        "max": 73.215,
+        "late": 0,
+        "busy": 0,
+        "endpoints": {
+          "transfer": {
+            "requests": 84779,
+            "p50": 3.591,
+            "p95": 5.375,
+            "p99": 10.367
+          }
+        },
+        "scheduled": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "dispatch": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "audit": {
+        "opening": "1000000000.00",
+        "closing": "1000000000.00",
+        "difference": "0.00",
+        "posted": 84779,
+        "rejected": 0,
+        "unresolved": 0,
+        "invalidDetails": 0,
+        "mismatches": 0,
+        "negatives": 0,
+        "passed": true
+      }
+    },
+    "end": "2026-12-23T03:00:44.847216234Z"
+  },
+  {
+    "measuredAt": "2026-12-23T03:02:16.319094400Z",
+    "start": "2026-12-23T03:01:45.028238423Z",
+    "name": "M-16",
+    "run": {
+      "phase": "complete",
+      "batch": "PT8631faf05d454a66-",
+      "message": "",
+      "done": true,
+      "plan": {
+        "scenario": "transfer",
+        "users": 16,
+        "seconds": 45,
+        "warmup": 30,
+        "ramp": 0,
+        "sleepMs": 0,
+        "rate": 0,
+        "accounts": 10000,
+        "opening": 100000,
+        "amount": 1,
+        "hot": 0,
+        "repeats": 0,
+        "seed": 42
+      },
+      "stats": {
+        "elapsed": 45.016680005,
+        "requests": 122639,
+        "posted": 122639,
+        "reads": 0,
+        "replays": 0,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 0,
+        "rps": 2724.301303125386,
+        "tps": 2724.301303125386,
+        "average": 5.863908104273518,
+        "p50": 4.351,
+        "p95": 15.799,
+        "p99": 19.167,
+        "max": 210.431,
+        "late": 0,
+        "busy": 0,
+        "endpoints": {
+          "transfer": {
+            "requests": 122639,
+            "p50": 4.351,
+            "p95": 15.799,
+            "p99": 19.167
+          }
+        },
+        "scheduled": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "dispatch": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "audit": {
+        "opening": "1000000000.00",
+        "closing": "1000000000.00",
+        "difference": "0.00",
+        "posted": 122639,
+        "rejected": 0,
+        "unresolved": 0,
+        "invalidDetails": 0,
+        "mismatches": 0,
+        "negatives": 0,
+        "passed": true
+      }
+    },
+    "end": "2026-12-23T03:03:02.378346521Z"
+  },
+  {
+    "measuredAt": "2026-12-23T03:04:33.219377236Z",
+    "start": "2026-12-23T03:04:02.380568897Z",
+    "name": "M-32",
+    "run": {
+      "phase": "complete",
+      "batch": "PT732ff18a89bf4090-",
+      "message": "",
+      "done": true,
+      "plan": {
+        "scenario": "transfer",
+        "users": 32,
+        "seconds": 45,
+        "warmup": 30,
+        "ramp": 0,
+        "sleepMs": 0,
+        "rate": 0,
+        "accounts": 10000,
+        "opening": 100000,
+        "amount": 1,
+        "hot": 0,
+        "repeats": 0,
+        "seed": 42
+      },
+      "stats": {
+        "elapsed": 45.019495519,
+        "requests": 139696,
+        "posted": 139696,
+        "reads": 0,
+        "replays": 0,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 0,
+        "rps": 3103.0112263484334,
+        "tps": 3103.0112263484334,
+        "average": 10.299284489176499,
+        "p50": 7.711,
+        "p95": 25.103,
+        "p99": 31.791,
+        "max": 165.503,
+        "late": 0,
+        "busy": 0,
+        "endpoints": {
+          "transfer": {
+            "requests": 139696,
+            "p50": 7.711,
+            "p95": 25.103,
+            "p99": 31.791
+          }
+        },
+        "scheduled": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "dispatch": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "audit": {
+        "opening": "1000000000.00",
+        "closing": "1000000000.00",
+        "difference": "0.00",
+        "posted": 139696,
+        "rejected": 0,
+        "unresolved": 0,
+        "invalidDetails": 0,
+        "mismatches": 0,
+        "negatives": 0,
+        "passed": true
+      }
+    },
+    "end": "2026-12-23T03:05:19.131356279Z"
+  },
+  {
+    "measuredAt": "2026-12-23T03:06:50.096940959Z",
+    "start": "2026-12-23T03:06:19.135237208Z",
+    "name": "M-64",
+    "run": {
+      "phase": "complete",
+      "batch": "PTdbc52b8305aa4f86-",
+      "message": "",
+      "done": true,
+      "plan": {
+        "scenario": "transfer",
+        "users": 64,
+        "seconds": 45,
+        "warmup": 30,
+        "ramp": 0,
+        "sleepMs": 0,
+        "rate": 0,
+        "accounts": 10000,
+        "opening": 100000,
+        "amount": 1,
+        "hot": 0,
+        "repeats": 0,
+        "seed": 42
+      },
+      "stats": {
+        "elapsed": 45.045482005,
+        "requests": 139192,
+        "posted": 139192,
+        "reads": 0,
+        "replays": 0,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 0,
+        "rps": 3090.0324251064703,
+        "tps": 3090.0324251064703,
+        "average": 20.687417725156617,
+        "p50": 20.143,
+        "p95": 43.775,
+        "p99": 63.199,
+        "max": 271.871,
+        "late": 0,
+        "busy": 0,
+        "endpoints": {
+          "transfer": {
+            "requests": 139192,
+            "p50": 20.143,
+            "p95": 43.775,
+            "p99": 63.199
+          }
+        },
+        "scheduled": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "dispatch": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "audit": {
+        "opening": "1000000000.00",
+        "closing": "1000000000.00",
+        "difference": "0.00",
+        "posted": 139192,
+        "rejected": 0,
+        "unresolved": 0,
+        "invalidDetails": 0,
+        "mismatches": 0,
+        "negatives": 0,
+        "passed": true
+      }
+    },
+    "end": "2026-12-23T03:07:36.034574606Z"
+  },
+  {
+    "measuredAt": "2026-12-23T03:09:06.955070224Z",
+    "start": "2026-12-23T03:08:36.036713525Z",
+    "name": "M-128",
+    "run": {
+      "phase": "complete",
+      "batch": "PT97967fb5f7d440e9-",
+      "message": "",
+      "done": true,
+      "plan": {
+        "scenario": "transfer",
+        "users": 128,
+        "seconds": 45,
+        "warmup": 30,
+        "ramp": 0,
+        "sleepMs": 0,
+        "rate": 0,
+        "accounts": 10000,
+        "opening": 100000,
+        "amount": 1,
+        "hot": 0,
+        "repeats": 0,
+        "seed": 42
+      },
+      "stats": {
+        "elapsed": 45.059543595,
+        "requests": 139081,
+        "posted": 139081,
+        "reads": 0,
+        "replays": 0,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 0,
+        "rps": 3086.6047213011057,
+        "tps": 3086.6047213011057,
+        "average": 41.42891636528354,
+        "p50": 21.807,
+        "p95": 90.815,
+        "p99": 148.479,
+        "max": 381.439,
+        "late": 0,
+        "busy": 0,
+        "endpoints": {
+          "transfer": {
+            "requests": 139081,
+            "p50": 21.807,
+            "p95": 90.815,
+            "p99": 148.479
+          }
+        },
+        "scheduled": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "dispatch": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "audit": {
+        "opening": "1000000000.00",
+        "closing": "1000000000.00",
+        "difference": "0.00",
+        "posted": 139081,
+        "rejected": 0,
+        "unresolved": 0,
+        "invalidDetails": 0,
+        "mismatches": 0,
+        "negatives": 0,
+        "passed": true
+      }
+    },
+    "end": "2026-12-23T03:09:52.946873001Z"
+  },
+  {
+    "measuredAt": "2026-12-23T03:11:23.929078396Z",
+    "start": "2026-12-23T03:10:52.948580531Z",
+    "name": "M-256",
+    "run": {
+      "phase": "complete",
+      "batch": "PT7a0884b4b34b44df-",
+      "message": "",
+      "done": true,
+      "plan": {
+        "scenario": "transfer",
+        "users": 256,
+        "seconds": 45,
+        "warmup": 30,
+        "ramp": 0,
+        "sleepMs": 0,
+        "rate": 0,
+        "accounts": 10000,
+        "opening": 100000,
+        "amount": 1,
+        "hot": 0,
+        "repeats": 0,
+        "seed": 42
+      },
+      "stats": {
+        "elapsed": 45.109810632,
+        "requests": 138524,
+        "posted": 138524,
+        "reads": 0,
+        "replays": 0,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 0,
+        "rps": 3070.8175906580695,
+        "tps": 3070.8175906580695,
+        "average": 83.2458662325662,
+        "p50": 39.295,
+        "p95": 183.295,
+        "p99": 289.791,
+        "max": 583.167,
+        "late": 0,
+        "busy": 0,
+        "endpoints": {
+          "transfer": {
+            "requests": 138524,
+            "p50": 39.295,
+            "p95": 183.295,
+            "p99": 289.791
+          }
+        },
+        "scheduled": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "dispatch": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "audit": {
+        "opening": "1000000000.00",
+        "closing": "1000000000.00",
+        "difference": "0.00",
+        "posted": 138524,
+        "rejected": 0,
+        "unresolved": 0,
+        "invalidDetails": 0,
+        "mismatches": 0,
+        "negatives": 0,
+        "passed": true
+      }
+    },
+    "end": "2026-12-23T03:12:10.048962468Z"
+  },
+  {
+    "measuredAt": "2026-12-23T03:13:40.225153075Z",
+    "start": "2026-12-23T03:13:10.050900716Z",
+    "name": "P2-50",
+    "run": {
+      "phase": "complete",
+      "batch": "PT8ce47ba934064882-",
+      "message": "",
+      "done": true,
+      "plan": {
+        "scenario": "transfer",
+        "users": 128,
+        "seconds": 300,
+        "warmup": 30,
+        "ramp": 0,
+        "sleepMs": 0,
+        "rate": 50,
+        "accounts": 10000,
+        "opening": 100000,
+        "amount": 1,
+        "hot": 0,
+        "repeats": 0,
+        "seed": 42
+      },
+      "stats": {
+        "elapsed": 300.000074519,
+        "requests": 15000,
+        "posted": 15000,
+        "reads": 0,
+        "replays": 0,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 0,
+        "rps": 49.99998758016975,
+        "tps": 49.99998758016975,
+        "average": 4.405898266666667,
+        "p50": 4.091,
+        "p95": 4.895,
+        "p99": 18.287,
+        "max": 27.183,
+        "late": 0,
+        "busy": 0,
+        "endpoints": {
+          "transfer": {
+            "requests": 15000,
+            "p50": 4.091,
+            "p95": 4.895,
+            "p99": 18.287
+          }
+        },
+        "scheduled": {
+          "requests": 15000,
+          "p50": 4.191,
+          "p95": 5.023,
+          "p99": 18.431
+        },
+        "dispatch": {
+          "requests": 15000,
+          "p50": 0.088,
+          "p95": 0.119,
+          "p99": 0.138
+        }
+      },
+      "audit": {
+        "opening": "1000000000.00",
+        "closing": "1000000000.00",
+        "difference": "0.00",
+        "posted": 15000,
+        "rejected": 0,
+        "unresolved": 0,
+        "invalidDetails": 0,
+        "mismatches": 0,
+        "negatives": 0,
+        "passed": true
+      }
+    },
+    "end": "2026-12-23T03:18:40.342387334Z"
+  },
+  {
+    "measuredAt": "2026-12-23T03:20:10.516875509Z",
+    "start": "2026-12-23T03:19:40.345555216Z",
+    "name": "P2-100",
+    "run": {
+      "phase": "complete",
+      "batch": "PT7a3075eaa0c24182-",
+      "message": "",
+      "done": true,
+      "plan": {
+        "scenario": "transfer",
+        "users": 128,
+        "seconds": 300,
+        "warmup": 30,
+        "ramp": 0,
+        "sleepMs": 0,
+        "rate": 100,
+        "accounts": 10000,
+        "opening": 100000,
+        "amount": 1,
+        "hot": 0,
+        "repeats": 0,
+        "seed": 42
+      },
+      "stats": {
+        "elapsed": 300.000077294,
+        "requests": 30000,
+        "posted": 30000,
+        "reads": 0,
+        "replays": 0,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 0,
+        "rps": 99.99997423533998,
+        "tps": 99.99997423533998,
+        "average": 4.033618133333333,
+        "p50": 3.775,
+        "p95": 4.583,
+        "p99": 12.071,
+        "max": 27.471,
+        "late": 0,
+        "busy": 0,
+        "endpoints": {
+          "transfer": {
+            "requests": 30000,
+            "p50": 3.775,
+            "p95": 4.583,
+            "p99": 12.071
+          }
+        },
+        "scheduled": {
+          "requests": 30000,
+          "p50": 3.871,
+          "p95": 4.703,
+          "p99": 12.159
+        },
+        "dispatch": {
+          "requests": 30000,
+          "p50": 0.08,
+          "p95": 0.103,
+          "p99": 0.117
+        }
+      },
+      "audit": {
+        "opening": "1000000000.00",
+        "closing": "1000000000.00",
+        "difference": "0.00",
+        "posted": 30000,
+        "rejected": 0,
+        "unresolved": 0,
+        "invalidDetails": 0,
+        "mismatches": 0,
+        "negatives": 0,
+        "passed": true
+      }
+    },
+    "end": "2026-12-23T03:25:10.680966806Z"
+  },
+  {
+    "measuredAt": "2026-12-23T03:26:40.876596653Z",
+    "start": "2026-12-23T03:26:10.683624469Z",
+    "name": "P2-200",
+    "run": {
+      "phase": "complete",
+      "batch": "PT8231b199c1e64088-",
+      "message": "",
+      "done": true,
+      "plan": {
+        "scenario": "transfer",
+        "users": 128,
+        "seconds": 300,
+        "warmup": 30,
+        "ramp": 0,
+        "sleepMs": 0,
+        "rate": 200,
+        "accounts": 10000,
+        "opening": 100000,
+        "amount": 1,
+        "hot": 0,
+        "repeats": 0,
+        "seed": 42
+      },
+      "stats": {
+        "elapsed": 300.000083699,
+        "requests": 60000,
+        "posted": 60000,
+        "reads": 0,
+        "replays": 0,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 0,
+        "rps": 199.99994420068222,
+        "tps": 199.99994420068222,
+        "average": 3.8625598,
+        "p50": 3.575,
+        "p95": 4.287,
+        "p99": 14.183,
+        "max": 39.551,
+        "late": 0,
+        "busy": 0,
+        "endpoints": {
+          "transfer": {
+            "requests": 60000,
+            "p50": 3.575,
+            "p95": 4.287,
+            "p99": 14.183
+          }
+        },
+        "scheduled": {
+          "requests": 60000,
+          "p50": 3.647,
+          "p95": 4.383,
+          "p99": 14.271
+        },
+        "dispatch": {
+          "requests": 60000,
+          "p50": 0.072,
+          "p95": 0.083,
+          "p99": 0.092
+        }
+      },
+      "audit": {
+        "opening": "1000000000.00",
+        "closing": "1000000000.00",
+        "difference": "0.00",
+        "posted": 60000,
+        "rejected": 0,
+        "unresolved": 0,
+        "invalidDetails": 0,
+        "mismatches": 0,
+        "negatives": 0,
+        "passed": true
+      }
+    },
+    "end": "2026-12-23T03:31:41.194809849Z"
+  },
+  {
+    "measuredAt": "2026-12-23T03:33:11.413607623Z",
+    "start": "2026-12-23T03:32:41.197525738Z",
+    "name": "P2-400",
+    "run": {
+      "phase": "complete",
+      "batch": "PT0bcb1e6dee684be6-",
+      "message": "",
+      "done": true,
+      "plan": {
+        "scenario": "transfer",
+        "users": 128,
+        "seconds": 300,
+        "warmup": 30,
+        "ramp": 0,
+        "sleepMs": 0,
+        "rate": 400,
+        "accounts": 10000,
+        "opening": 100000,
+        "amount": 1,
+        "hot": 0,
+        "repeats": 0,
+        "seed": 42
+      },
+      "stats": {
+        "elapsed": 300.001304506,
+        "requests": 119911,
+        "posted": 119911,
+        "reads": 0,
+        "replays": 0,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 89,
+        "rps": 399.7015952895691,
+        "tps": 399.7015952895691,
+        "average": 3.8254589070227083,
+        "p50": 3.445,
+        "p95": 4.207,
+        "p99": 16.215,
+        "max": 108.671,
+        "late": 89,
+        "busy": 0,
+        "endpoints": {
+          "transfer": {
+            "requests": 119911,
+            "p50": 3.445,
+            "p95": 4.207,
+            "p99": 16.215
+          }
+        },
+        "scheduled": {
+          "requests": 119911,
+          "p50": 3.519,
+          "p95": 4.287,
+          "p99": 16.319
+        },
+        "dispatch": {
+          "requests": 119911,
+          "p50": 0.071,
+          "p95": 0.081,
+          "p99": 0.089
+        }
+      },
+      "audit": {
+        "opening": "1000000000.00",
+        "closing": "1000000000.00",
+        "difference": "0.00",
+        "posted": 119911,
+        "rejected": 0,
+        "unresolved": 0,
+        "invalidDetails": 0,
+        "mismatches": 0,
+        "negatives": 0,
+        "passed": true
+      }
+    },
+    "end": "2026-12-23T03:38:12.100134551Z"
+  },
+  {
+    "measuredAt": "2026-12-23T03:39:23.960117911Z",
+    "start": "2026-12-23T03:38:50.505507063Z",
+    "name": "M-144",
+    "run": {
+      "phase": "complete",
+      "batch": "PT92b0ef4586e04293-",
+      "message": "",
+      "done": true,
+      "plan": {
+        "scenario": "transfer",
+        "users": 144,
+        "seconds": 45,
+        "warmup": 30,
+        "ramp": 0,
+        "sleepMs": 0,
+        "rate": 0,
+        "accounts": 10000,
+        "opening": 100000,
+        "amount": 1,
+        "hot": 0,
+        "repeats": 0,
+        "seed": 42
+      },
+      "stats": {
+        "elapsed": 45.050498903,
+        "requests": 121631,
+        "posted": 121631,
+        "reads": 0,
+        "replays": 0,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 0,
+        "rps": 2699.8813101246337,
+        "tps": 2699.8813101246337,
+        "average": 53.19650400802427,
+        "p50": 49.663,
+        "p95": 102.591,
+        "p99": 149.887,
+        "max": 294.655,
+        "late": 0,
+        "busy": 0,
+        "endpoints": {
+          "transfer": {
+            "requests": 121631,
+            "p50": 49.663,
+            "p95": 102.591,
+            "p99": 149.887
+          }
+        },
+        "scheduled": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "dispatch": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "audit": {
+        "opening": "1000000000.00",
+        "closing": "1000000000.00",
+        "difference": "0.00",
+        "posted": 121631,
+        "rejected": 0,
+        "unresolved": 0,
+        "invalidDetails": 0,
+        "mismatches": 0,
+        "negatives": 0,
+        "passed": true
+      }
+    },
+    "end": "2026-12-23T03:40:10.604391982Z"
+  },
+  {
+    "measuredAt": "2026-12-23T03:41:42.402462246Z",
+    "start": "2026-12-23T03:41:10.902342761Z",
+    "name": "M-160",
+    "run": {
+      "phase": "complete",
+      "batch": "PT9bbdb34a5c854f9a-",
+      "message": "",
+      "done": true,
+      "plan": {
+        "scenario": "transfer",
+        "users": 160,
+        "seconds": 45,
+        "warmup": 30,
+        "ramp": 0,
+        "sleepMs": 0,
+        "rate": 0,
+        "accounts": 10000,
+        "opening": 100000,
+        "amount": 1,
+        "hot": 0,
+        "repeats": 0,
+        "seed": 42
+      },
+      "stats": {
+        "elapsed": 45.066280247,
+        "requests": 140712,
+        "posted": 140712,
+        "reads": 0,
+        "replays": 0,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 0,
+        "rps": 3122.3344644550957,
+        "tps": 3122.3344644550957,
+        "average": 51.191007191995,
+        "p50": 24.255,
+        "p95": 107.903,
+        "p99": 181.247,
+        "max": 410.367,
+        "late": 0,
+        "busy": 0,
+        "endpoints": {
+          "transfer": {
+            "requests": 140712,
+            "p50": 24.255,
+            "p95": 107.903,
+            "p99": 181.247
+          }
+        },
+        "scheduled": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "dispatch": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "audit": {
+        "opening": "1000000000.00",
+        "closing": "1000000000.00",
+        "difference": "0.00",
+        "posted": 140712,
+        "rejected": 0,
+        "unresolved": 0,
+        "invalidDetails": 0,
+        "mismatches": 0,
+        "negatives": 0,
+        "passed": true
+      }
+    },
+    "end": "2026-12-23T03:42:28.711399143Z"
+  },
+  {
+    "measuredAt": "2026-12-23T03:43:59.968250732Z",
+    "start": "2026-12-23T03:43:28.713867662Z",
+    "name": "M-192",
+    "run": {
+      "phase": "complete",
+      "batch": "PTc21435c9d4164064-",
+      "message": "",
+      "done": true,
+      "plan": {
+        "scenario": "transfer",
+        "users": 192,
+        "seconds": 45,
+        "warmup": 30,
+        "ramp": 0,
+        "sleepMs": 0,
+        "rate": 0,
+        "accounts": 10000,
+        "opening": 100000,
+        "amount": 1,
+        "hot": 0,
+        "repeats": 0,
+        "seed": 42
+      },
+      "stats": {
+        "elapsed": 45.089685036,
+        "requests": 140993,
+        "posted": 140993,
+        "reads": 0,
+        "replays": 0,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 0,
+        "rps": 3126.945772351924,
+        "tps": 3126.945772351924,
+        "average": 61.32889567567184,
+        "p50": 26.255,
+        "p95": 134.783,
+        "p99": 217.855,
+        "max": 419.839,
+        "late": 0,
+        "busy": 0,
+        "endpoints": {
+          "transfer": {
+            "requests": 140993,
+            "p50": 26.255,
+            "p95": 134.783,
+            "p99": 217.855
+          }
+        },
+        "scheduled": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "dispatch": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "audit": {
+        "opening": "1000000000.00",
+        "closing": "1000000000.00",
+        "difference": "0.00",
+        "posted": 140993,
+        "rejected": 0,
+        "unresolved": 0,
+        "invalidDetails": 0,
+        "mismatches": 0,
+        "negatives": 0,
+        "passed": true
+      }
+    },
+    "end": "2026-12-23T03:44:45.902286987Z"
+  },
+  {
+    "measuredAt": "2026-12-23T03:46:16.216380402Z",
+    "start": "2026-12-23T03:45:45.905352164Z",
+    "name": "V-200-43",
+    "run": {
+      "phase": "complete",
+      "batch": "PTbdd0c98b05f344cc-",
+      "message": "",
+      "done": true,
+      "plan": {
+        "scenario": "transfer",
+        "users": 128,
+        "seconds": 300,
+        "warmup": 30,
+        "ramp": 0,
+        "sleepMs": 0,
+        "rate": 200,
+        "accounts": 10000,
+        "opening": 100000,
+        "amount": 1,
+        "hot": 0,
+        "repeats": 0,
+        "seed": 43
+      },
+      "stats": {
+        "elapsed": 300.000109812,
+        "requests": 59993,
+        "posted": 59993,
+        "reads": 0,
+        "replays": 0,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 7,
+        "rps": 199.97659346723438,
+        "tps": 199.97659346723438,
+        "average": 3.8689569616455253,
+        "p50": 3.569,
+        "p95": 4.243,
+        "p99": 13.871,
+        "max": 48.479,
+        "late": 7,
+        "busy": 0,
+        "endpoints": {
+          "transfer": {
+            "requests": 59993,
+            "p50": 3.569,
+            "p95": 4.243,
+            "p99": 13.871
+          }
+        },
+        "scheduled": {
+          "requests": 59993,
+          "p50": 3.647,
+          "p95": 4.351,
+          "p99": 14.143
+        },
+        "dispatch": {
+          "requests": 59993,
+          "p50": 0.073,
+          "p95": 0.087,
+          "p99": 0.108
+        }
+      },
+      "audit": {
+        "opening": "1000000000.00",
+        "closing": "1000000000.00",
+        "difference": "0.00",
+        "posted": 59993,
+        "rejected": 0,
+        "unresolved": 0,
+        "invalidDetails": 0,
+        "mismatches": 0,
+        "negatives": 0,
+        "passed": true
+      }
+    },
+    "end": "2026-12-23T03:51:16.553293412Z"
+  },
+  {
+    "measuredAt": "2026-12-23T03:52:46.758700464Z",
+    "start": "2026-12-23T03:52:16.557319057Z",
+    "name": "V-200-44",
+    "run": {
+      "phase": "complete",
+      "batch": "PT569f35c26a204376-",
+      "message": "",
+      "done": true,
+      "plan": {
+        "scenario": "transfer",
+        "users": 128,
+        "seconds": 300,
+        "warmup": 30,
+        "ramp": 0,
+        "sleepMs": 0,
+        "rate": 200,
+        "accounts": 10000,
+        "opening": 100000,
+        "amount": 1,
+        "hot": 0,
+        "repeats": 0,
+        "seed": 44
+      },
+      "stats": {
+        "elapsed": 300.000123144,
+        "requests": 59988,
+        "posted": 59988,
+        "reads": 0,
+        "replays": 0,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 12,
+        "rps": 199.9599179204529,
+        "tps": 199.9599179204529,
+        "average": 3.7961167900246715,
+        "p50": 3.515,
+        "p95": 4.239,
+        "p99": 13.543,
+        "max": 70.399,
+        "late": 12,
+        "busy": 0,
+        "endpoints": {
+          "transfer": {
+            "requests": 59988,
+            "p50": 3.515,
+            "p95": 4.239,
+            "p99": 13.543
+          }
+        },
+        "scheduled": {
+          "requests": 59988,
+          "p50": 3.599,
+          "p95": 4.319,
+          "p99": 13.631
+        },
+        "dispatch": {
+          "requests": 59988,
+          "p50": 0.07,
+          "p95": 0.08,
+          "p99": 0.089
+        }
+      },
+      "audit": {
+        "opening": "1000000000.00",
+        "closing": "1000000000.00",
+        "difference": "0.00",
+        "posted": 59988,
+        "rejected": 0,
+        "unresolved": 0,
+        "invalidDetails": 0,
+        "mismatches": 0,
+        "negatives": 0,
+        "passed": true
+      }
+    },
+    "end": "2026-12-23T03:57:47.197741298Z"
+  },
+  {
+    "measuredAt": "2026-12-23T03:59:17.428433141Z",
+    "start": "2026-12-23T03:58:47.200458655Z",
+    "name": "V-300",
+    "run": {
+      "phase": "complete",
+      "batch": "PT74bf2b045b004dbd-",
+      "message": "",
+      "done": true,
+      "plan": {
+        "scenario": "transfer",
+        "users": 128,
+        "seconds": 300,
+        "warmup": 30,
+        "ramp": 0,
+        "sleepMs": 0,
+        "rate": 300,
+        "accounts": 10000,
+        "opening": 100000,
+        "amount": 1,
+        "hot": 0,
+        "repeats": 0,
+        "seed": 42
+      },
+      "stats": {
+        "elapsed": 300.000513519,
+        "requests": 89993,
+        "posted": 89993,
+        "reads": 0,
+        "replays": 0,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 7,
+        "rps": 299.97615318848597,
+        "tps": 299.97615318848597,
+        "average": 3.798243130021224,
+        "p50": 3.453,
+        "p95": 4.191,
+        "p99": 15.263,
+        "max": 106.623,
+        "late": 7,
+        "busy": 0,
+        "endpoints": {
+          "transfer": {
+            "requests": 89993,
+            "p50": 3.453,
+            "p95": 4.191,
+            "p99": 15.263
+          }
+        },
+        "scheduled": {
+          "requests": 89993,
+          "p50": 3.535,
+          "p95": 4.287,
+          "p99": 15.487
+        },
+        "dispatch": {
+          "requests": 89993,
+          "p50": 0.069,
+          "p95": 0.085,
+          "p99": 0.103
+        }
+      },
+      "audit": {
+        "opening": "1000000000.00",
+        "closing": "1000000000.00",
+        "difference": "0.00",
+        "posted": 89993,
+        "rejected": 0,
+        "unresolved": 0,
+        "invalidDetails": 0,
+        "mismatches": 0,
+        "negatives": 0,
+        "passed": true
+      }
+    },
+    "end": "2026-12-23T04:04:17.987190623Z"
+  },
+  {
+    "measuredAt": "2026-12-23T04:05:48.264865921Z",
+    "start": "2026-12-23T04:05:17.989249467Z",
+    "name": "V-600",
+    "run": {
+      "phase": "complete",
+      "batch": "PT7da55f02c2b243c8-",
+      "message": "",
+      "done": true,
+      "plan": {
+        "scenario": "transfer",
+        "users": 128,
+        "seconds": 300,
+        "warmup": 30,
+        "ramp": 0,
+        "sleepMs": 0,
+        "rate": 600,
+        "accounts": 10000,
+        "opening": 100000,
+        "amount": 1,
+        "hot": 0,
+        "repeats": 0,
+        "seed": 42
+      },
+      "stats": {
+        "elapsed": 300.001743472,
+        "requests": 179767,
+        "posted": 179767,
+        "reads": 0,
+        "replays": 0,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 233,
+        "rps": 599.2198509232269,
+        "tps": 599.2198509232269,
+        "average": 3.7613387996684597,
+        "p50": 3.417,
+        "p95": 4.131,
+        "p99": 15.783,
+        "max": 154.495,
+        "late": 233,
+        "busy": 0,
+        "endpoints": {
+          "transfer": {
+            "requests": 179767,
+            "p50": 3.417,
+            "p95": 4.131,
+            "p99": 15.783
+          }
+        },
+        "scheduled": {
+          "requests": 179767,
+          "p50": 3.503,
+          "p95": 4.223,
+          "p99": 16.063
+        },
+        "dispatch": {
+          "requests": 179767,
+          "p50": 0.07,
+          "p95": 0.085,
+          "p99": 0.104
+        }
+      },
+      "audit": {
+        "opening": "1000000000.00",
+        "closing": "1000000000.00",
+        "difference": "0.00",
+        "posted": 179767,
+        "rejected": 0,
+        "unresolved": 0,
+        "invalidDetails": 0,
+        "mismatches": 0,
+        "negatives": 0,
+        "passed": true
+      }
+    },
+    "end": "2026-12-23T04:10:49.347823767Z"
+  },
+  {
+    "name": "V-100-43",
+    "start": "2026-12-23T04:28:04.946138619Z",
+    "measuredAt": "2026-12-23T04:28:37.655556570Z",
+    "end": "2026-12-23T04:33:38.084675600Z",
+    "run": {
+      "phase": "complete",
+      "batch": "PTb0c13cf544164679-",
+      "message": "",
+      "done": true,
+      "plan": {
+        "scenario": "transfer",
+        "users": 128,
+        "seconds": 300,
+        "warmup": 30,
+        "ramp": 0,
+        "sleepMs": 0,
+        "rate": 100,
+        "accounts": 10000,
+        "opening": 100000,
+        "amount": 1,
+        "hot": 0,
+        "repeats": 0,
+        "seed": 43
+      },
+      "stats": {
+        "elapsed": 300.000079158,
+        "requests": 29982,
+        "posted": 29982,
+        "reads": 0,
+        "replays": 0,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 18,
+        "rps": 99.93997362983856,
+        "tps": 99.93997362983856,
+        "average": 4.124102661596958,
+        "p50": 3.719,
+        "p95": 4.603,
+        "p99": 16.735,
+        "max": 60.991,
+        "late": 18,
+        "busy": 0,
+        "endpoints": {
+          "transfer": {
+            "requests": 29982,
+            "p50": 3.719,
+            "p95": 4.603,
+            "p99": 16.735
+          }
+        },
+        "scheduled": {
+          "requests": 29982,
+          "p50": 3.807,
+          "p95": 4.735,
+          "p99": 17.791
+        },
+        "dispatch": {
+          "requests": 29982,
+          "p50": 0.077,
+          "p95": 0.107,
+          "p99": 0.141
+        }
+      },
+      "audit": {
+        "opening": "1000000000.00",
+        "closing": "1000000000.00",
+        "difference": "0.00",
+        "posted": 29982,
+        "rejected": 0,
+        "unresolved": 0,
+        "invalidDetails": 0,
+        "mismatches": 0,
+        "negatives": 0,
+        "passed": true
+      }
+    }
+  },
+  {
+    "name": "V-100-44",
+    "start": "2026-12-23T04:34:38.358275135Z",
+    "measuredAt": "2026-12-23T04:35:08.759169772Z",
+    "end": "2026-12-23T04:40:09.064722185Z",
+    "run": {
+      "phase": "complete",
+      "batch": "PTead73dec3f5c453b-",
+      "message": "",
+      "done": true,
+      "plan": {
+        "scenario": "transfer",
+        "users": 128,
+        "seconds": 300,
+        "warmup": 30,
+        "ramp": 0,
+        "sleepMs": 0,
+        "rate": 100,
+        "accounts": 10000,
+        "opening": 100000,
+        "amount": 1,
+        "hot": 0,
+        "repeats": 0,
+        "seed": 44
+      },
+      "stats": {
+        "elapsed": 300.000108984,
+        "requests": 29989,
+        "posted": 29989,
+        "reads": 0,
+        "replays": 0,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 11,
+        "rps": 99.9632970186668,
+        "tps": 99.9632970186668,
+        "average": 4.190834772750009,
+        "p50": 3.751,
+        "p95": 4.631,
+        "p99": 19.695,
+        "max": 112.319,
+        "late": 11,
+        "busy": 0,
+        "endpoints": {
+          "transfer": {
+            "requests": 29989,
+            "p50": 3.751,
+            "p95": 4.631,
+            "p99": 19.695
+          }
+        },
+        "scheduled": {
+          "requests": 29989,
+          "p50": 3.839,
+          "p95": 4.735,
+          "p99": 19.967
+        },
+        "dispatch": {
+          "requests": 29989,
+          "p50": 0.076,
+          "p95": 0.098,
+          "p99": 0.113
+        }
+      },
+      "audit": {
+        "opening": "1000000000.00",
+        "closing": "1000000000.00",
+        "difference": "0.00",
+        "posted": 29989,
+        "rejected": 0,
+        "unresolved": 0,
+        "invalidDetails": 0,
+        "mismatches": 0,
+        "negatives": 0,
+        "passed": true
+      }
+    }
+  },
+  {
+    "name": "P3-balance",
+    "start": "2026-12-23T04:41:09.068766688Z",
+    "measuredAt": "2026-12-23T04:41:39.458247969Z",
+    "end": "2026-12-23T04:44:39.506980500Z",
+    "run": {
+      "phase": "complete",
+      "batch": "PT10d078346f5c475a-",
+      "message": "",
+      "done": true,
+      "plan": {
+        "scenario": "balance",
+        "users": 128,
+        "seconds": 180,
+        "warmup": 30,
+        "ramp": 0,
+        "sleepMs": 0,
+        "rate": 70,
+        "accounts": 10000,
+        "opening": 100000,
+        "amount": 1,
+        "hot": 0,
+        "repeats": 0,
+        "seed": 42
+      },
+      "stats": {
+        "elapsed": 180.000090726,
+        "requests": 12600,
+        "posted": 0,
+        "reads": 12600,
+        "replays": 0,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 0,
+        "rps": 69.99996471768445,
+        "tps": 0,
+        "average": 0.8811221428571429,
+        "p50": 0.738,
+        "p95": 1.08,
+        "p99": 4.191,
+        "max": 56.543,
+        "late": 0,
+        "busy": 0,
+        "endpoints": {
+          "balance": {
+            "requests": 12600,
+            "p50": 0.738,
+            "p95": 1.08,
+            "p99": 4.191
+          }
+        },
+        "scheduled": {
+          "requests": 12600,
+          "p50": 0.815,
+          "p95": 1.183,
+          "p99": 4.383
+        },
+        "dispatch": {
+          "requests": 12600,
+          "p50": 0.076,
+          "p95": 0.097,
+          "p99": 0.109
+        }
+      },
+      "audit": {
+        "opening": "1000000000.00",
+        "closing": "1000000000.00",
+        "difference": "0.00",
+        "posted": 0,
+        "rejected": 0,
+        "unresolved": 0,
+        "invalidDetails": 0,
+        "mismatches": 0,
+        "negatives": 0,
+        "passed": true
+      }
+    }
+  },
+  {
+    "name": "P3-summary",
+    "start": "2026-12-23T04:45:39.509684312Z",
+    "measuredAt": "2026-12-23T04:46:09.821308462Z",
+    "end": "2026-12-23T04:49:09.863972552Z",
+    "run": {
+      "phase": "complete",
+      "batch": "PTe4b82e0d76884cc6-",
+      "message": "",
+      "done": true,
+      "plan": {
+        "scenario": "summary",
+        "users": 128,
+        "seconds": 180,
+        "warmup": 30,
+        "ramp": 0,
+        "sleepMs": 0,
+        "rate": 70,
+        "accounts": 10000,
+        "opening": 100000,
+        "amount": 1,
+        "hot": 0,
+        "repeats": 0,
+        "seed": 42
+      },
+      "stats": {
+        "elapsed": 180.000082126,
+        "requests": 12600,
+        "posted": 0,
+        "reads": 12600,
+        "replays": 0,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 0,
+        "rps": 69.99996806212569,
+        "tps": 0,
+        "average": 1.210568888888889,
+        "p50": 1.116,
+        "p95": 1.575,
+        "p99": 3.121,
+        "max": 44.255,
+        "late": 0,
+        "busy": 0,
+        "endpoints": {
+          "summary": {
+            "requests": 12600,
+            "p50": 1.116,
+            "p95": 1.575,
+            "p99": 3.121
+          }
+        },
+        "scheduled": {
+          "requests": 12600,
+          "p50": 1.191,
+          "p95": 1.671,
+          "p99": 3.263
+        },
+        "dispatch": {
+          "requests": 12600,
+          "p50": 0.072,
+          "p95": 0.092,
+          "p99": 0.103
+        }
+      },
+      "audit": {
+        "opening": "1000000000.00",
+        "closing": "1000000000.00",
+        "difference": "0.00",
+        "posted": 0,
+        "rejected": 0,
+        "unresolved": 0,
+        "invalidDetails": 0,
+        "mismatches": 0,
+        "negatives": 0,
+        "passed": true
+      }
+    }
+  },
+  {
+    "name": "P4-mixed",
+    "start": "2026-12-23T04:50:09.865867703Z",
+    "measuredAt": "2026-12-23T04:50:40.051805108Z",
+    "end": "2026-12-23T04:53:40.134176984Z",
+    "run": {
+      "phase": "complete",
+      "batch": "PTd81a6ef1f52b4249-",
+      "message": "",
+      "done": true,
+      "plan": {
+        "scenario": "mixed",
+        "users": 128,
+        "seconds": 180,
+        "warmup": 30,
+        "ramp": 0,
+        "sleepMs": 0,
+        "rate": 70,
+        "accounts": 10000,
+        "opening": 100000,
+        "amount": 1,
+        "hot": 0,
+        "repeats": 0,
+        "seed": 42
+      },
+      "stats": {
+        "elapsed": 180.000085133,
+        "requests": 12600,
+        "posted": 6300,
+        "reads": 6300,
+        "replays": 0,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 0,
+        "rps": 69.99996689273789,
+        "tps": 34.999983446368944,
+        "average": 2.5574441269841266,
+        "p50": 3.411,
+        "p95": 4.507,
+        "p99": 5.895,
+        "max": 29.039,
+        "late": 0,
+        "busy": 0,
+        "endpoints": {
+          "balance": {
+            "requests": 3150,
+            "p50": 0.632,
+            "p95": 0.941,
+            "p99": 4.147
+          },
+          "summary": {
+            "requests": 3150,
+            "p50": 1.072,
+            "p95": 1.459,
+            "p99": 1.778
+          },
+          "transfer": {
+            "requests": 6300,
+            "p50": 3.971,
+            "p95": 4.739,
+            "p99": 12.863
+          }
+        },
+        "scheduled": {
+          "requests": 12600,
+          "p50": 3.487,
+          "p95": 4.607,
+          "p99": 5.983
+        },
+        "dispatch": {
+          "requests": 12600,
+          "p50": 0.079,
+          "p95": 0.105,
+          "p99": 0.118
+        }
+      },
+      "audit": {
+        "opening": "1000000000.00",
+        "closing": "1000000000.00",
+        "difference": "0.00",
+        "posted": 6300,
+        "rejected": 0,
+        "unresolved": 0,
+        "invalidDetails": 0,
+        "mismatches": 0,
+        "negatives": 0,
+        "passed": true
+      }
+    }
+  },
+  {
+    "name": "P5-uniform",
+    "start": "2026-12-23T04:54:40.136032271Z",
+    "measuredAt": "2026-12-23T04:55:10.332697662Z",
+    "end": "2026-12-23T04:58:10.427528713Z",
+    "run": {
+      "phase": "complete",
+      "batch": "PTd928fbae71d64e73-",
+      "message": "",
+      "done": true,
+      "plan": {
+        "scenario": "transfer",
+        "users": 128,
+        "seconds": 180,
+        "warmup": 30,
+        "ramp": 0,
+        "sleepMs": 0,
+        "rate": 70,
+        "accounts": 10000,
+        "opening": 100000,
+        "amount": 1,
+        "hot": 0,
+        "repeats": 0,
+        "seed": 42
+      },
+      "stats": {
+        "elapsed": 180.000125435,
+        "requests": 12599,
+        "posted": 12599,
+        "reads": 0,
+        "replays": 0,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 1,
+        "rps": 69.9943956680721,
+        "tps": 69.9943956680721,
+        "average": 4.073507659338043,
+        "p50": 3.775,
+        "p95": 4.619,
+        "p99": 15.039,
+        "max": 32.015,
+        "late": 1,
+        "busy": 0,
+        "endpoints": {
+          "transfer": {
+            "requests": 12599,
+            "p50": 3.775,
+            "p95": 4.619,
+            "p99": 15.039
+          }
+        },
+        "scheduled": {
+          "requests": 12599,
+          "p50": 3.871,
+          "p95": 4.735,
+          "p99": 15.167
+        },
+        "dispatch": {
+          "requests": 12599,
+          "p50": 0.08,
+          "p95": 0.102,
+          "p99": 0.115
+        }
+      },
+      "audit": {
+        "opening": "1000000000.00",
+        "closing": "1000000000.00",
+        "difference": "0.00",
+        "posted": 12599,
+        "rejected": 0,
+        "unresolved": 0,
+        "invalidDetails": 0,
+        "mismatches": 0,
+        "negatives": 0,
+        "passed": true
+      }
+    }
+  },
+  {
+    "name": "P5-hot20",
+    "start": "2026-12-23T04:59:10.429274738Z",
+    "measuredAt": "2026-12-23T04:59:40.611344459Z",
+    "end": "2026-12-23T05:02:40.706537736Z",
+    "run": {
+      "phase": "complete",
+      "batch": "PT5f2e4ac242924f62-",
+      "message": "",
+      "done": true,
+      "plan": {
+        "scenario": "transfer",
+        "users": 128,
+        "seconds": 180,
+        "warmup": 30,
+        "ramp": 0,
+        "sleepMs": 0,
+        "rate": 70,
+        "accounts": 10000,
+        "opening": 100000,
+        "amount": 1,
+        "hot": 20,
+        "repeats": 0,
+        "seed": 42
+      },
+      "stats": {
+        "elapsed": 180.000091142,
+        "requests": 12600,
+        "posted": 12600,
+        "reads": 0,
+        "replays": 0,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 0,
+        "rps": 69.99996455590683,
+        "tps": 69.99996455590683,
+        "average": 4.141827460317461,
+        "p50": 3.857,
+        "p95": 4.671,
+        "p99": 14.463,
+        "max": 45.759,
+        "late": 0,
+        "busy": 0,
+        "endpoints": {
+          "transfer": {
+            "requests": 12600,
+            "p50": 3.857,
+            "p95": 4.671,
+            "p99": 14.463
+          }
+        },
+        "scheduled": {
+          "requests": 12600,
+          "p50": 3.951,
+          "p95": 4.767,
+          "p99": 14.591
+        },
+        "dispatch": {
+          "requests": 12600,
+          "p50": 0.079,
+          "p95": 0.099,
+          "p99": 0.113
+        }
+      },
+      "audit": {
+        "opening": "1000000000.00",
+        "closing": "1000000000.00",
+        "difference": "0.00",
+        "posted": 12600,
+        "rejected": 0,
+        "unresolved": 0,
+        "invalidDetails": 0,
+        "mismatches": 0,
+        "negatives": 0,
+        "passed": true
+      }
+    }
+  },
+  {
+    "name": "P5-hot80",
+    "start": "2026-12-23T05:03:40.708513798Z",
+    "measuredAt": "2026-12-23T05:04:10.890247762Z",
+    "end": "2026-12-23T05:07:10.983407742Z",
+    "run": {
+      "phase": "complete",
+      "batch": "PT733c7a5f46364f6e-",
+      "message": "",
+      "done": true,
+      "plan": {
+        "scenario": "transfer",
+        "users": 128,
+        "seconds": 180,
+        "warmup": 30,
+        "ramp": 0,
+        "sleepMs": 0,
+        "rate": 70,
+        "accounts": 10000,
+        "opening": 100000,
+        "amount": 1,
+        "hot": 80,
+        "repeats": 0,
+        "seed": 42
+      },
+      "stats": {
+        "elapsed": 180.000097115,
+        "requests": 12599,
+        "posted": 12599,
+        "reads": 0,
+        "replays": 0,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 1,
+        "rps": 69.99440668051776,
+        "tps": 69.99440668051776,
+        "average": 4.246000634971029,
+        "p50": 3.937,
+        "p95": 4.807,
+        "p99": 15.655,
+        "max": 30.415,
+        "late": 1,
+        "busy": 0,
+        "endpoints": {
+          "transfer": {
+            "requests": 12599,
+            "p50": 3.937,
+            "p95": 4.807,
+            "p99": 15.655
+          }
+        },
+        "scheduled": {
+          "requests": 12599,
+          "p50": 4.031,
+          "p95": 4.927,
+          "p99": 15.743
+        },
+        "dispatch": {
+          "requests": 12599,
+          "p50": 0.08,
+          "p95": 0.114,
+          "p99": 0.132
+        }
+      },
+      "audit": {
+        "opening": "1000000000.00",
+        "closing": "1000000000.00",
+        "difference": "0.00",
+        "posted": 12599,
+        "rejected": 0,
+        "unresolved": 0,
+        "invalidDetails": 0,
+        "mismatches": 0,
+        "negatives": 0,
+        "passed": true
+      }
+    }
+  },
+  {
+    "name": "P5-debit",
+    "start": "2026-12-23T05:08:10.984967838Z",
+    "measuredAt": "2026-12-23T05:08:41.181555280Z",
+    "end": "2026-12-23T05:11:41.273776751Z",
+    "run": {
+      "phase": "complete",
+      "batch": "PT84435d49a9494465-",
+      "message": "",
+      "done": true,
+      "plan": {
+        "scenario": "debit",
+        "users": 128,
+        "seconds": 180,
+        "warmup": 30,
+        "ramp": 0,
+        "sleepMs": 0,
+        "rate": 70,
+        "accounts": 10000,
+        "opening": 300000,
+        "amount": 1,
+        "hot": 0,
+        "repeats": 0,
+        "seed": 42
+      },
+      "stats": {
+        "elapsed": 180.000085431,
+        "requests": 12600,
+        "posted": 12600,
+        "reads": 0,
+        "replays": 0,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 0,
+        "rps": 69.9999667768491,
+        "tps": 69.9999667768491,
+        "average": 4.0792191269841265,
+        "p50": 3.867,
+        "p95": 4.643,
+        "p99": 11.543,
+        "max": 43.455,
+        "late": 0,
+        "busy": 0,
+        "endpoints": {
+          "debit": {
+            "requests": 12600,
+            "p50": 3.867,
+            "p95": 4.643,
+            "p99": 11.543
+          }
+        },
+        "scheduled": {
+          "requests": 12600,
+          "p50": 3.951,
+          "p95": 4.767,
+          "p99": 11.711
+        },
+        "dispatch": {
+          "requests": 12600,
+          "p50": 0.082,
+          "p95": 0.106,
+          "p99": 0.119
+        }
+      },
+      "audit": {
+        "opening": "3000000000.00",
+        "closing": "3000000000.00",
+        "difference": "0.00",
+        "posted": 12600,
+        "rejected": 0,
+        "unresolved": 0,
+        "invalidDetails": 0,
+        "mismatches": 0,
+        "negatives": 0,
+        "passed": true
+      }
+    }
+  },
+  {
+    "name": "P6-10",
+    "start": "2026-12-23T05:12:41.275127414Z",
+    "measuredAt": "2026-12-23T05:13:11.463334144Z",
+    "end": "2026-12-23T05:16:11.551314055Z",
+    "run": {
+      "phase": "complete",
+      "batch": "PT627cc1ee8bd74257-",
+      "message": "",
+      "done": true,
+      "plan": {
+        "scenario": "transfer",
+        "users": 128,
+        "seconds": 180,
+        "warmup": 30,
+        "ramp": 0,
+        "sleepMs": 0,
+        "rate": 70,
+        "accounts": 10000,
+        "opening": 100000,
+        "amount": 1,
+        "hot": 0,
+        "repeats": 10,
+        "seed": 42
+      },
+      "stats": {
+        "elapsed": 180.000121254,
+        "requests": 12600,
+        "posted": 11317,
+        "reads": 0,
+        "replays": 1283,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 0,
+        "rps": 69.99995284569843,
+        "tps": 62.87217986942613,
+        "average": 3.995425317460317,
+        "p50": 3.831,
+        "p95": 4.611,
+        "p99": 15.095,
+        "max": 55.039,
+        "late": 0,
+        "busy": 0,
+        "endpoints": {
+          "transfer": {
+            "requests": 12600,
+            "p50": 3.831,
+            "p95": 4.611,
+            "p99": 15.095
+          }
+        },
+        "scheduled": {
+          "requests": 12600,
+          "p50": 3.919,
+          "p95": 4.703,
+          "p99": 15.231
+        },
+        "dispatch": {
+          "requests": 12600,
+          "p50": 0.078,
+          "p95": 0.097,
+          "p99": 0.109
+        }
+      },
+      "audit": {
+        "opening": "1000000000.00",
+        "closing": "1000000000.00",
+        "difference": "0.00",
+        "posted": 11317,
+        "rejected": 0,
+        "unresolved": 0,
+        "invalidDetails": 0,
+        "mismatches": 0,
+        "negatives": 0,
+        "passed": true
+      }
+    }
+  },
+  {
+    "name": "P6-30",
+    "start": "2026-12-23T05:17:11.552838863Z",
+    "measuredAt": "2026-12-23T05:17:41.732926003Z",
+    "end": "2026-12-23T05:20:41.813446037Z",
+    "run": {
+      "phase": "complete",
+      "batch": "PTe2657e9834454de1-",
+      "message": "",
+      "done": true,
+      "plan": {
+        "scenario": "transfer",
+        "users": 128,
+        "seconds": 180,
+        "warmup": 30,
+        "ramp": 0,
+        "sleepMs": 0,
+        "rate": 70,
+        "accounts": 10000,
+        "opening": 100000,
+        "amount": 1,
+        "hot": 0,
+        "repeats": 30,
+        "seed": 42
+      },
+      "stats": {
+        "elapsed": 180.000088639,
+        "requests": 12600,
+        "posted": 8772,
+        "reads": 0,
+        "replays": 3828,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 0,
+        "rps": 69.99996552929474,
+        "tps": 48.733309335156626,
+        "average": 3.6836030952380954,
+        "p50": 3.775,
+        "p95": 4.587,
+        "p99": 15.607,
+        "max": 50.623,
+        "late": 0,
+        "busy": 0,
+        "endpoints": {
+          "transfer": {
+            "requests": 12600,
+            "p50": 3.775,
+            "p95": 4.587,
+            "p99": 15.607
+          }
+        },
+        "scheduled": {
+          "requests": 12600,
+          "p50": 3.855,
+          "p95": 4.703,
+          "p99": 15.679
+        },
+        "dispatch": {
+          "requests": 12600,
+          "p50": 0.079,
+          "p95": 0.1,
+          "p99": 0.113
+        }
+      },
+      "audit": {
+        "opening": "1000000000.00",
+        "closing": "1000000000.00",
+        "difference": "0.00",
+        "posted": 8772,
+        "rejected": 0,
+        "unresolved": 0,
+        "invalidDetails": 0,
+        "mismatches": 0,
+        "negatives": 0,
+        "passed": true
+      }
+    }
+  },
+  {
+    "name": "R-balance",
+    "start": "2026-12-23T05:21:40.762510108Z",
+    "measuredAt": "2026-12-23T05:22:12.551574727Z",
+    "end": "2026-12-23T05:23:42.565845175Z",
+    "run": {
+      "phase": "complete",
+      "batch": "PT77c9ee0d915046ac-",
+      "message": "",
+      "done": true,
+      "plan": {
+        "scenario": "balance",
+        "users": 128,
+        "seconds": 90,
+        "warmup": 30,
+        "ramp": 0,
+        "sleepMs": 0,
+        "rate": 70,
+        "accounts": 100,
+        "opening": 100000,
+        "amount": 1,
+        "hot": 0,
+        "repeats": 0,
+        "seed": 42
+      },
+      "stats": {
+        "elapsed": 90.000087057,
+        "requests": 6298,
+        "posted": 0,
+        "reads": 6298,
+        "replays": 0,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 2,
+        "rps": 69.97771008833881,
+        "tps": 0,
+        "average": 1.111363131152747,
+        "p50": 0.774,
+        "p95": 1.242,
+        "p99": 12.183,
+        "max": 57.247,
+        "late": 2,
+        "busy": 0,
+        "endpoints": {
+          "balance": {
+            "requests": 6298,
+            "p50": 0.774,
+            "p95": 1.242,
+            "p99": 12.183
+          }
+        },
+        "scheduled": {
+          "requests": 6298,
+          "p50": 0.867,
+          "p95": 1.383,
+          "p99": 13.375
+        },
+        "dispatch": {
+          "requests": 6298,
+          "p50": 0.088,
+          "p95": 0.128,
+          "p99": 0.151
+        }
+      },
+      "audit": {
+        "opening": "10000000.00",
+        "closing": "10000000.00",
+        "difference": "0.00",
+        "posted": 0,
+        "rejected": 0,
+        "unresolved": 0,
+        "invalidDetails": 0,
+        "mismatches": 0,
+        "negatives": 0,
+        "passed": true
+      }
+    }
+  },
+  {
+    "name": "R-summary",
+    "start": "2026-12-23T05:24:42.852945062Z",
+    "measuredAt": "2026-12-23T05:25:12.893447108Z",
+    "end": "2026-12-23T05:26:42.906046221Z",
+    "run": {
+      "phase": "complete",
+      "batch": "PTd19c3796c66042e3-",
+      "message": "",
+      "done": true,
+      "plan": {
+        "scenario": "summary",
+        "users": 128,
+        "seconds": 90,
+        "warmup": 30,
+        "ramp": 0,
+        "sleepMs": 0,
+        "rate": 70,
+        "accounts": 100,
+        "opening": 100000,
+        "amount": 1,
+        "hot": 0,
+        "repeats": 0,
+        "seed": 42
+      },
+      "stats": {
+        "elapsed": 90.000078112,
+        "requests": 6300,
+        "posted": 0,
+        "reads": 6300,
+        "replays": 0,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 0,
+        "rps": 69.99993924627495,
+        "tps": 0,
+        "average": 0.7984157142857143,
+        "p50": 0.634,
+        "p95": 1.427,
+        "p99": 1.858,
+        "max": 42.495,
+        "late": 0,
+        "busy": 0,
+        "endpoints": {
+          "summary": {
+            "requests": 6300,
+            "p50": 0.634,
+            "p95": 1.427,
+            "p99": 1.858
+          }
+        },
+        "scheduled": {
+          "requests": 6300,
+          "p50": 0.719,
+          "p95": 1.519,
+          "p99": 1.967
+        },
+        "dispatch": {
+          "requests": 6300,
+          "p50": 0.081,
+          "p95": 0.104,
+          "p99": 0.116
+        }
+      },
+      "audit": {
+        "opening": "10000000.00",
+        "closing": "10000000.00",
+        "difference": "0.00",
+        "posted": 0,
+        "rejected": 0,
+        "unresolved": 0,
+        "invalidDetails": 0,
+        "mismatches": 0,
+        "negatives": 0,
+        "passed": true
+      }
+    }
+  },
+  {
+    "name": "V-50-43",
+    "start": "2026-12-23T05:27:42.908961550Z",
+    "measuredAt": "2026-12-23T05:28:13.559711907Z",
+    "end": "2026-12-23T05:33:13.964064504Z",
+    "run": {
+      "phase": "complete",
+      "batch": "PTcff3e2c33a8145e1-",
+      "message": "",
+      "done": true,
+      "plan": {
+        "scenario": "transfer",
+        "users": 128,
+        "seconds": 300,
+        "warmup": 30,
+        "ramp": 0,
+        "sleepMs": 0,
+        "rate": 50,
+        "accounts": 10000,
+        "opening": 100000,
+        "amount": 1,
+        "hot": 0,
+        "repeats": 0,
+        "seed": 43
+      },
+      "stats": {
+        "elapsed": 300.000095839,
+        "requests": 15000,
+        "posted": 15000,
+        "reads": 0,
+        "replays": 0,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 0,
+        "rps": 49.99998402683844,
+        "tps": 49.99998402683844,
+        "average": 4.5762448000000004,
+        "p50": 4.139,
+        "p95": 5.023,
+        "p99": 22.159,
+        "max": 54.367,
+        "late": 0,
+        "busy": 0,
+        "endpoints": {
+          "transfer": {
+            "requests": 15000,
+            "p50": 4.139,
+            "p95": 5.023,
+            "p99": 22.159
+          }
+        },
+        "scheduled": {
+          "requests": 15000,
+          "p50": 4.255,
+          "p95": 5.151,
+          "p99": 22.399
+        },
+        "dispatch": {
+          "requests": 15000,
+          "p50": 0.097,
+          "p95": 0.134,
+          "p99": 0.155
+        }
+      },
+      "audit": {
+        "opening": "1000000000.00",
+        "closing": "1000000000.00",
+        "difference": "0.00",
+        "posted": 15000,
+        "rejected": 0,
+        "unresolved": 0,
+        "invalidDetails": 0,
+        "mismatches": 0,
+        "negatives": 0,
+        "passed": true
+      }
+    }
+  },
+  {
+    "name": "V-50-44",
+    "start": "2026-12-23T05:34:13.967351673Z",
+    "measuredAt": "2026-12-23T05:34:44.283103004Z",
+    "end": "2026-12-23T05:39:44.451036291Z",
+    "run": {
+      "phase": "complete",
+      "batch": "PTc44d615b8e324e0c-",
+      "message": "",
+      "done": true,
+      "plan": {
+        "scenario": "transfer",
+        "users": 128,
+        "seconds": 300,
+        "warmup": 30,
+        "ramp": 0,
+        "sleepMs": 0,
+        "rate": 50,
+        "accounts": 10000,
+        "opening": 100000,
+        "amount": 1,
+        "hot": 0,
+        "repeats": 0,
+        "seed": 44
+      },
+      "stats": {
+        "elapsed": 300.000084682,
+        "requests": 15000,
+        "posted": 15000,
+        "reads": 0,
+        "replays": 0,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 0,
+        "rps": 49.99998588633731,
+        "tps": 49.99998588633731,
+        "average": 4.415915133333333,
+        "p50": 4.053,
+        "p95": 4.967,
+        "p99": 19.423,
+        "max": 46.719,
+        "late": 0,
+        "busy": 0,
+        "endpoints": {
+          "transfer": {
+            "requests": 15000,
+            "p50": 4.053,
+            "p95": 4.967,
+            "p99": 19.423
+          }
+        },
+        "scheduled": {
+          "requests": 15000,
+          "p50": 4.159,
+          "p95": 5.087,
+          "p99": 19.583
+        },
+        "dispatch": {
+          "requests": 15000,
+          "p50": 0.089,
+          "p95": 0.121,
+          "p99": 0.138
+        }
+      },
+      "audit": {
+        "opening": "1000000000.00",
+        "closing": "1000000000.00",
+        "difference": "0.00",
+        "posted": 15000,
+        "rejected": 0,
+        "unresolved": 0,
+        "invalidDetails": 0,
+        "mismatches": 0,
+        "negatives": 0,
+        "passed": true
+      }
+    }
+  },
+  {
+    "name": "M-128-43",
+    "start": "2026-12-23T05:40:44.457177766Z",
+    "measuredAt": "2026-12-23T05:41:16.451177180Z",
+    "end": "2026-12-23T05:42:02.964247138Z",
+    "run": {
+      "phase": "complete",
+      "batch": "PT74316762f9cf46de-",
+      "message": "",
+      "done": true,
+      "plan": {
+        "scenario": "transfer",
+        "users": 128,
+        "seconds": 45,
+        "warmup": 30,
+        "ramp": 0,
+        "sleepMs": 0,
+        "rate": 0,
+        "accounts": 10000,
+        "opening": 100000,
+        "amount": 1,
+        "hot": 0,
+        "repeats": 0,
+        "seed": 43
+      },
+      "stats": {
+        "elapsed": 45.051039443,
+        "requests": 140811,
+        "posted": 140811,
+        "reads": 0,
+        "replays": 0,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 0,
+        "rps": 3125.5882603587543,
+        "tps": 3125.5882603587543,
+        "average": 40.91063241508121,
+        "p50": 27.967,
+        "p95": 91.391,
+        "p99": 142.335,
+        "max": 301.567,
+        "late": 0,
+        "busy": 0,
+        "endpoints": {
+          "transfer": {
+            "requests": 140811,
+            "p50": 27.967,
+            "p95": 91.391,
+            "p99": 142.335
+          }
+        },
+        "scheduled": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "dispatch": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "audit": {
+        "opening": "1000000000.00",
+        "closing": "1000000000.00",
+        "difference": "0.00",
+        "posted": 140811,
+        "rejected": 0,
+        "unresolved": 0,
+        "invalidDetails": 0,
+        "mismatches": 0,
+        "negatives": 0,
+        "passed": true
+      }
+    }
+  },
+  {
+    "name": "M-128-44",
+    "start": "2026-12-23T05:43:02.966622152Z",
+    "measuredAt": "2026-12-23T05:43:33.978383487Z",
+    "end": "2026-12-23T05:44:19.882860564Z",
+    "run": {
+      "phase": "complete",
+      "batch": "PTb54e4754190b44f0-",
+      "message": "",
+      "done": true,
+      "plan": {
+        "scenario": "transfer",
+        "users": 128,
+        "seconds": 45,
+        "warmup": 30,
+        "ramp": 0,
+        "sleepMs": 0,
+        "rate": 0,
+        "accounts": 10000,
+        "opening": 100000,
+        "amount": 1,
+        "hot": 0,
+        "repeats": 0,
+        "seed": 44
+      },
+      "stats": {
+        "elapsed": 45.056374807,
+        "requests": 140453,
+        "posted": 140453,
+        "reads": 0,
+        "replays": 0,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 0,
+        "rps": 3117.2725413802955,
+        "tps": 3117.2725413802955,
+        "average": 41.014098609499264,
+        "p50": 22.591,
+        "p95": 90.879,
+        "p99": 145.791,
+        "max": 346.111,
+        "late": 0,
+        "busy": 0,
+        "endpoints": {
+          "transfer": {
+            "requests": 140453,
+            "p50": 22.591,
+            "p95": 90.879,
+            "p99": 145.791
+          }
+        },
+        "scheduled": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "dispatch": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "audit": {
+        "opening": "1000000000.00",
+        "closing": "1000000000.00",
+        "difference": "0.00",
+        "posted": 140453,
+        "rejected": 0,
+        "unresolved": 0,
+        "invalidDetails": 0,
+        "mismatches": 0,
+        "negatives": 0,
+        "passed": true
+      }
+    }
+  },
+  {
+    "name": "H-uniform",
+    "start": "2026-12-23T05:45:19.884756182Z",
+    "measuredAt": "2026-12-23T05:45:50.673086559Z",
+    "end": "2026-12-23T05:46:36.565236673Z",
+    "run": {
+      "phase": "complete",
+      "batch": "PT18254a2519ed4c67-",
+      "message": "",
+      "done": true,
+      "plan": {
+        "scenario": "transfer",
+        "users": 32,
+        "seconds": 45,
+        "warmup": 30,
+        "ramp": 0,
+        "sleepMs": 0,
+        "rate": 0,
+        "accounts": 10000,
+        "opening": 100000,
+        "amount": 1,
+        "hot": 0,
+        "repeats": 0,
+        "seed": 42
+      },
+      "stats": {
+        "elapsed": 45.015318513,
+        "requests": 144388,
+        "posted": 144388,
+        "reads": 0,
+        "replays": 0,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 0,
+        "rps": 3207.5303423278483,
+        "tps": 3207.5303423278483,
+        "average": 9.962529676981466,
+        "p50": 7.599,
+        "p95": 24.223,
+        "p99": 28.751,
+        "max": 204.415,
+        "late": 0,
+        "busy": 0,
+        "endpoints": {
+          "transfer": {
+            "requests": 144388,
+            "p50": 7.599,
+            "p95": 24.223,
+            "p99": 28.751
+          }
+        },
+        "scheduled": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "dispatch": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "audit": {
+        "opening": "1000000000.00",
+        "closing": "1000000000.00",
+        "difference": "0.00",
+        "posted": 144388,
+        "rejected": 0,
+        "unresolved": 0,
+        "invalidDetails": 0,
+        "mismatches": 0,
+        "negatives": 0,
+        "passed": true
+      }
+    }
+  },
+  {
+    "name": "H-hot20",
+    "start": "2026-12-23T05:47:36.566917073Z",
+    "measuredAt": "2026-12-23T05:48:07.170618364Z",
+    "end": "2026-12-23T05:48:52.753098878Z",
+    "run": {
+      "phase": "complete",
+      "batch": "PT8e46cc7898e1420d-",
+      "message": "",
+      "done": true,
+      "plan": {
+        "scenario": "transfer",
+        "users": 32,
+        "seconds": 45,
+        "warmup": 30,
+        "ramp": 0,
+        "sleepMs": 0,
+        "rate": 0,
+        "accounts": 10000,
+        "opening": 100000,
+        "amount": 1,
+        "hot": 20,
+        "repeats": 0,
+        "seed": 42
+      },
+      "stats": {
+        "elapsed": 45.116964035,
+        "requests": 78625,
+        "posted": 78625,
+        "reads": 0,
+        "replays": 0,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 0,
+        "rps": 1742.6926142239038,
+        "tps": 1742.6926142239038,
+        "average": 18.340628972972972,
+        "p50": 11.615,
+        "p95": 54.143,
+        "p99": 67.967,
+        "max": 226.303,
+        "late": 0,
+        "busy": 0,
+        "endpoints": {
+          "transfer": {
+            "requests": 78625,
+            "p50": 11.615,
+            "p95": 54.143,
+            "p99": 67.967
+          }
+        },
+        "scheduled": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "dispatch": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "audit": {
+        "opening": "1000000000.00",
+        "closing": "1000000000.00",
+        "difference": "0.00",
+        "posted": 78625,
+        "rejected": 0,
+        "unresolved": 0,
+        "invalidDetails": 0,
+        "mismatches": 0,
+        "negatives": 0,
+        "passed": true
+      }
+    }
+  },
+  {
+    "name": "H-hot80",
+    "start": "2026-12-23T05:49:52.754747258Z",
+    "measuredAt": "2026-12-23T05:50:23.135333961Z",
+    "end": "2026-12-23T05:51:08.356598773Z",
+    "run": {
+      "phase": "complete",
+      "batch": "PT05884f2aa2f14e7e-",
+      "message": "",
+      "done": true,
+      "plan": {
+        "scenario": "transfer",
+        "users": 32,
+        "seconds": 45,
+        "warmup": 30,
+        "ramp": 0,
+        "sleepMs": 0,
+        "rate": 0,
+        "accounts": 10000,
+        "opening": 100000,
+        "amount": 1,
+        "hot": 80,
+        "repeats": 0,
+        "seed": 42
+      },
+      "stats": {
+        "elapsed": 45.073766602,
+        "requests": 20977,
+        "posted": 20977,
+        "reads": 0,
+        "replays": 0,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 0,
+        "rps": 465.39265700216,
+        "tps": 465.39265700216,
+        "average": 68.69172469847929,
+        "p50": 72.575,
+        "p95": 100.351,
+        "p99": 116.607,
+        "max": 143.103,
+        "late": 0,
+        "busy": 0,
+        "endpoints": {
+          "transfer": {
+            "requests": 20977,
+            "p50": 72.575,
+            "p95": 100.351,
+            "p99": 116.607
+          }
+        },
+        "scheduled": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "dispatch": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "audit": {
+        "opening": "1000000000.00",
+        "closing": "1000000000.00",
+        "difference": "0.00",
+        "posted": 20977,
+        "rejected": 0,
+        "unresolved": 0,
+        "invalidDetails": 0,
+        "mismatches": 0,
+        "negatives": 0,
+        "passed": true
+      }
+    }
+  },
+  {
+    "name": "H-debit",
+    "start": "2026-12-23T05:52:08.357989773Z",
+    "measuredAt": "2026-12-23T05:52:38.652806302Z",
+    "end": "2026-12-23T05:53:23.836820999Z",
+    "run": {
+      "phase": "complete",
+      "batch": "PT21048b0f0bc7442d-",
+      "message": "",
+      "done": true,
+      "plan": {
+        "scenario": "debit",
+        "users": 32,
+        "seconds": 45,
+        "warmup": 30,
+        "ramp": 0,
+        "sleepMs": 0,
+        "rate": 0,
+        "accounts": 10000,
+        "opening": 300000,
+        "amount": 1,
+        "hot": 0,
+        "repeats": 0,
+        "seed": 42
+      },
+      "stats": {
+        "elapsed": 45.079493215,
+        "requests": 16876,
+        "posted": 16876,
+        "reads": 0,
+        "replays": 0,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 0,
+        "rps": 374.36090773053735,
+        "tps": 374.36090773053735,
+        "average": 85.39521172078692,
+        "p50": 84.543,
+        "p95": 104.767,
+        "p99": 114.815,
+        "max": 141.823,
+        "late": 0,
+        "busy": 0,
+        "endpoints": {
+          "debit": {
+            "requests": 16876,
+            "p50": 84.543,
+            "p95": 104.767,
+            "p99": 114.815
+          }
+        },
+        "scheduled": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "dispatch": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "audit": {
+        "opening": "3000000000.00",
+        "closing": "3000000000.00",
+        "difference": "0.00",
+        "posted": 16876,
+        "rejected": 0,
+        "unresolved": 0,
+        "invalidDetails": 0,
+        "mismatches": 0,
+        "negatives": 0,
+        "passed": true
+      }
+    }
+  },
+  {
+    "end": "2026-12-23T06:01:30.365057001Z",
+    "run": {
+      "phase": "complete",
+      "batch": "PT95e779046c304e8e-",
+      "message": "",
+      "done": true,
+      "plan": {
+        "scenario": "transfer",
+        "users": 32,
+        "seconds": 45,
+        "warmup": 30,
+        "ramp": 0,
+        "sleepMs": 0,
+        "rate": 0,
+        "accounts": 10000,
+        "opening": 100000,
+        "amount": 1,
+        "hot": 0,
+        "repeats": 0,
+        "seed": 42
+      },
+      "stats": {
+        "elapsed": 45.005262645,
+        "requests": 140271,
+        "posted": 140271,
+        "reads": 0,
+        "replays": 0,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 0,
+        "rps": 3116.7688344906,
+        "tps": 3116.7688344906,
+        "average": 10.249247663451463,
+        "p50": 7.755,
+        "p95": 25.135,
+        "p99": 30.431,
+        "max": 131.455,
+        "late": 0,
+        "busy": 0,
+        "endpoints": {
+          "transfer": {
+            "requests": 140271,
+            "p50": 7.755,
+            "p95": 25.135,
+            "p99": 30.431
+          }
+        },
+        "scheduled": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "dispatch": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "audit": {
+        "opening": "1000000000.00",
+        "closing": "1000000000.00",
+        "difference": "0.00",
+        "posted": 140271,
+        "rejected": 0,
+        "unresolved": 0,
+        "invalidDetails": 0,
+        "mismatches": 0,
+        "negatives": 0,
+        "passed": true
+      }
+    },
+    "name": "C-32",
+    "start": "2026-12-23T06:00:12.272529128Z",
+    "measuredAt": "2026-12-23T06:00:44.335597726Z"
+  },
+  {
+    "end": "2026-12-23T06:03:47.265072095Z",
+    "run": {
+      "phase": "complete",
+      "batch": "PT10d6e3b781fd4a33-",
+      "message": "",
+      "done": true,
+      "plan": {
+        "scenario": "transfer",
+        "users": 64,
+        "seconds": 45,
+        "warmup": 30,
+        "ramp": 0,
+        "sleepMs": 0,
+        "rate": 0,
+        "accounts": 10000,
+        "opening": 100000,
+        "amount": 1,
+        "hot": 0,
+        "repeats": 0,
+        "seed": 42
+      },
+      "stats": {
+        "elapsed": 45.037477262,
+        "requests": 142197,
+        "posted": 142197,
+        "reads": 0,
+        "replays": 0,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 0,
+        "rps": 3157.3038421487595,
+        "tps": 3157.3038421487595,
+        "average": 20.25160506902396,
+        "p50": 20.239,
+        "p95": 42.367,
+        "p99": 55.583,
+        "max": 157.823,
+        "late": 0,
+        "busy": 0,
+        "endpoints": {
+          "transfer": {
+            "requests": 142197,
+            "p50": 20.239,
+            "p95": 42.367,
+            "p99": 55.583
+          }
+        },
+        "scheduled": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "dispatch": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "audit": {
+        "opening": "1000000000.00",
+        "closing": "1000000000.00",
+        "difference": "0.00",
+        "posted": 142197,
+        "rejected": 0,
+        "unresolved": 0,
+        "invalidDetails": 0,
+        "mismatches": 0,
+        "negatives": 0,
+        "passed": true
+      }
+    },
+    "name": "C-64",
+    "start": "2026-12-23T06:02:30.425091141Z",
+    "measuredAt": "2026-12-23T06:03:01.414950183Z"
+  },
+  {
+    "end": "2026-12-23T06:06:03.704847009Z",
+    "run": {
+      "phase": "complete",
+      "batch": "PT7b388c02d41141e3-",
+      "message": "",
+      "done": true,
+      "plan": {
+        "scenario": "transfer",
+        "users": 128,
+        "seconds": 45,
+        "warmup": 30,
+        "ramp": 0,
+        "sleepMs": 0,
+        "rate": 0,
+        "accounts": 10000,
+        "opening": 100000,
+        "amount": 1,
+        "hot": 0,
+        "repeats": 0,
+        "seed": 42
+      },
+      "stats": {
+        "elapsed": 45.055404343,
+        "requests": 139327,
+        "posted": 139327,
+        "reads": 0,
+        "replays": 0,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 0,
+        "rps": 3092.3482328407167,
+        "tps": 3092.3482328407167,
+        "average": 41.35084108607808,
+        "p50": 21.807,
+        "p95": 90.751,
+        "p99": 145.407,
+        "max": 345.087,
+        "late": 0,
+        "busy": 0,
+        "endpoints": {
+          "transfer": {
+            "requests": 139327,
+            "p50": 21.807,
+            "p95": 90.751,
+            "p99": 145.407
+          }
+        },
+        "scheduled": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "dispatch": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "audit": {
+        "opening": "1000000000.00",
+        "closing": "1000000000.00",
+        "difference": "0.00",
+        "posted": 139327,
+        "rejected": 0,
+        "unresolved": 0,
+        "invalidDetails": 0,
+        "mismatches": 0,
+        "negatives": 0,
+        "passed": true
+      }
+    },
+    "name": "C-128",
+    "start": "2026-12-23T06:04:47.267845157Z",
+    "measuredAt": "2026-12-23T06:05:17.953535617Z"
+  },
+  {
+    "start": "2026-12-23T06:07:09.731556782Z",
+    "name": "P7-600",
+    "run": {
+      "phase": "complete",
+      "batch": "PT2cfb325ec0b74348-",
+      "message": "",
+      "done": true,
+      "plan": {
+        "scenario": "transfer",
+        "users": 128,
+        "seconds": 300,
+        "warmup": 30,
+        "ramp": 0,
+        "sleepMs": 0,
+        "rate": 600,
+        "accounts": 10000,
+        "opening": 100000,
+        "amount": 1,
+        "hot": 0,
+        "repeats": 0,
+        "seed": 42
+      },
+      "stats": {
+        "elapsed": 300.002234345,
+        "requests": 178470,
+        "posted": 178470,
+        "reads": 0,
+        "replays": 0,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 1530,
+        "rps": 594.8955693268639,
+        "tps": 594.8955693268639,
+        "average": 4.051573351263517,
+        "p50": 3.543,
+        "p95": 4.783,
+        "p99": 19.279,
+        "max": 144.895,
+        "late": 1530,
+        "busy": 0,
+        "endpoints": {
+          "transfer": {
+            "requests": 178470,
+            "p50": 3.543,
+            "p95": 4.783,
+            "p99": 19.279
+          }
+        },
+        "scheduled": {
+          "requests": 178470,
+          "p50": 3.631,
+          "p95": 4.927,
+          "p99": 20.607
+        },
+        "dispatch": {
+          "requests": 178470,
+          "p50": 0.074,
+          "p95": 0.093,
+          "p99": 0.149
+        }
+      },
+      "audit": {
+        "opening": "1000000000.00",
+        "closing": "1000000000.00",
+        "difference": "0.00",
+        "posted": 178470,
+        "rejected": 0,
+        "unresolved": 0,
+        "invalidDetails": 0,
+        "mismatches": 0,
+        "negatives": 0,
+        "passed": true
+      }
+    },
+    "end": "2026-12-23T06:12:44.572657442Z",
+    "measuredAt": "2026-12-23T06:07:42.718753484Z"
+  },
+  {
+    "start": "2026-12-23T06:13:44.740356688Z",
+    "name": "P7-32",
+    "run": {
+      "phase": "complete",
+      "batch": "PT55d0e4a203c14f7a-",
+      "message": "",
+      "done": true,
+      "plan": {
+        "scenario": "transfer",
+        "users": 32,
+        "seconds": 45,
+        "warmup": 30,
+        "ramp": 0,
+        "sleepMs": 0,
+        "rate": 0,
+        "accounts": 10000,
+        "opening": 100000,
+        "amount": 1,
+        "hot": 0,
+        "repeats": 0,
+        "seed": 42
+      },
+      "stats": {
+        "elapsed": 45.01262306,
+        "requests": 123532,
+        "posted": 123532,
+        "reads": 0,
+        "replays": 0,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 0,
+        "rps": 2744.385721208401,
+        "tps": 2744.385721208401,
+        "average": 11.643434324709387,
+        "p50": 7.883,
+        "p95": 27.343,
+        "p99": 58.335,
+        "max": 674.815,
+        "late": 0,
+        "busy": 0,
+        "endpoints": {
+          "transfer": {
+            "requests": 123532,
+            "p50": 7.883,
+            "p95": 27.343,
+            "p99": 58.335
+          }
+        },
+        "scheduled": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "dispatch": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "audit": {
+        "opening": "1000000000.00",
+        "closing": "1000000000.00",
+        "difference": "0.00",
+        "posted": 123532,
+        "rejected": 0,
+        "unresolved": 0,
+        "invalidDetails": 0,
+        "mismatches": 0,
+        "negatives": 0,
+        "passed": true
+      }
+    },
+    "end": "2026-12-23T06:15:02.121043373Z",
+    "measuredAt": "2026-12-23T06:14:15.940985509Z"
+  },
+  {
+    "measuredAt": "2026-12-23T06:21:02.084132306Z",
+    "start": "2026-12-23T06:20:28.999156036Z",
+    "name": "A-600",
+    "run": {
+      "phase": "complete",
+      "batch": "PT10c9eb91a4e64df9-",
+      "message": "",
+      "done": true,
+      "plan": {
+        "scenario": "transfer",
+        "users": 128,
+        "seconds": 300,
+        "warmup": 30,
+        "ramp": 0,
+        "sleepMs": 0,
+        "rate": 600,
+        "accounts": 10000,
+        "opening": 100000,
+        "amount": 1,
+        "hot": 0,
+        "repeats": 0,
+        "seed": 42
+      },
+      "stats": {
+        "elapsed": 300.001840975,
+        "requests": 178663,
+        "posted": 178663,
+        "reads": 0,
+        "replays": 0,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 1337,
+        "rps": 595.5396787544663,
+        "tps": 595.5396787544663,
+        "average": 3.9013964055232475,
+        "p50": 3.419,
+        "p95": 4.355,
+        "p99": 19.007,
+        "max": 212.607,
+        "late": 1337,
+        "busy": 0,
+        "endpoints": {
+          "transfer": {
+            "requests": 178663,
+            "p50": 3.419,
+            "p95": 4.355,
+            "p99": 19.007
+          }
+        },
+        "scheduled": {
+          "requests": 178663,
+          "p50": 3.487,
+          "p95": 4.511,
+          "p99": 20.863
+        },
+        "dispatch": {
+          "requests": 178663,
+          "p50": 0.068,
+          "p95": 0.086,
+          "p99": 0.13
+        }
+      },
+      "audit": {
+        "opening": "1000000000.00",
+        "closing": "1000000000.00",
+        "difference": "0.00",
+        "posted": 178663,
+        "rejected": 0,
+        "unresolved": 0,
+        "invalidDetails": 0,
+        "mismatches": 0,
+        "negatives": 0,
+        "passed": true
+      }
+    },
+    "end": "2026-12-23T06:26:03.695217882Z"
+  },
+  {
+    "measuredAt": "2026-12-23T06:27:35.363135918Z",
+    "start": "2026-12-23T06:27:03.902734506Z",
+    "name": "A-32",
+    "run": {
+      "phase": "complete",
+      "batch": "PT9c2c2bed38634c55-",
+      "message": "",
+      "done": true,
+      "plan": {
+        "scenario": "transfer",
+        "users": 32,
+        "seconds": 45,
+        "warmup": 30,
+        "ramp": 0,
+        "sleepMs": 0,
+        "rate": 0,
+        "accounts": 10000,
+        "opening": 100000,
+        "amount": 1,
+        "hot": 0,
+        "repeats": 0,
+        "seed": 42
+      },
+      "stats": {
+        "elapsed": 45.057029862,
+        "requests": 133558,
+        "posted": 133558,
+        "reads": 0,
+        "replays": 0,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 0,
+        "rps": 2964.1989365268737,
+        "tps": 2964.1989365268737,
+        "average": 10.771699082046752,
+        "p50": 7.735,
+        "p95": 25.631,
+        "p99": 47.455,
+        "max": 822.783,
+        "late": 0,
+        "busy": 0,
+        "endpoints": {
+          "transfer": {
+            "requests": 133558,
+            "p50": 7.735,
+            "p95": 25.631,
+            "p99": 47.455
+          }
+        },
+        "scheduled": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "dispatch": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "audit": {
+        "opening": "1000000000.00",
+        "closing": "1000000000.00",
+        "difference": "0.00",
+        "posted": 133558,
+        "rejected": 0,
+        "unresolved": 0,
+        "invalidDetails": 0,
+        "mismatches": 0,
+        "negatives": 0,
+        "passed": true
+      }
+    },
+    "end": "2026-12-23T06:28:21.865169416Z"
+  },
+  {
+    "measuredAt": "2026-12-23T06:29:53.014397077Z",
+    "start": "2026-12-23T06:29:21.867155230Z",
+    "name": "A-32-ready",
+    "run": {
+      "phase": "complete",
+      "batch": "PTe75f7f43fdcd42a0-",
+      "message": "",
+      "done": true,
+      "plan": {
+        "scenario": "transfer",
+        "users": 32,
+        "seconds": 45,
+        "warmup": 30,
+        "ramp": 0,
+        "sleepMs": 0,
+        "rate": 0,
+        "accounts": 10000,
+        "opening": 100000,
+        "amount": 1,
+        "hot": 0,
+        "repeats": 0,
+        "seed": 42
+      },
+      "stats": {
+        "elapsed": 45.021417078,
+        "requests": 147403,
+        "posted": 147403,
+        "reads": 0,
+        "replays": 0,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 0,
+        "rps": 3274.063980363457,
+        "tps": 3274.063980363457,
+        "average": 9.76258155532791,
+        "p50": 5.879,
+        "p95": 26.991,
+        "p99": 32.479,
+        "max": 209.663,
+        "late": 0,
+        "busy": 0,
+        "endpoints": {
+          "transfer": {
+            "requests": 147403,
+            "p50": 5.879,
+            "p95": 26.991,
+            "p99": 32.479
+          }
+        },
+        "scheduled": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "dispatch": {
+          "requests": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "audit": {
+        "opening": "1000000000.00",
+        "closing": "1000000000.00",
+        "difference": "0.00",
+        "posted": 147403,
+        "rejected": 0,
+        "unresolved": 0,
+        "invalidDetails": 0,
+        "mismatches": 0,
+        "negatives": 0,
+        "passed": true
+      }
+    },
+    "end": "2026-12-23T06:30:38.925561752Z"
+  }
+]

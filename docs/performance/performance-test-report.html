@@ -1,0 +1,997 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Performance tests</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#203449;background:#f6f8fb;font:16px/1.65 system-ui,sans-serif}
+header{background:#102e4c;color:white;font-weight:650;font-size:13px;padding:18px 5vw;letter-spacing:.14em}
+main{max-width:1260px;margin:32px auto;display:grid;grid-template-columns:236px minmax(0,1fr);gap:20px;padding:0 18px}
+nav{align-self:start;position:sticky;top:18px;display:grid;gap:6px;font-size:13px;max-height:92vh;overflow:auto}
+a{color:#10599c;text-underline-offset:3px}nav a{text-decoration:none;padding:5px 10px;border-left:2px solid #cad6e4}
+nav a:hover{background:#e4edf7;border-color:#126397}article{min-width:0;background:#fff;padding:clamp(16px,4vw,52px);border:1px solid #dee6ef}
+h1,h2,h3{line-height:1.22;color:#12324e;text-wrap:balance}h1{margin:0 0 12px;font-size:clamp(27px,3vw,41px);letter-spacing:-.035em}
+h1+p{font-size:14px;color:#08736c}h2{margin:46px 0 16px;padding-top:24px;border-top:1px solid #dae2ec;font-size:24px;scroll-margin-top:12px}
+img{display:block;max-width:100%;height:auto;margin:26px auto}code{overflow-wrap:anywhere;font-size:.86em}
+.data{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.4;font-variant-numeric:tabular-nums}
+td,th{padding:10px 9px;text-align:left;border-bottom:1px solid #dde5ed}th{background:#193f60;color:white}tr:nth-child(even){background:#f3f7fa}
+li{margin-bottom:9px}strong{font-weight:650}
+@media(max-width:850px){main{display:block;margin:0;padding:0}nav{position:static;padding:12px;display:flex;overflow:auto;white-space:nowrap}}
+@media print{body{background:white;font-size:10pt}header,nav{display:none}main{display:block;margin:0;padding:0}article{padding:0;border:none}
+h2,h3{break-after:avoid}table,img,tr{break-inside:avoid}table{font-size:8.5pt}td,th{padding:5px}th{background:white;color:#102e4c}.data{overflow:visible}}
+nav a:nth-child(3){margin-bottom:8px}nav a:nth-child(-n+3){font-weight:650}nav a[href="performance-test-report.html"]{background:#e3f0f0;color:#065f59;border-color:#065f59}summary{cursor:pointer;color:#10599c;font-weight:650;padding:16px 0;border-top:1px solid #dbe4ed}details{margin-top:24px}@media print{details::details-content{display:block}summary{display:none}}
+</style>
+</head>
+<body>
+<header>ABC BANK &nbsp; / &nbsp; ENGINEERING &nbsp; / &nbsp; TEST REPORTS</header>
+<main><nav aria-label="Contents">
+<a href="functional-and-coverage.html">Functional tests</a>
+<a href="performance-test-report.html">Performance tests</a>
+<a href="resilience-test-report.html">Resilience tests</a>
+<a href="#selected-configuration">Selected configuration</a><a href="#baseline-and-capacity">Baseline and capacity</a><a href="#tuning-and-evidence">Tuning and evidence</a></nav>
+<article><h1 id="performance-tests">Performance tests</h1>
+<p><strong>23 December 2026 · ACK Beijing · Two workers · RDS MySQL · Tair</strong></p>
+<h2 id="selected-configuration">Selected configuration</h2>
+<p>Two replicas, Java 21 virtual threads and 15 database connections per replica. Each row is a separate experiment.</p>
+<div class="data"><table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Workload</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Load</td>
+<td>128 clients for 30 s</td>
+<td>3,357 postings/s, P99 107.3 ms</td>
+</tr>
+<tr>
+<td>Spike</td>
+<td>4 → 128 → 4 clients, 30 s at peak</td>
+<td>3,473 postings/s at peak. P99 returned from 67.2 to 17.0 ms.</td>
+</tr>
+<tr>
+<td>Endurance</td>
+<td>50 mixed requests/s for 1 hour</td>
+<td>179,998 completed, 2 late slots skipped, zero application errors</td>
+</tr>
+</tbody>
+</table></div>
+<details>
+<summary>Load · Throughput and latency</summary>
+<h3 id="combined-load-check">Combined load check</h3>
+<p>The combined run used 128 clients and 10,000 accounts on two replicas. It matched the thread comparison’s 30-second measurement window and workload.</p>
+<div class="data"><table>
+<thead>
+<tr>
+<th>Virtual threads</th>
+<th style="text-align: right;">Pool per replica</th>
+<th style="text-align: right;">TPS</th>
+<th style="text-align: right;">P50 ms</th>
+<th style="text-align: right;">P95 ms</th>
+<th style="text-align: right;">P99 ms</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Disabled</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">2,843</td>
+<td style="text-align: right;">18.4</td>
+<td style="text-align: right;">115.5</td>
+<td style="text-align: right;">191.5</td>
+</tr>
+<tr>
+<td>Enabled</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">3,014</td>
+<td style="text-align: right;">23.1</td>
+<td style="text-align: right;">91.0</td>
+<td style="text-align: right;">126.2</td>
+</tr>
+<tr>
+<td>Enabled</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">3,357</td>
+<td style="text-align: right;">30.9</td>
+<td style="text-align: right;">84.2</td>
+<td style="text-align: right;">107.3</td>
+</tr>
+</tbody>
+</table></div>
+<p>The combined run recorded 100,874 successful transfers, zero errors or timeouts, and a CNY 0.00 balance difference. Relative to the enabled 10-connection run, throughput rose 11.4%, median latency rose 7.8 ms and P99 fell 15.0%. This single matched check is reported separately from the original baseline and the repeatability study.</p>
+<p><a href="evidence/combined/summary.csv">Combined summary</a> · <a href="evidence/combined/windows.csv">Metric windows</a> · <a href="evidence/combined/runs.json">Audit and run record</a></p>
+</details>
+<details>
+<summary>Spike · Burst and recovery</summary>
+<h3 id="burst-and-recovery">Burst and recovery</h3>
+<p>After a separate 30-second warm-up, four clients ran continuously. Another 124 joined for 30 seconds. Each client waited 12 ms between requests. All phases used the same 10,000 accounts, with one CNY per transfer. Stage assignment follows request start time. Rates divide postings by nominal stage duration.</p>
+<div class="data"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th style="text-align: right;">Clients</th>
+<th style="text-align: right;">Seconds</th>
+<th style="text-align: right;">Transfers</th>
+<th style="text-align: right;">TPS</th>
+<th style="text-align: right;">P50 ms</th>
+<th style="text-align: right;">P95 ms</th>
+<th style="text-align: right;">P99 ms</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Before burst</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">14,966</td>
+<td style="text-align: right;">249.4</td>
+<td style="text-align: right;">3.553</td>
+<td style="text-align: right;">4.811</td>
+<td style="text-align: right;">16.703</td>
+</tr>
+<tr>
+<td>Burst</td>
+<td style="text-align: right;">128</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">104,184</td>
+<td style="text-align: right;">3,472.8</td>
+<td style="text-align: right;">24.783</td>
+<td style="text-align: right;">40.671</td>
+<td style="text-align: right;">67.199</td>
+</tr>
+<tr>
+<td>Recovery</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">120</td>
+<td style="text-align: right;">29,199</td>
+<td style="text-align: right;">243.3</td>
+<td style="text-align: right;">3.835</td>
+<td style="text-align: right;">6.075</td>
+<td style="text-align: right;">16.975</td>
+</tr>
+</tbody>
+</table></div>
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5NjAiIGhlaWdodD0iMzM1IiB2aWV3Qm94PSIwIDAgOTYwIDMzNSIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTUiIGZpbGw9IiMxOTNmNjAiPgo8dGl0bGU+VGhyb3VnaHB1dCBieSBlbGFwc2VkIHNlY29uZCBkdXJpbmcgdGhlIGNvbmN1cnJlbmN5IGJ1cnN0PC90aXRsZT4KPHJlY3Qgd2lkdGg9Ijk2MCIgaGVpZ2h0PSIzMzUiIHJ4PSIxMCIgZmlsbD0iI2Y0ZjhmYiIvPgo8cmVjdCB4PSIzMTUiIHk9IjQzIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjIzNyIgZmlsbD0iI2NkZWNlOCIvPgo8dGV4dCB4PSIyMCIgeT0iMjciIGZvbnQtd2VpZ2h0PSJib2xkIj5UUFM8L3RleHQ+CjxnIHRleHQtYW5jaG9yPSJtaWRkbGUiPjx0ZXh0IHg9IjE5NSIgeT0iMjciPjQgY2xpZW50czwvdGV4dD48dGV4dCB4PSIzNzUiIHk9IjI3IiBmb250LXdlaWdodD0iYm9sZCI+MTI4IGNsaWVudHM8L3RleHQ+PHRleHQgeD0iNjc1IiB5PSIyNyI+NCBjbGllbnRzPC90ZXh0Pgo8dGV4dCB4PSI3NSIgeT0iMzA4Ij4wczwvdGV4dD48dGV4dCB4PSIxOTUiIHk9IjMwOCI+MzBzPC90ZXh0Pjx0ZXh0IHg9IjMxNSIgeT0iMzA4Ij42MHM8L3RleHQ+PHRleHQgeD0iNDM1IiB5PSIzMDgiPjkwczwvdGV4dD48dGV4dCB4PSI1NTUiIHk9IjMwOCI+MTIwczwvdGV4dD48dGV4dCB4PSI2NzUiIHk9IjMwOCI+MTUwczwvdGV4dD48dGV4dCB4PSI3OTUiIHk9IjMwOCI+MTgwczwvdGV4dD48dGV4dCB4PSI5MTUiIHk9IjMwOCI+MjEwczwvdGV4dD48L2c+CjxwYXRoIGQ9Ik03NSAyODBoODQwIiBzdHJva2U9IiNjYWQ2ZGYiLz48dGV4dCB4PSI2MiIgeT0iMjg1IiB0ZXh0LWFuY2hvcj0iZW5kIj4wPC90ZXh0PjxwYXRoIGQ9Ik03NSAyMjQuNDQ0NDQ0NDQ0NDQ0NDZoODQwIiBzdHJva2U9IiNjYWQ2ZGYiLz48dGV4dCB4PSI2MiIgeT0iMjI5LjQ0NDQ0NDQ0NDQ0NDQ2IiB0ZXh0LWFuY2hvcj0iZW5kIj4xMDAwPC90ZXh0PjxwYXRoIGQ9Ik03NSAxNjguODg4ODg4ODg4ODg4ODloODQwIiBzdHJva2U9IiNjYWQ2ZGYiLz48dGV4dCB4PSI2MiIgeT0iMTczLjg4ODg4ODg4ODg4ODg5IiB0ZXh0LWFuY2hvcj0iZW5kIj4yMDAwPC90ZXh0PjxwYXRoIGQ9Ik03NSAxMTMuMzMzMzMzMzMzMzMzMzRoODQwIiBzdHJva2U9IiNjYWQ2ZGYiLz48dGV4dCB4PSI2MiIgeT0iMTE4LjMzMzMzMzMzMzMzMzM0IiB0ZXh0LWFuY2hvcj0iZW5kIj4zMDAwPC90ZXh0PjxwYXRoIGQ9Ik03NSA1Ny43Nzc3Nzc3Nzc3Nzc3N2g4NDAiIHN0cm9rZT0iI2NhZDZkZiIvPjx0ZXh0IHg9IjYyIiB5PSI2Mi43Nzc3Nzc3Nzc3Nzc3NyIgdGV4dC1hbmNob3I9ImVuZCI+NDAwMDwvdGV4dD4KPHBvbHlsaW5lIHBvaW50cz0iNzcuMiwyNjYuNyA4MS4yLDI2Ni4zIDg1LjIsMjY2LjAgODkuMiwyNjYuMSA5My4yLDI2Ni4zIDk3LjIsMjY2LjIgMTAxLjIsMjY2LjEgMTA1LjIsMjY2LjIgMTA5LjIsMjY2LjEgMTEzLjIsMjY2LjIgMTE3LjIsMjY2LjMgMTIxLjMsMjY2LjIgMTI1LjMsMjY2LjMgMTI5LjMsMjY2LjIgMTMzLjMsMjY2LjEgMTM3LjMsMjY2LjIgMTQxLjMsMjY2LjEgMTQ1LjMsMjY2LjIgMTQ5LjMsMjY2LjAgMTUzLjMsMjY2LjQgMTU3LjMsMjY2LjEgMTYxLjMsMjY2LjQgMTY1LjMsMjY2LjMgMTY5LjMsMjY2LjEgMTczLjMsMjY2LjIgMTc3LjMsMjY2LjIgMTgxLjMsMjY2LjAgMTg1LjMsMjY2LjAgMTg5LjMsMjY2LjEgMTkzLjMsMjY2LjAgMTk3LjMsMjY2LjIgMjAxLjMsMjY2LjEgMjA1LjMsMjY2LjIgMjA5LjMsMjY2LjEgMjEzLjMsMjY2LjIgMjE3LjMsMjY2LjEgMjIxLjMsMjY2LjAgMjI1LjMsMjY2LjAgMjI5LjMsMjY2LjAgMjMzLjMsMjY2LjEgMjM3LjMsMjY2LjAgMjQxLjMsMjY2LjEgMjQ1LjMsMjY2LjEgMjQ5LjMsMjY1LjkgMjUzLjMsMjY2LjEgMjU3LjMsMjY1LjkgMjYxLjMsMjY2LjEgMjY1LjMsMjY2LjMgMjY5LjMsMjY2LjggMjczLjMsMjY2LjMgMjc3LjMsMjY2LjQgMjgxLjMsMjY2LjMgMjg1LjMsMjY2LjAgMjg5LjMsMjY2LjIgMjkzLjMsMjY2LjAgMjk3LjMsMjY1LjkgMzAxLjMsMjY1LjkgMzA1LjMsMjY1LjkgMzA5LjMsMjY2LjAgMzEzLjMsMjY2LjAgMzE3LjMsMTM5LjQgMzIxLjMsNjAuNyAzMjUuMyw3Ny4zIDMyOS4zLDEwMS4zIDMzMy4zLDgyLjUgMzM3LjQsOTMuNyAzNDEuNCwxMDQuOCAzNDUuNCw4Ni4xIDM0OS40LDgwLjYgMzUzLjQsNzcuOCAzNTcuNCw4My41IDM2MS40LDg2LjggMzY1LjQsODIuNSAzNjkuNiw5My41IDM3My42LDgyLjIgMzc3LjYsODYuOCAzODEuNiw4Mi4yIDM4NS42LDkwLjcgMzg5LjYsODguMSAzOTMuNiw4OS41IDM5Ny42LDgzLjkgNDAxLjYsOTMuMyA0MDUuNiw4OC4yIDQwOS42LDg0LjQgNDEzLjYsMTA5LjkgNDE3LjcsOTkuMiA0MjEuNyw5OC42IDQyNS43LDgxLjggNDI5LjcsODQuOCA0MzMuNyw5MC41IDQzNy43LDIxMS44IDQ0MS43LDI2Ni4xIDQ0NS43LDI2Ni4xIDQ0OS43LDI2Ni41IDQ1My43LDI2Ny4yIDQ1Ny43LDI2Ny4zIDQ2MS43LDI2Ny4yIDQ2NS43LDI2Ny4xIDQ2OS43LDI2Ni40IDQ3My43LDI2Ni4xIDQ3Ny43LDI2NS45IDQ4MS43LDI2NS45IDQ4NS43LDI2Ni4yIDQ4OS43LDI2Ni4yIDQ5My43LDI2Ni4yIDQ5Ny43LDI2Ni4yIDUwMS43LDI2Ni4xIDUwNS43LDI2NS45IDUwOS43LDI2Ni4xIDUxMy43LDI2Ni4yIDUxNy43LDI2NS45IDUyMS43LDI2Ni4wIDUyNS43LDI2Ni4xIDUyOS43LDI2Ni4yIDUzMy43LDI2Ni4zIDUzNy43LDI2Ni4yIDU0MS43LDI2Ni4zIDU0NS43LDI2OS45IDU0OS43LDI2OC4xIDU1My43LDI2Ny45IDU1Ny43LDI2Ny42IDU2MS43LDI2Ny4yIDU2NS43LDI2Ny4xIDU2OS43LDI2Ni45IDU3My43LDI2Ni44IDU3Ny43LDI2Ni44IDU4MS43LDI2Ni45IDU4NS43LDI2Ni44IDU4OS43LDI2Ni45IDU5My43LDI2Ni42IDU5Ny43LDI2Ni45IDYwMS43LDI2Ny44IDYwNS43LDI2Ni45IDYwOS43LDI2Ni44IDYxMy43LDI2Ni44IDYxNy43LDI2Ny4wIDYyMS43LDI2Ni44IDYyNS43LDI2Ni44IDYyOS43LDI2Ni42IDYzMy43LDI2Ni41IDYzNy43LDI2Ni43IDY0MS43LDI2Ni43IDY0NS43LDI2Ni40IDY0OS43LDI2Ni41IDY1My43LDI2Ni42IDY1Ny43LDI2Ni41IDY2MS43LDI2Ni42IDY2NS44LDI2Ni42IDY2OS44LDI2Ni40IDY3My44LDI2Ni40IDY3Ny44LDI2Ni42IDY4MS44LDI2Ni4zIDY4NS44LDI2Ni4zIDY4OS44LDI2Ni40IDY5My44LDI2Ni42IDY5Ny44LDI2Ni40IDcwMS44LDI2Ni4yIDcwNS44LDI2Ni4yIDcwOS44LDI2Ni40IDcxMy44LDI2Ni40IDcxNy44LDI2Ni40IDcyMS44LDI2Ni41IDcyNS44LDI2Ni4yIDcyOS44LDI2Ni4zIDczMy44LDI2Ni40IDczNy44LDI2Ni4yIDc0MS44LDI2Ni40IDc0NS44LDI2Ni4zIDc0OS44LDI2Ni40IDc1My44LDI2Ni4yIDc1Ny44LDI2Ni40IDc2MS44LDI2Ni4yIDc2NS44LDI2Ni40IDc2OS44LDI2Ni4yIDc3My44LDI2Ni4yIDc3Ny44LDI2Ni40IDc4MS44LDI2Ni4yIDc4NS44LDI2Ni4zIDc4OS44LDI2Ni4yIDc5My44LDI2Ni41IDc5Ny44LDI2Ni4wIDgwMS44LDI2Ni4xIDgwNS44LDI2Ni42IDgwOS44LDI2Ni4xIDgxMy44LDI2Ni4xIDgxNy44LDI2Ni4xIDgyMS44LDI2Ni4zIDgyNS44LDI2Ni4zIDgyOS44LDI2Ni40IDgzMy44LDI2Ni4zIDgzNy44LDI2Ni4yIDg0MS44LDI2Ni4yIDg0NS44LDI2Ni4yIDg0OS44LDI2Ni4yIDg1My44LDI2Ni4yIDg1Ny44LDI2Ni4yIDg2MS44LDI2Ni4zIDg2NS44LDI2Ni4yIDg2OS44LDI2Ni4yIDg3My44LDI2Ni4yIDg3Ny44LDI2Ni4yIDg4MS44LDI2Ni4yIDg4NS44LDI2Ni4xIDg4OS44LDI2Ni4yIDg5My44LDI2Ni4zIDg5Ny44LDI2Ni4zIDkwMS44LDI2Ni4yIDkwNS44LDI2Ni4yIDkwOS44LDI2Ni4zIDkxMy44LDI2Ni4zIDkxNS4wLDI2Ni44IiBmaWxsPSJub25lIiBzdHJva2U9IiMwNDc2NmUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L3N2Zz4K" alt="Transfer throughput per second during the burst and recovery" /></p>
+<p>At 74.61 seconds the two replicas had <strong>30 active database connections and 79 waiters</strong>. At 89.65 seconds the pool remained full with 53 waiting. The first sample after the burst at 104.68 seconds showed two active connections and no waiters. The database registered 772 additional row lock waits and 3.688 cumulative seconds of row wait time during the sampled window.</p>
+<p>The interval crossing the end of the burst recorded a P95 of 118.27 ms as outstanding work completed. The first full interval after the transition ended 1.67 seconds later at 251 TPS and P95 of 4.48 ms. Across the full recovery phase, throughput reached 97.6% of its initial level, while P95 remained 26.3% above the initial value.</p>
+<p>The 30-second burst ended at 11:46:19.544 UTC. The HPA requested four replicas at 11:46:22 UTC. Four replicas first appeared together in the metrics at 119.70 seconds. The HPA reduced the target to three at 11:51:37 and two at 11:52:37 UTC. The deployment returned to two ready replicas on the same two worker nodes. <strong>The two original replicas handled the burst.</strong> For similarly short bursts, size the initial replicas and connection budget for the expected load.</p>
+<p>All 148,349 transfers posted without errors, timeouts or duplicate entries. Every balance reconciled and total funds remained CNY 1,000,000,000.00.</p>
+<p><a href="evidence/spike/stages.csv">Stage histograms summarized</a> · <a href="evidence/spike/seconds.csv.gz">Per-second observations</a> · <a href="evidence/spike/runtime.csv">Pool and JVM samples</a> · <a href="evidence/spike/windows.csv">Database counters</a> · <a href="evidence/spike/scaling.txt">Scaling events</a> · <a href="evidence/spike/runs.json">Audit</a></p>
+</details>
+<details>
+<summary>Endurance · One-hour stability</summary>
+<h3 id="one-hour-endurance-test">One-hour endurance test</h3>
+<p>The selected configuration served one continuous mixed workload from 10:38:12 to 11:38:12 UTC. A 60-second warm-up preceded measurement. The generator scheduled 50 requests/s with 128 available slots across 10,000 accounts. The service then remained idle for five minutes.</p>
+<p><strong>179,998 requests completed successfully.</strong> The scheduler skipped two late slots out of 180,000 planned, one balance read and one transfer. No slot was lost to in-flight saturation. There were zero application errors, timeouts, rejections or conflicts. Overall P95 was 4.835 ms, P99 was 11.719 ms and P99 measured from the scheduled start was 11.903 ms.</p>
+<div class="data"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th style="text-align: right;">Completed</th>
+<th style="text-align: right;">P50 ms</th>
+<th style="text-align: right;">P95 ms</th>
+<th style="text-align: right;">P99 ms</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Transfer</td>
+<td style="text-align: right;">89,999</td>
+<td style="text-align: right;">4.275</td>
+<td style="text-align: right;">5.175</td>
+<td style="text-align: right;">19.599</td>
+</tr>
+<tr>
+<td>Balance</td>
+<td style="text-align: right;">44,999</td>
+<td style="text-align: right;">0.723</td>
+<td style="text-align: right;">1.132</td>
+<td style="text-align: right;">1.698</td>
+</tr>
+<tr>
+<td>Account summary</td>
+<td style="text-align: right;">45,000</td>
+<td style="text-align: right;">1.195</td>
+<td style="text-align: right;">1.873</td>
+<td style="text-align: right;">6.839</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="stability-across-the-hour">Stability across the hour</h4>
+<p>Each cell below shows the range of three consecutive five-minute percentiles. The last quarter showed no sustained rise in transfer latency.</p>
+<div class="data"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th style="text-align: right;">First 15 min P95 ms</th>
+<th style="text-align: right;">Last 15 min P95 ms</th>
+<th style="text-align: right;">First 15 min P99 ms</th>
+<th style="text-align: right;">Last 15 min P99 ms</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Transfer</td>
+<td style="text-align: right;">5.003–5.871</td>
+<td style="text-align: right;">4.931–4.959</td>
+<td style="text-align: right;">18.671–20.895</td>
+<td style="text-align: right;">18.495–19.231</td>
+</tr>
+<tr>
+<td>Balance</td>
+<td style="text-align: right;">1.014–1.503</td>
+<td style="text-align: right;">1.142–1.157</td>
+<td style="text-align: right;">1.623–2.075</td>
+<td style="text-align: right;">1.582–1.645</td>
+</tr>
+<tr>
+<td>Account summary</td>
+<td style="text-align: right;">1.708–2.669</td>
+<td style="text-align: right;">1.669–1.682</td>
+<td style="text-align: right;">6.191–8.047</td>
+<td style="text-align: right;">6.759–7.475</td>
+</tr>
+</tbody>
+</table></div>
+<p>Across both service JVMs, mean sampled heap use was 202.62 MiB in the first quarter and 202.54 MiB in the last. Neither original replica restarted. The reported GC live set remained at 110.54 MiB. Cumulative GC pauses increased by approximately 0.84 seconds across both processes. The final idle sample showed 191.22 MiB of used heap and zero active or waiting connections. No sampled pool timeout counter increased.</p>
+<p>Of 239 in-window samples, 238 contained both service replicas. One omitted JVM metrics, so the aggregate export suppresses pool counter deltas for the full window. The generator used approximately 0.015 CPU cores on average. Its in-memory record of requests grew separately from the service heap.</p>
+<p>All 89,999 postings matched persisted transaction details. Opening and closing balances totaled CNY 1,000,000,000.00. No account was negative, mismatched or unresolved.</p>
+<p><a href="evidence/endurance/summary.csv">Run summary</a> · <a href="evidence/endurance/slices.csv">Five-minute distributions</a> · <a href="evidence/endurance/runtime.csv">JVM and pool observations</a> · <a href="evidence/endurance/resources.csv">Containers</a> · <a href="evidence/endurance/runs.json">Audit</a> · <a href="evidence/endurance/metrics.ndjson.gz">Raw samples</a></p>
+</details>
+<h2 id="baseline-and-capacity">Baseline and capacity</h2>
+<p>The original baseline used ten connections per replica. Doubling concurrency from 32 to 64 clients barely changed throughput, while P99 doubled from 31.8 to 63.2 ms. At 32 clients, concentrating 80% of transfers on one beneficiary reduced throughput by 85.5%.</p>
+<details>
+<summary>Load · Concurrency, arrival rate and workload mix</summary>
+<h3 id="p1-concurrency-and-queueing">P1 · Concurrency and queueing</h3>
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAwIDQ1OCIgd2lkdGg9IjEwMDAiIGhlaWdodD0iNDU4IiByb2xlPSJpbWciPjx0aXRsZT5UaHJvdWdocHV0IHJlYWNoZXMgYSBwbGF0ZWF1IG5lYXIgMzIgY2xpZW50czwvdGl0bGU+PHJlY3Qgd2lkdGg9IjEwMDAiIGhlaWdodD0iNDU4IiByeD0iMTAiIGZpbGw9IiNmNmY4ZmMiLz48ZyBmb250LWZhbWlseT0iU2Vnb2UgVUksQXJpYWwsc2Fucy1zZXJpZiIgZmlsbD0iIzE2MzE0ZCI+PHRleHQgeD0iMzYiIHk9IjQyIiBmaWxsPSIjMTYzMTRkIiBmb250LXNpemU9IjI1IiB0ZXh0LWFuY2hvcj0ic3RhcnQiPlRocm91Z2hwdXQgcmVhY2hlcyBhIHBsYXRlYXUgbmVhciAzMiBjbGllbnRzPC90ZXh0Pjx0ZXh0IHg9IjM2IiB5PSI3MiIgZmlsbD0iIzQzNTk3MSIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9InN0YXJ0Ij5Ud28gcmVwbGljYXMgICAvICAgNDUgc2Vjb25kcyBwZXIgcG9pbnQgICAvICAgQ29uY3VycmVudCBjbGllbnRzIG9uIHRoZSBob3Jpem9udGFsIGF4aXM8L3RleHQ+PHBhdGggZD0iTTcyIDM3NUg5NTgiIHN0cm9rZT0iI2Q0ZGZlOSIvPjx0ZXh0IHg9IjYyIiB5PSIzODAiIGZpbGw9IiMxNjMxNGQiIGZvbnQtc2l6ZT0iMTMiIHRleHQtYW5jaG9yPSJlbmQiPjA8L3RleHQ+PHBhdGggZD0iTTcyIDMxN0g5NTgiIHN0cm9rZT0iI2Q0ZGZlOSIvPjx0ZXh0IHg9IjYyIiB5PSIzMjIiIGZpbGw9IiMxNjMxNGQiIGZvbnQtc2l6ZT0iMTMiIHRleHQtYW5jaG9yPSJlbmQiPjEwMDA8L3RleHQ+PHBhdGggZD0iTTcyIDI1OUg5NTgiIHN0cm9rZT0iI2Q0ZGZlOSIvPjx0ZXh0IHg9IjYyIiB5PSIyNjQiIGZpbGw9IiMxNjMxNGQiIGZvbnQtc2l6ZT0iMTMiIHRleHQtYW5jaG9yPSJlbmQiPjIwMDA8L3RleHQ+PHBhdGggZD0iTTcyIDIwMUg5NTgiIHN0cm9rZT0iI2Q0ZGZlOSIvPjx0ZXh0IHg9IjYyIiB5PSIyMDYiIGZpbGw9IiMxNjMxNGQiIGZvbnQtc2l6ZT0iMTMiIHRleHQtYW5jaG9yPSJlbmQiPjMwMDA8L3RleHQ+PHBhdGggZD0iTTcyIDE0M0g5NTgiIHN0cm9rZT0iI2Q0ZGZlOSIvPjx0ZXh0IHg9IjYyIiB5PSIxNDgiIGZpbGw9IiMxNjMxNGQiIGZvbnQtc2l6ZT0iMTMiIHRleHQtYW5jaG9yPSJlbmQiPjQwMDA8L3RleHQ+PHRleHQgeD0iNzIiIHk9IjEwNiIgZmlsbD0iIzE1NTQ5YSIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9InN0YXJ0Ij5VbmlxdWUgcG9zdGluZ3MgcGVyIHNlY29uZDwvdGV4dD48cmVjdCB4PSI4My44MTMzMzMzMzMzMzMzMyIgeT0iMjY1Ljc0NTQ4MjgwMjIyNTQ3IiB3aWR0aD0iNzEuODE3Nzc3Nzc3Nzc3NzgiIGhlaWdodD0iMTA5LjI1NDUxNzE5Nzc3NDUzIiBmaWxsPSIjMTU1NDlhIiByeD0iMiIvPjx0ZXh0IHg9IjEyMC4yMjIyMjIyMjIyMjIyMyIgeT0iMjU4Ljc0NTQ4MjgwMjIyNTQ3IiBmaWxsPSIjMTU1NDlhIiBmb250LXNpemU9IjEzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4xODgzLjc8L3RleHQ+PHJlY3QgeD0iMTgyLjI1Nzc3Nzc3Nzc3Nzc2IiB5PSIyMTYuOTkwNTI0NDE4NzI3NjMiIHdpZHRoPSI3MS44MTc3Nzc3Nzc3Nzc3OCIgaGVpZ2h0PSIxNTguMDA5NDc1NTgxMjcyMzciIGZpbGw9IiMxNTU0OWEiIHJ4PSIyIi8+PHRleHQgeD0iMjE4LjY2NjY2NjY2NjY2NjY2IiB5PSIyMDkuOTkwNTI0NDE4NzI3NjMiIGZpbGw9IiMxNTU0OWEiIGZvbnQtc2l6ZT0iMTMiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjI3MjQuMzwvdGV4dD48cmVjdCB4PSIyODAuNzAyMjIyMjIyMjIyMiIgeT0iMTk1LjAyNTM0ODg3MTc5MDg3IiB3aWR0aD0iNzEuODE3Nzc3Nzc3Nzc3NzgiIGhlaWdodD0iMTc5Ljk3NDY1MTEyODIwOTEzIiBmaWxsPSIjMTU1NDlhIiByeD0iMiIvPjx0ZXh0IHg9IjMxNy4xMTExMTExMTExMTExIiB5PSIxODguMDI1MzQ4ODcxNzkwODciIGZpbGw9IiMxNTU0OWEiIGZvbnQtc2l6ZT0iMTMiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjMxMDM8L3RleHQ+PHJlY3QgeD0iMzc5LjE0NjY2NjY2NjY2NjY1IiB5PSIxOTUuNzc4MTE5MzQzODI0NzMiIHdpZHRoPSI3MS44MTc3Nzc3Nzc3Nzc3OCIgaGVpZ2h0PSIxNzkuMjIxODgwNjU2MTc1MjciIGZpbGw9IiMxNTU0OWEiIHJ4PSIyIi8+PHRleHQgeD0iNDE1LjU1NTU1NTU1NTU1NTU0IiB5PSIxODguNzc4MTE5MzQzODI0NzMiIGZpbGw9IiMxNTU0OWEiIGZvbnQtc2l6ZT0iMTMiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjMwOTA8L3RleHQ+PHJlY3QgeD0iNDc3LjU5MTExMTExMTExMTEiIHk9IjE5NS45NzY5MjYxNjQ1MzU4NSIgd2lkdGg9IjcxLjgxNzc3Nzc3Nzc3Nzc4IiBoZWlnaHQ9IjE3OS4wMjMwNzM4MzU0NjQxNSIgZmlsbD0iIzE1NTQ5YSIgcng9IjIiLz48dGV4dCB4PSI1MTQiIHk9IjE4OC45NzY5MjYxNjQ1MzU4NSIgZmlsbD0iIzE1NTQ5YSIgZm9udC1zaXplPSIxMyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MzA4Ni42PC90ZXh0PjxyZWN0IHg9IjU3Ni4wMzU1NTU1NTU1NTU2IiB5PSIyMTguNDA2ODg0MDEyNzcxMjMiIHdpZHRoPSI3MS44MTc3Nzc3Nzc3Nzc3OCIgaGVpZ2h0PSIxNTYuNTkzMTE1OTg3MjI4NzciIGZpbGw9IiMxNTU0OWEiIHJ4PSIyIi8+PHRleHQgeD0iNjEyLjQ0NDQ0NDQ0NDQ0NDUiIHk9IjIxMS40MDY4ODQwMTI3NzEyMyIgZmlsbD0iIzE1NTQ5YSIgZm9udC1zaXplPSIxMyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MjY5OS45PC90ZXh0PjxyZWN0IHg9IjY3NC40OCIgeT0iMTkzLjkwNDYwMTA2MTYwNDQ0IiB3aWR0aD0iNzEuODE3Nzc3Nzc3Nzc3NzgiIGhlaWdodD0iMTgxLjA5NTM5ODkzODM5NTU2IiBmaWxsPSIjMTU1NDlhIiByeD0iMiIvPjx0ZXh0IHg9IjcxMC44ODg4ODg4ODg4ODg5IiB5PSIxODYuOTA0NjAxMDYxNjA0NDQiIGZpbGw9IiMxNTU0OWEiIGZvbnQtc2l6ZT0iMTMiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjMxMjIuMzwvdGV4dD48cmVjdCB4PSI3NzIuOTI0NDQ0NDQ0NDQ0NSIgeT0iMTkzLjYzNzE0NTIwMzU4ODQzIiB3aWR0aD0iNzEuODE3Nzc3Nzc3Nzc3NzgiIGhlaWdodD0iMTgxLjM2Mjg1NDc5NjQxMTU3IiBmaWxsPSIjMTU1NDlhIiByeD0iMiIvPjx0ZXh0IHg9IjgwOS4zMzMzMzMzMzMzMzM0IiB5PSIxODYuNjM3MTQ1MjAzNTg4NDMiIGZpbGw9IiMxNTU0OWEiIGZvbnQtc2l6ZT0iMTMiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjMxMjYuOTwvdGV4dD48cmVjdCB4PSI4NzEuMzY4ODg4ODg4ODg4OCIgeT0iMTk2Ljg5MjU3OTc0MTgzMTk4IiB3aWR0aD0iNzEuODE3Nzc3Nzc3Nzc3NzgiIGhlaWdodD0iMTc4LjEwNzQyMDI1ODE2ODAyIiBmaWxsPSIjMTU1NDlhIiByeD0iMiIvPjx0ZXh0IHg9IjkwNy43Nzc3Nzc3Nzc3Nzc3IiB5PSIxODkuODkyNTc5NzQxODMxOTgiIGZpbGw9IiMxNTU0OWEiIGZvbnQtc2l6ZT0iMTMiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjMwNzAuODwvdGV4dD48dGV4dCB4PSIxMjEuMjIyMjIyMjIyMjIyMjMiIHk9IjQwNCIgZmlsbD0iIzE2MzE0ZCIgZm9udC1zaXplPSIxNSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+ODwvdGV4dD48dGV4dCB4PSIyMTkuNjY2NjY2NjY2NjY2NjYiIHk9IjQwNCIgZmlsbD0iIzE2MzE0ZCIgZm9udC1zaXplPSIxNSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MTY8L3RleHQ+PHRleHQgeD0iMzE4LjExMTExMTExMTExMTEiIHk9IjQwNCIgZmlsbD0iIzE2MzE0ZCIgZm9udC1zaXplPSIxNSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MzI8L3RleHQ+PHRleHQgeD0iNDE2LjU1NTU1NTU1NTU1NTU0IiB5PSI0MDQiIGZpbGw9IiMxNjMxNGQiIGZvbnQtc2l6ZT0iMTUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjY0PC90ZXh0Pjx0ZXh0IHg9IjUxNSIgeT0iNDA0IiBmaWxsPSIjMTYzMTRkIiBmb250LXNpemU9IjE1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4xMjg8L3RleHQ+PHRleHQgeD0iNjEzLjQ0NDQ0NDQ0NDQ0NDUiIHk9IjQwNCIgZmlsbD0iIzE2MzE0ZCIgZm9udC1zaXplPSIxNSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MTQ0PC90ZXh0Pjx0ZXh0IHg9IjcxMS44ODg4ODg4ODg4ODg5IiB5PSI0MDQiIGZpbGw9IiMxNjMxNGQiIGZvbnQtc2l6ZT0iMTUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjE2MDwvdGV4dD48dGV4dCB4PSI4MTAuMzMzMzMzMzMzMzMzNCIgeT0iNDA0IiBmaWxsPSIjMTYzMTRkIiBmb250LXNpemU9IjE1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4xOTI8L3RleHQ+PHRleHQgeD0iOTA4Ljc3Nzc3Nzc3Nzc3NzciIHk9IjQwNCIgZmlsbD0iIzE2MzE0ZCIgZm9udC1zaXplPSIxNSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MjU2PC90ZXh0PjwvZz48L3N2Zz4=" alt="Posting throughput by client count" /></p>
+<p>In the baseline, 128 clients was the highest level that met both latency targets across three matched runs. At 144 clients P95 exceeded 100 ms. The 200,000-request cap limited the duration of peak-load tests.</p>
+<p>Initial 90-second runs reached 278, 1,090 and 1,909 TPS at 1, 4 and 8 users. All initial runs from 16 users up reached the request cap early. The comparisons below use matched 45-second windows, zero think time and a fixed two-replica deployment.</p>
+<div class="data"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Clients</th>
+<th style="text-align: right;">Postings/s</th>
+<th style="text-align: right;">P95 ms</th>
+<th style="text-align: right;">P99 ms</th>
+<th style="text-align: right;">Sampled peak pending</th>
+<th style="text-align: right;">Mean pool acquisition ms</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">1,884</td>
+<td style="text-align: right;">5.4</td>
+<td style="text-align: right;">10.4</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.00</td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">2,724</td>
+<td style="text-align: right;">15.8</td>
+<td style="text-align: right;">19.2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.00</td>
+</tr>
+<tr>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">3,103</td>
+<td style="text-align: right;">25.1</td>
+<td style="text-align: right;">31.8</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">2.61</td>
+</tr>
+<tr>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">3,090</td>
+<td style="text-align: right;">43.8</td>
+<td style="text-align: right;">63.2</td>
+<td style="text-align: right;">42</td>
+<td style="text-align: right;">12.31</td>
+</tr>
+<tr>
+<td style="text-align: right;">128</td>
+<td style="text-align: right;">3,087</td>
+<td style="text-align: right;">90.8</td>
+<td style="text-align: right;">148.5</td>
+<td style="text-align: right;">107</td>
+<td style="text-align: right;">32.52</td>
+</tr>
+<tr>
+<td style="text-align: right;">144</td>
+<td style="text-align: right;">2,700</td>
+<td style="text-align: right;">102.6</td>
+<td style="text-align: right;">149.9</td>
+<td style="text-align: right;">124</td>
+<td style="text-align: right;">29.05</td>
+</tr>
+<tr>
+<td style="text-align: right;">160</td>
+<td style="text-align: right;">3,122</td>
+<td style="text-align: right;">107.9</td>
+<td style="text-align: right;">181.2</td>
+<td style="text-align: right;">139</td>
+<td style="text-align: right;">42.44</td>
+</tr>
+<tr>
+<td style="text-align: right;">192</td>
+<td style="text-align: right;">3,127</td>
+<td style="text-align: right;">134.8</td>
+<td style="text-align: right;">217.9</td>
+<td style="text-align: right;">170</td>
+<td style="text-align: right;">52.82</td>
+</tr>
+<tr>
+<td style="text-align: right;">256</td>
+<td style="text-align: right;">3,071</td>
+<td style="text-align: right;">183.3</td>
+<td style="text-align: right;">289.8</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">61.81</td>
+</tr>
+</tbody>
+</table></div>
+<p>The 144-client point showed unusually frequent generator throttling. The 160- and 192-client runs independently crossed the P95 limit. At 256 clients both latency limits were exceeded. The exact boundary between 128 and 144 has not been resolved.</p>
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAwIDQ1OCIgd2lkdGg9IjEwMDAiIGhlaWdodD0iNDU4IiByb2xlPSJpbWciPjx0aXRsZT5UYWlsIGxhdGVuY3kgcmlzZXMgYWZ0ZXIgdGhyb3VnaHB1dCBsZXZlbHMgb2ZmPC90aXRsZT48cmVjdCB3aWR0aD0iMTAwMCIgaGVpZ2h0PSI0NTgiIHJ4PSIxMCIgZmlsbD0iI2Y2ZjhmYyIvPjxnIGZvbnQtZmFtaWx5PSJTZWdvZSBVSSxBcmlhbCxzYW5zLXNlcmlmIiBmaWxsPSIjMTYzMTRkIj48dGV4dCB4PSIzNiIgeT0iNDIiIGZpbGw9IiMxNjMxNGQiIGZvbnQtc2l6ZT0iMjUiIHRleHQtYW5jaG9yPSJzdGFydCI+VGFpbCBsYXRlbmN5IHJpc2VzIGFmdGVyIHRocm91Z2hwdXQgbGV2ZWxzIG9mZjwvdGV4dD48dGV4dCB4PSIzNiIgeT0iNzIiIGZpbGw9IiM0MzU5NzEiIGZvbnQtc2l6ZT0iMTYiIHRleHQtYW5jaG9yPSJzdGFydCI+VHdvIHJlcGxpY2FzICAgLyAgIDQ1IHNlY29uZHMgICAvICAgVGFyZ2V0cyBvZiAxMDAgbXMgYXQgUDk1IGFuZCAyNTAgbXMgYXQgUDk5PC90ZXh0PjxwYXRoIGQ9Ik03MiAzNzVIOTU4IiBzdHJva2U9IiNkNGRmZTkiLz48dGV4dCB4PSI2MiIgeT0iMzgwIiBmaWxsPSIjMTYzMTRkIiBmb250LXNpemU9IjEzIiB0ZXh0LWFuY2hvcj0iZW5kIj4wPC90ZXh0PjxwYXRoIGQ9Ik03MiAyOTcuNjY2NjY2NjY2NjY2N0g5NTgiIHN0cm9rZT0iI2Q0ZGZlOSIvPjx0ZXh0IHg9IjYyIiB5PSIzMDIuNjY2NjY2NjY2NjY2NyIgZmlsbD0iIzE2MzE0ZCIgZm9udC1zaXplPSIxMyIgdGV4dC1hbmNob3I9ImVuZCI+MTAwPC90ZXh0PjxwYXRoIGQ9Ik03MiAyMjAuMzMzMzMzMzMzMzMzMzRIOTU4IiBzdHJva2U9IiNkNGRmZTkiLz48dGV4dCB4PSI2MiIgeT0iMjI1LjMzMzMzMzMzMzMzMzM0IiBmaWxsPSIjMTYzMTRkIiBmb250LXNpemU9IjEzIiB0ZXh0LWFuY2hvcj0iZW5kIj4yMDA8L3RleHQ+PHBhdGggZD0iTTcyIDE0M0g5NTgiIHN0cm9rZT0iI2Q0ZGZlOSIvPjx0ZXh0IHg9IjYyIiB5PSIxNDgiIGZpbGw9IiMxNjMxNGQiIGZvbnQtc2l6ZT0iMTMiIHRleHQtYW5jaG9yPSJlbmQiPjMwMDwvdGV4dD48dGV4dCB4PSI3MiIgeT0iMTA2IiBmaWxsPSIjMTU1NDlhIiBmb250LXNpemU9IjE2IiB0ZXh0LWFuY2hvcj0ic3RhcnQiPlA5NSAobXMpPC90ZXh0PjxyZWN0IHg9IjgzLjgxMzMzMzMzMzMzMzMzIiB5PSIzNzAuODQzMzMzMzMzMzMzMyIgd2lkdGg9IjM0LjQwODg4ODg4ODg4ODg5IiBoZWlnaHQ9IjQuMTU2NjY2NjY2NjY2Njk1IiBmaWxsPSIjMTU1NDlhIiByeD0iMiIvPjx0ZXh0IHg9IjEwMS41MTc3Nzc3Nzc3Nzc3OCIgeT0iMzYzLjg0MzMzMzMzMzMzMzMiIGZpbGw9IiMxNTU0OWEiIGZvbnQtc2l6ZT0iMTMiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjUuNDwvdGV4dD48cmVjdCB4PSIxODIuMjU3Nzc3Nzc3Nzc3NzYiIHk9IjM2Mi43ODIxMDY2NjY2NjY2NiIgd2lkdGg9IjM0LjQwODg4ODg4ODg4ODg5IiBoZWlnaHQ9IjEyLjIxNzg5MzMzMzMzMzMzNiIgZmlsbD0iIzE1NTQ5YSIgcng9IjIiLz48dGV4dCB4PSIxOTkuOTYyMjIyMjIyMjIyMiIgeT0iMzU1Ljc4MjEwNjY2NjY2NjY2IiBmaWxsPSIjMTU1NDlhIiBmb250LXNpemU9IjEzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4xNS44PC90ZXh0PjxyZWN0IHg9IjI4MC43MDIyMjIyMjIyMjIyIiB5PSIzNTUuNTg3MDEzMzMzMzMzMzUiIHdpZHRoPSIzNC40MDg4ODg4ODg4ODg4OSIgaGVpZ2h0PSIxOS40MTI5ODY2NjY2NjY2NTQiIGZpbGw9IiMxNTU0OWEiIHJ4PSIyIi8+PHRleHQgeD0iMjk4LjQwNjY2NjY2NjY2NjY0IiB5PSIzNDguNTg3MDEzMzMzMzMzMzUiIGZpbGw9IiMxNTU0OWEiIGZvbnQtc2l6ZT0iMTMiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjI1LjE8L3RleHQ+PHJlY3QgeD0iMzc5LjE0NjY2NjY2NjY2NjY1IiB5PSIzNDEuMTQ3MzMzMzMzMzMzMzQiIHdpZHRoPSIzNC40MDg4ODg4ODg4ODg4OSIgaGVpZ2h0PSIzMy44NTI2NjY2NjY2NjY2NjQiIGZpbGw9IiMxNTU0OWEiIHJ4PSIyIi8+PHRleHQgeD0iMzk2Ljg1MTExMTExMTExMTEiIHk9IjMzNC4xNDczMzMzMzMzMzMzNCIgZmlsbD0iIzE1NTQ5YSIgZm9udC1zaXplPSIxMyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+NDMuODwvdGV4dD48cmVjdCB4PSI0NzcuNTkxMTExMTExMTExMSIgeT0iMzA0Ljc2OTczMzMzMzMzMzMiIHdpZHRoPSIzNC40MDg4ODg4ODg4ODg4OSIgaGVpZ2h0PSI3MC4yMzAyNjY2NjY2NjY3IiBmaWxsPSIjMTU1NDlhIiByeD0iMiIvPjx0ZXh0IHg9IjQ5NS4yOTU1NTU1NTU1NTU1NSIgeT0iMjk3Ljc2OTczMzMzMzMzMzMiIGZpbGw9IiMxNTU0OWEiIGZvbnQtc2l6ZT0iMTMiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjkwLjg8L3RleHQ+PHJlY3QgeD0iNTc2LjAzNTU1NTU1NTU1NTYiIHk9IjI5NS42NjI5NiIgd2lkdGg9IjM0LjQwODg4ODg4ODg4ODg5IiBoZWlnaHQ9Ijc5LjMzNzA0IiBmaWxsPSIjMTU1NDlhIiByeD0iMiIvPjx0ZXh0IHg9IjU5My43NCIgeT0iMjg4LjY2Mjk2IiBmaWxsPSIjMTU1NDlhIiBmb250LXNpemU9IjEzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4xMDIuNjwvdGV4dD48cmVjdCB4PSI2NzQuNDgiIHk9IjI5MS41NTUwMTMzMzMzMzMzIiB3aWR0aD0iMzQuNDA4ODg4ODg4ODg4ODkiIGhlaWdodD0iODMuNDQ0OTg2NjY2NjY2NyIgZmlsbD0iIzE1NTQ5YSIgcng9IjIiLz48dGV4dCB4PSI2OTIuMTg0NDQ0NDQ0NDQ0NSIgeT0iMjg0LjU1NTAxMzMzMzMzMzMiIGZpbGw9IiMxNTU0OWEiIGZvbnQtc2l6ZT0iMTMiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjEwNy45PC90ZXh0PjxyZWN0IHg9Ijc3Mi45MjQ0NDQ0NDQ0NDQ1IiB5PSIyNzAuNzY3ODEzMzMzMzMzNCIgd2lkdGg9IjM0LjQwODg4ODg4ODg4ODg5IiBoZWlnaHQ9IjEwNC4yMzIxODY2NjY2NjY2MiIgZmlsbD0iIzE1NTQ5YSIgcng9IjIiLz48dGV4dCB4PSI3OTAuNjI4ODg4ODg4ODg4OSIgeT0iMjYzLjc2NzgxMzMzMzMzMzQiIGZpbGw9IiMxNTU0OWEiIGZvbnQtc2l6ZT0iMTMiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjEzNC44PC90ZXh0PjxyZWN0IHg9Ijg3MS4zNjg4ODg4ODg4ODg4IiB5PSIyMzMuMjUxODY2NjY2NjY2NjciIHdpZHRoPSIzNC40MDg4ODg4ODg4ODg4OSIgaGVpZ2h0PSIxNDEuNzQ4MTMzMzMzMzMzMzMiIGZpbGw9IiMxNTU0OWEiIHJ4PSIyIi8+PHRleHQgeD0iODg5LjA3MzMzMzMzMzMzMzMiIHk9IjIyNi4yNTE4NjY2NjY2NjY2NyIgZmlsbD0iIzE1NTQ5YSIgZm9udC1zaXplPSIxMyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MTgzLjM8L3RleHQ+PHRleHQgeD0iMzE2IiB5PSIxMDYiIGZpbGw9IiMwMDg1NzIiIGZvbnQtc2l6ZT0iMTYiIHRleHQtYW5jaG9yPSJzdGFydCI+UDk5IChtcyk8L3RleHQ+PHJlY3QgeD0iMTIxLjIyMjIyMjIyMjIyMjIzIiB5PSIzNjYuOTgyODUzMzMzMzMzMyIgd2lkdGg9IjM0LjQwODg4ODg4ODg4ODg5IiBoZWlnaHQ9IjguMDE3MTQ2NjY2NjY2NjkiIGZpbGw9IiMwMDg1NzIiIHJ4PSIyIi8+PHRleHQgeD0iMTM4LjkyNjY2NjY2NjY2NjY4IiB5PSIzNTkuOTgyODUzMzMzMzMzMyIgZmlsbD0iIzAwODU3MiIgZm9udC1zaXplPSIxMyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MTAuNDwvdGV4dD48cmVjdCB4PSIyMTkuNjY2NjY2NjY2NjY2NjYiIHk9IjM2MC4xNzc1MiIgd2lkdGg9IjM0LjQwODg4ODg4ODg4ODg5IiBoZWlnaHQ9IjE0LjgyMjQ3OTk5OTk5OTk4NSIgZmlsbD0iIzAwODU3MiIgcng9IjIiLz48dGV4dCB4PSIyMzcuMzcxMTExMTExMTExMSIgeT0iMzUzLjE3NzUyIiBmaWxsPSIjMDA4NTcyIiBmb250LXNpemU9IjEzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4xOS4yPC90ZXh0PjxyZWN0IHg9IjMxOC4xMTExMTExMTExMTExIiB5PSIzNTAuNDE0OTYiIHdpZHRoPSIzNC40MDg4ODg4ODg4ODg4OSIgaGVpZ2h0PSIyNC41ODUwMzk5OTk5OTk5OTIiIGZpbGw9IiMwMDg1NzIiIHJ4PSIyIi8+PHRleHQgeD0iMzM1LjgxNTU1NTU1NTU1NTUzIiB5PSIzNDMuNDE0OTYiIGZpbGw9IiMwMDg1NzIiIGZvbnQtc2l6ZT0iMTMiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjMxLjg8L3RleHQ+PHJlY3QgeD0iNDE2LjU1NTU1NTU1NTU1NTU0IiB5PSIzMjYuMTI2MTA2NjY2NjY2NjYiIHdpZHRoPSIzNC40MDg4ODg4ODg4ODg4OSIgaGVpZ2h0PSI0OC44NzM4OTMzMzMzMzMzNCIgZmlsbD0iIzAwODU3MiIgcng9IjIiLz48dGV4dCB4PSI0MzQuMjYiIHk9IjMxOS4xMjYxMDY2NjY2NjY2NiIgZmlsbD0iIzAwODU3MiIgZm9udC1zaXplPSIxMyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+NjMuMjwvdGV4dD48cmVjdCB4PSI1MTUiIHk9IjI2MC4xNzYyNCIgd2lkdGg9IjM0LjQwODg4ODg4ODg4ODg5IiBoZWlnaHQ9IjExNC44MjM3NiIgZmlsbD0iIzAwODU3MiIgcng9IjIiLz48dGV4dCB4PSI1MzIuNzA0NDQ0NDQ0NDQ0NCIgeT0iMjUzLjE3NjI0IiBmaWxsPSIjMDA4NTcyIiBmb250LXNpemU9IjEzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4xNDguNTwvdGV4dD48cmVjdCB4PSI2MTMuNDQ0NDQ0NDQ0NDQ0NSIgeT0iMjU5LjA4NzM4NjY2NjY2NjciIHdpZHRoPSIzNC40MDg4ODg4ODg4ODg4OSIgaGVpZ2h0PSIxMTUuOTEyNjEzMzMzMzMzMyIgZmlsbD0iIzAwODU3MiIgcng9IjIiLz48dGV4dCB4PSI2MzEuMTQ4ODg4ODg4ODg4OSIgeT0iMjUyLjA4NzM4NjY2NjY2NjciIGZpbGw9IiMwMDg1NzIiIGZvbnQtc2l6ZT0iMTMiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjE0OS45PC90ZXh0PjxyZWN0IHg9IjcxMS44ODg4ODg4ODg4ODg5IiB5PSIyMzQuODM1NjUzMzMzMzMzMzQiIHdpZHRoPSIzNC40MDg4ODg4ODg4ODg4OSIgaGVpZ2h0PSIxNDAuMTY0MzQ2NjY2NjY2NjYiIGZpbGw9IiMwMDg1NzIiIHJ4PSIyIi8+PHRleHQgeD0iNzI5LjU5MzMzMzMzMzMzMzQiIHk9IjIyNy44MzU2NTMzMzMzMzMzNCIgZmlsbD0iIzAwODU3MiIgZm9udC1zaXplPSIxMyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MTgxLjI8L3RleHQ+PHJlY3QgeD0iODEwLjMzMzMzMzMzMzMzMzQiIHk9IjIwNi41MjU0NjY2NjY2NjY3IiB3aWR0aD0iMzQuNDA4ODg4ODg4ODg4ODkiIGhlaWdodD0iMTY4LjQ3NDUzMzMzMzMzMzMiIGZpbGw9IiMwMDg1NzIiIHJ4PSIyIi8+PHRleHQgeD0iODI4LjAzNzc3Nzc3Nzc3NzgiIHk9IjE5OS41MjU0NjY2NjY2NjY3IiBmaWxsPSIjMDA4NTcyIiBmb250LXNpemU9IjEzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4yMTcuOTwvdGV4dD48cmVjdCB4PSI5MDguNzc3Nzc3Nzc3Nzc3NyIgeT0iMTUwLjg5NDk2IiB3aWR0aD0iMzQuNDA4ODg4ODg4ODg4ODkiIGhlaWdodD0iMjI0LjEwNTA0IiBmaWxsPSIjMDA4NTcyIiByeD0iMiIvPjx0ZXh0IHg9IjkyNi40ODIyMjIyMjIyMjIyIiB5PSIxNDMuODk0OTYiIGZpbGw9IiMwMDg1NzIiIGZvbnQtc2l6ZT0iMTMiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjI4OS44PC90ZXh0Pjx0ZXh0IHg9IjEyMS4yMjIyMjIyMjIyMjIyMyIgeT0iNDA0IiBmaWxsPSIjMTYzMTRkIiBmb250LXNpemU9IjE1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj44PC90ZXh0Pjx0ZXh0IHg9IjIxOS42NjY2NjY2NjY2NjY2NiIgeT0iNDA0IiBmaWxsPSIjMTYzMTRkIiBmb250LXNpemU9IjE1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4xNjwvdGV4dD48dGV4dCB4PSIzMTguMTExMTExMTExMTExMSIgeT0iNDA0IiBmaWxsPSIjMTYzMTRkIiBmb250LXNpemU9IjE1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4zMjwvdGV4dD48dGV4dCB4PSI0MTYuNTU1NTU1NTU1NTU1NTQiIHk9IjQwNCIgZmlsbD0iIzE2MzE0ZCIgZm9udC1zaXplPSIxNSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+NjQ8L3RleHQ+PHRleHQgeD0iNTE1IiB5PSI0MDQiIGZpbGw9IiMxNjMxNGQiIGZvbnQtc2l6ZT0iMTUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjEyODwvdGV4dD48dGV4dCB4PSI2MTMuNDQ0NDQ0NDQ0NDQ0NSIgeT0iNDA0IiBmaWxsPSIjMTYzMTRkIiBmb250LXNpemU9IjE1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4xNDQ8L3RleHQ+PHRleHQgeD0iNzExLjg4ODg4ODg4ODg4ODkiIHk9IjQwNCIgZmlsbD0iIzE2MzE0ZCIgZm9udC1zaXplPSIxNSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MTYwPC90ZXh0Pjx0ZXh0IHg9IjgxMC4zMzMzMzMzMzMzMzM0IiB5PSI0MDQiIGZpbGw9IiMxNjMxNGQiIGZvbnQtc2l6ZT0iMTUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjE5MjwvdGV4dD48dGV4dCB4PSI5MDguNzc3Nzc3Nzc3Nzc3NyIgeT0iNDA0IiBmaWxsPSIjMTYzMTRkIiBmb250LXNpemU9IjE1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4yNTY8L3RleHQ+PC9nPjwvc3ZnPg==" alt="P95 and P99 by client count" /></p>
+<h4 id="separating-client-and-service-constraints">Separating client and service constraints</h4>
+<div class="data"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Clients</th>
+<th style="text-align: right;">0.5-core generator TPS</th>
+<th style="text-align: right;">1-core generator TPS</th>
+<th style="text-align: right;">1-core P99 ms</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">3,103</td>
+<td style="text-align: right;">3,117</td>
+<td style="text-align: right;">30.4</td>
+</tr>
+<tr>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">3,090</td>
+<td style="text-align: right;">3,157</td>
+<td style="text-align: right;">55.6</td>
+</tr>
+<tr>
+<td style="text-align: right;">128</td>
+<td style="text-align: right;">3,087</td>
+<td style="text-align: right;">3,092</td>
+<td style="text-align: right;">145.4</td>
+</tr>
+</tbody>
+</table></div>
+<p>The 1-core control removed sampled generator throttling while throughput changed by at most 2.2%. At 128 clients the two pools still showed 20 active connections and 108 pending borrowers. Connection hold time stayed near 5.3 ms while acquisition delay rose steeply. This localizes the queue at database access. Distinguishing pool sizing from an underlying storage or SQL ceiling would require a separate controlled experiment.</p>
+<h3 id="p2-fixed-arrival-rate">P2 · Fixed arrival rate</h3>
+<div class="data"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Offered RPS</th>
+<th style="text-align: right;">Runs × 300 s</th>
+<th>Completed per run</th>
+<th>Late slots per run</th>
+<th style="text-align: right;">Worst P99 ms</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">3</td>
+<td>15,000 / 15,000 / 15,000</td>
+<td>0 / 0 / 0</td>
+<td style="text-align: right;">22.2</td>
+</tr>
+<tr>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">3</td>
+<td>30,000 / 29,982 / 29,989</td>
+<td>0 / 18 / 11</td>
+<td style="text-align: right;">19.7</td>
+</tr>
+<tr>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">3</td>
+<td>60,000 / 59,993 / 59,988</td>
+<td>0 / 7 / 12</td>
+<td style="text-align: right;">14.2</td>
+</tr>
+<tr>
+<td style="text-align: right;">300</td>
+<td style="text-align: right;">1</td>
+<td>89,993</td>
+<td>7</td>
+<td style="text-align: right;">15.3</td>
+</tr>
+<tr>
+<td style="text-align: right;">400</td>
+<td style="text-align: right;">1</td>
+<td>119,911</td>
+<td>89</td>
+<td style="text-align: right;">16.2</td>
+</tr>
+<tr>
+<td style="text-align: right;">600</td>
+<td style="text-align: right;">1</td>
+<td>179,767</td>
+<td>233</td>
+<td style="text-align: right;">15.8</td>
+</tr>
+</tbody>
+</table></div>
+<p>Only 50 RPS passed the three-run zero-miss rule. At 600 RPS, 99.87% of scheduled requests were sent. Every issued transfer succeeded. No slot was lost to the 128-request in-flight ceiling. Late scheduling varied across repeats even with low generator CPU. The misses preclude certifying higher exact arrival rates. A binary search for a server capacity limit would be misleading with this source of timing variation.</p>
+<h3 id="p3p4-read-paths-and-mixed-traffic">P3–P4 · Read paths and mixed traffic</h3>
+<p>The business comparisons used 70 RPS, selected from the first clean 100 RPS run before repeatability was established. They are descriptive experiments. Each full-size read run completed 12,600 requests over 180 seconds.</p>
+<div class="data"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Working set</th>
+<th>Endpoint</th>
+<th style="text-align: right;">P95 ms</th>
+<th style="text-align: right;">P99 ms</th>
+<th style="text-align: right;">Pool acquisitions/s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">10,000</td>
+<td>Balance</td>
+<td style="text-align: right;">1.08</td>
+<td style="text-align: right;">4.19</td>
+<td style="text-align: right;">70.8</td>
+</tr>
+<tr>
+<td style="text-align: right;">10,000</td>
+<td>Summary</td>
+<td style="text-align: right;">1.58</td>
+<td style="text-align: right;">3.12</td>
+<td style="text-align: right;">68.4</td>
+</tr>
+<tr>
+<td style="text-align: right;">100</td>
+<td>Balance</td>
+<td style="text-align: right;">1.2</td>
+<td style="text-align: right;">12.2</td>
+<td style="text-align: right;">70.8</td>
+</tr>
+<tr>
+<td style="text-align: right;">100</td>
+<td>Summary</td>
+<td style="text-align: right;">1.4</td>
+<td style="text-align: right;">1.9</td>
+<td style="text-align: right;">16.4</td>
+</tr>
+</tbody>
+</table></div>
+<p>With a five-second TTL and 10,000 randomly selected accounts, repeat access within the TTL was rare. Reducing the working set to 100 accounts for 90 seconds reduced summary-path connection acquisitions by approximately 77% relative to the direct path. Acquisition rates include background probes and serve as a proxy for database demand. No direct Redis hit ratio was collected. The small-set balance control missed two slots and experienced generator throttling, so its tail latency is a weak comparator.</p>
+<div class="data"><table>
+<thead>
+<tr>
+<th>Mixed workload</th>
+<th style="text-align: right;">Requests</th>
+<th style="text-align: right;">P95 ms</th>
+<th style="text-align: right;">P99 ms</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Transfer</td>
+<td style="text-align: right;">6,300</td>
+<td style="text-align: right;">4.74</td>
+<td style="text-align: right;">12.86</td>
+</tr>
+<tr>
+<td>Balance</td>
+<td style="text-align: right;">3,150</td>
+<td style="text-align: right;">0.94</td>
+<td style="text-align: right;">4.15</td>
+</tr>
+<tr>
+<td>Summary</td>
+<td style="text-align: right;">3,150</td>
+<td style="text-align: right;">1.46</td>
+<td style="text-align: right;">1.78</td>
+</tr>
+</tbody>
+</table></div>
+<p>The aggregate mixed P99 was 5.9 ms. Reporting only this number would hide the slower transfer tail.</p>
+<h3 id="p6-idempotent-retries">P6 · Idempotent retries</h3>
+<div class="data"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Configured replay</th>
+<th style="text-align: right;">Requests</th>
+<th style="text-align: right;">Replayed</th>
+<th style="text-align: right;">Unique postings</th>
+<th style="text-align: right;">Effective TPS</th>
+<th style="text-align: right;">P99 ms</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0%</td>
+<td style="text-align: right;">12,599</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">12,599</td>
+<td style="text-align: right;">70.0</td>
+<td style="text-align: right;">15.0</td>
+</tr>
+<tr>
+<td style="text-align: right;">10%</td>
+<td style="text-align: right;">12,600</td>
+<td style="text-align: right;">1,283</td>
+<td style="text-align: right;">11,317</td>
+<td style="text-align: right;">62.9</td>
+<td style="text-align: right;">15.1</td>
+</tr>
+<tr>
+<td style="text-align: right;">30%</td>
+<td style="text-align: right;">12,600</td>
+<td style="text-align: right;">3,828</td>
+<td style="text-align: right;">8,772</td>
+<td style="text-align: right;">48.7</td>
+<td style="text-align: right;">15.6</td>
+</tr>
+</tbody>
+</table></div>
+<p>The 0% reference reuses the uniform P5 trial. At 30% replay, the database contained exactly 8,772 successful transfer rows before batch cleanup. Replayed requests generated no additional balance movements.</p>
+</details>
+<details>
+<summary>Stress and scaling · Hot accounts and HPA</summary>
+<h3 id="p5-hot-accounts">P5 · Hot accounts</h3>
+<p>At 70 RPS the four transfer patterns had similar P95 values of 4.6–4.8 ms. At 32 concurrent users the same change in account distribution had a large effect.</p>
+<div class="data"><table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th style="text-align: right;">TPS</th>
+<th style="text-align: right;">P99 ms</th>
+<th style="text-align: right;">Mean connection hold ms</th>
+<th style="text-align: right;">InnoDB row waits</th>
+<th style="text-align: right;">Cumulative wait seconds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Uniform</td>
+<td style="text-align: right;">3,208</td>
+<td style="text-align: right;">28.8</td>
+<td style="text-align: right;">5.14</td>
+<td style="text-align: right;">486</td>
+<td style="text-align: right;">1.44</td>
+</tr>
+<tr>
+<td>20% to one beneficiary</td>
+<td style="text-align: right;">1,743</td>
+<td style="text-align: right;">68.0</td>
+<td style="text-align: right;">10.80</td>
+<td style="text-align: right;">10,766</td>
+<td style="text-align: right;">421.22</td>
+</tr>
+<tr>
+<td>80% to one beneficiary</td>
+<td style="text-align: right;">465</td>
+<td style="text-align: right;">116.6</td>
+<td style="text-align: right;">42.37</td>
+<td style="text-align: right;">11,133</td>
+<td style="text-align: right;">556.39</td>
+</tr>
+<tr>
+<td>One payer</td>
+<td style="text-align: right;">374</td>
+<td style="text-align: right;">114.8</td>
+<td style="text-align: right;">52.89</td>
+<td style="text-align: right;">11,219</td>
+<td style="text-align: right;">564.93</td>
+</tr>
+</tbody>
+</table></div>
+<p>Lock counters cover approximately 30 seconds inside each 45-second run. They are global to the shared instance. Concurrent waits accumulate across sessions and can exceed elapsed wall time. In the single-payer run the generator consumed just 0.06 core on average. The distribution control and the rising wait times point strongly to contention on the shared balance row.</p>
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAwIDQ1OCIgd2lkdGg9IjEwMDAiIGhlaWdodD0iNDU4IiByb2xlPSJpbWciPjx0aXRsZT5BY2NvdW50IGNvbmNlbnRyYXRpb24gbGltaXRzIHRocm91Z2hwdXQ8L3RpdGxlPjxyZWN0IHdpZHRoPSIxMDAwIiBoZWlnaHQ9IjQ1OCIgcng9IjEwIiBmaWxsPSIjZjZmOGZjIi8+PGcgZm9udC1mYW1pbHk9IlNlZ29lIFVJLEFyaWFsLHNhbnMtc2VyaWYiIGZpbGw9IiMxNjMxNGQiPjx0ZXh0IHg9IjM2IiB5PSI0MiIgZmlsbD0iIzE2MzE0ZCIgZm9udC1zaXplPSIyNSIgdGV4dC1hbmNob3I9InN0YXJ0Ij5BY2NvdW50IGNvbmNlbnRyYXRpb24gbGltaXRzIHRocm91Z2hwdXQ8L3RleHQ+PHRleHQgeD0iMzYiIHk9IjcyIiBmaWxsPSIjNDM1OTcxIiBmb250LXNpemU9IjE2IiB0ZXh0LWFuY2hvcj0ic3RhcnQiPjMyIGNsaWVudHMgICAvICAgU2FtZSBhbW91bnQgYW5kIGFjY291bnQgY291bnQgICAvICAgRnJlc2ggYmF0Y2ggZm9yIGVhY2ggcnVuPC90ZXh0PjxwYXRoIGQ9Ik03MiAzNzVIOTU4IiBzdHJva2U9IiNkNGRmZTkiLz48dGV4dCB4PSI2MiIgeT0iMzgwIiBmaWxsPSIjMTYzMTRkIiBmb250LXNpemU9IjEzIiB0ZXh0LWFuY2hvcj0iZW5kIj4wPC90ZXh0PjxwYXRoIGQ9Ik03MiAzMTdIOTU4IiBzdHJva2U9IiNkNGRmZTkiLz48dGV4dCB4PSI2MiIgeT0iMzIyIiBmaWxsPSIjMTYzMTRkIiBmb250LXNpemU9IjEzIiB0ZXh0LWFuY2hvcj0iZW5kIj4xMDAwPC90ZXh0PjxwYXRoIGQ9Ik03MiAyNTlIOTU4IiBzdHJva2U9IiNkNGRmZTkiLz48dGV4dCB4PSI2MiIgeT0iMjY0IiBmaWxsPSIjMTYzMTRkIiBmb250LXNpemU9IjEzIiB0ZXh0LWFuY2hvcj0iZW5kIj4yMDAwPC90ZXh0PjxwYXRoIGQ9Ik03MiAyMDFIOTU4IiBzdHJva2U9IiNkNGRmZTkiLz48dGV4dCB4PSI2MiIgeT0iMjA2IiBmaWxsPSIjMTYzMTRkIiBmb250LXNpemU9IjEzIiB0ZXh0LWFuY2hvcj0iZW5kIj4zMDAwPC90ZXh0PjxwYXRoIGQ9Ik03MiAxNDNIOTU4IiBzdHJva2U9IiNkNGRmZTkiLz48dGV4dCB4PSI2MiIgeT0iMTQ4IiBmaWxsPSIjMTYzMTRkIiBmb250LXNpemU9IjEzIiB0ZXh0LWFuY2hvcj0iZW5kIj40MDAwPC90ZXh0Pjx0ZXh0IHg9IjcyIiB5PSIxMDYiIGZpbGw9IiMxNTU0OWEiIGZvbnQtc2l6ZT0iMTYiIHRleHQtYW5jaG9yPSJzdGFydCI+VW5pcXVlIHBvc3RpbmdzIHBlciBzZWNvbmQ8L3RleHQ+PHJlY3QgeD0iMTQyLjc1IiB5PSIxODguOTYzMjQwMTQ0OTg0NzgiIHdpZHRoPSI3NyIgaGVpZ2h0PSIxODYuMDM2NzU5ODU1MDE1MjIiIGZpbGw9IiMxNTU0OWEiIHJ4PSIyIi8+PHRleHQgeD0iMTgxLjc1IiB5PSIxODEuOTYzMjQwMTQ0OTg0NzgiIGZpbGw9IiMxNTU0OWEiIGZvbnQtc2l6ZT0iMTMiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjMyMDcuNTwvdGV4dD48cmVjdCB4PSIzNjQuMjUiIHk9IjI3My45MjM4MjgzNzUwMTM1NiIgd2lkdGg9Ijc3IiBoZWlnaHQ9IjEwMS4wNzYxNzE2MjQ5ODY0NCIgZmlsbD0iIzE1NTQ5YSIgcng9IjIiLz48dGV4dCB4PSI0MDMuMjUiIHk9IjI2Ni45MjM4MjgzNzUwMTM1NiIgZmlsbD0iIzE1NTQ5YSIgZm9udC1zaXplPSIxMyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MTc0Mi43PC90ZXh0PjxyZWN0IHg9IjU4NS43NSIgeT0iMzQ4LjAwNzIyNTg5Mzg3NDciIHdpZHRoPSI3NyIgaGVpZ2h0PSIyNi45OTI3NzQxMDYxMjUyOTYiIGZpbGw9IiMxNTU0OWEiIHJ4PSIyIi8+PHRleHQgeD0iNjI0Ljc1IiB5PSIzNDEuMDA3MjI1ODkzODc0NyIgZmlsbD0iIzE1NTQ5YSIgZm9udC1zaXplPSIxMyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+NDY1LjQ8L3RleHQ+PHJlY3QgeD0iODA3LjI1IiB5PSIzNTMuMjg3MDY3MzUxNjI4OCIgd2lkdGg9Ijc3IiBoZWlnaHQ9IjIxLjcxMjkzMjY0ODM3MTE4IiBmaWxsPSIjMTU1NDlhIiByeD0iMiIvPjx0ZXh0IHg9Ijg0Ni4yNSIgeT0iMzQ2LjI4NzA2NzM1MTYyODgiIGZpbGw9IiMxNTU0OWEiIGZvbnQtc2l6ZT0iMTMiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjM3NC40PC90ZXh0Pjx0ZXh0IHg9IjE4Mi43NSIgeT0iNDA0IiBmaWxsPSIjMTYzMTRkIiBmb250LXNpemU9IjE1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5Vbmlmb3JtPC90ZXh0Pjx0ZXh0IHg9IjQwNC4yNSIgeT0iNDA0IiBmaWxsPSIjMTYzMTRkIiBmb250LXNpemU9IjE1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4yMCUgdG8gb25lPC90ZXh0Pjx0ZXh0IHg9IjYyNS43NSIgeT0iNDA0IiBmaWxsPSIjMTYzMTRkIiBmb250LXNpemU9IjE1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj44MCUgdG8gb25lPC90ZXh0Pjx0ZXh0IHg9Ijg0Ny4yNSIgeT0iNDA0IiBmaWxsPSIjMTYzMTRkIiBmb250LXNpemU9IjE1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5PbmUgcGF5ZXI8L3RleHQ+PC9nPjwvc3ZnPg==" alt="Posting rate by account distribution" /></p>
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAwIDQ1OCIgd2lkdGg9IjEwMDAiIGhlaWdodD0iNDU4IiByb2xlPSJpbWciPjx0aXRsZT5Db25jdXJyZW50IHdhaXRzIGFjY3VtdWxhdGUgb24gYSBzaGFyZWQgcm93PC90aXRsZT48cmVjdCB3aWR0aD0iMTAwMCIgaGVpZ2h0PSI0NTgiIHJ4PSIxMCIgZmlsbD0iI2Y2ZjhmYyIvPjxnIGZvbnQtZmFtaWx5PSJTZWdvZSBVSSxBcmlhbCxzYW5zLXNlcmlmIiBmaWxsPSIjMTYzMTRkIj48dGV4dCB4PSIzNiIgeT0iNDIiIGZpbGw9IiMxNjMxNGQiIGZvbnQtc2l6ZT0iMjUiIHRleHQtYW5jaG9yPSJzdGFydCI+Q29uY3VycmVudCB3YWl0cyBhY2N1bXVsYXRlIG9uIGEgc2hhcmVkIHJvdzwvdGV4dD48dGV4dCB4PSIzNiIgeT0iNzIiIGZpbGw9IiM0MzU5NzEiIGZvbnQtc2l6ZT0iMTYiIHRleHQtYW5jaG9yPSJzdGFydCI+SW5ub0RCIGdsb2JhbCByb3cgbG9jayB0aW1lICAgLyAgIEFib3V0IDMwIHNlY29uZHMgb2Ygb2JzZXJ2YXRpb25zIHBlciB0cmlhbDwvdGV4dD48cGF0aCBkPSJNNzIgMzc1SDk1OCIgc3Ryb2tlPSIjZDRkZmU5Ii8+PHRleHQgeD0iNjIiIHk9IjM4MCIgZmlsbD0iIzE2MzE0ZCIgZm9udC1zaXplPSIxMyIgdGV4dC1hbmNob3I9ImVuZCI+MDwvdGV4dD48cGF0aCBkPSJNNzIgMzM2LjMzMzMzMzMzMzMzMzNIOTU4IiBzdHJva2U9IiNkNGRmZTkiLz48dGV4dCB4PSI2MiIgeT0iMzQxLjMzMzMzMzMzMzMzMzMiIGZpbGw9IiMxNjMxNGQiIGZvbnQtc2l6ZT0iMTMiIHRleHQtYW5jaG9yPSJlbmQiPjEwMDwvdGV4dD48cGF0aCBkPSJNNzIgMjk3LjY2NjY2NjY2NjY2NjdIOTU4IiBzdHJva2U9IiNkNGRmZTkiLz48dGV4dCB4PSI2MiIgeT0iMzAyLjY2NjY2NjY2NjY2NjciIGZpbGw9IiMxNjMxNGQiIGZvbnQtc2l6ZT0iMTMiIHRleHQtYW5jaG9yPSJlbmQiPjIwMDwvdGV4dD48cGF0aCBkPSJNNzIgMjU5SDk1OCIgc3Ryb2tlPSIjZDRkZmU5Ii8+PHRleHQgeD0iNjIiIHk9IjI2NCIgZmlsbD0iIzE2MzE0ZCIgZm9udC1zaXplPSIxMyIgdGV4dC1hbmNob3I9ImVuZCI+MzAwPC90ZXh0PjxwYXRoIGQ9Ik03MiAyMjAuMzMzMzMzMzMzMzMzMzRIOTU4IiBzdHJva2U9IiNkNGRmZTkiLz48dGV4dCB4PSI2MiIgeT0iMjI1LjMzMzMzMzMzMzMzMzM0IiBmaWxsPSIjMTYzMTRkIiBmb250LXNpemU9IjEzIiB0ZXh0LWFuY2hvcj0iZW5kIj40MDA8L3RleHQ+PHBhdGggZD0iTTcyIDE4MS42NjY2NjY2NjY2NjY2Nkg5NTgiIHN0cm9rZT0iI2Q0ZGZlOSIvPjx0ZXh0IHg9IjYyIiB5PSIxODYuNjY2NjY2NjY2NjY2NjYiIGZpbGw9IiMxNjMxNGQiIGZvbnQtc2l6ZT0iMTMiIHRleHQtYW5jaG9yPSJlbmQiPjUwMDwvdGV4dD48cGF0aCBkPSJNNzIgMTQzSDk1OCIgc3Ryb2tlPSIjZDRkZmU5Ii8+PHRleHQgeD0iNjIiIHk9IjE0OCIgZmlsbD0iIzE2MzE0ZCIgZm9udC1zaXplPSIxMyIgdGV4dC1hbmNob3I9ImVuZCI+NjAwPC90ZXh0Pjx0ZXh0IHg9IjcyIiB5PSIxMDYiIGZpbGw9IiMxNTU0OWEiIGZvbnQtc2l6ZT0iMTYiIHRleHQtYW5jaG9yPSJzdGFydCI+Q3VtdWxhdGl2ZSB3YWl0IChzKTwvdGV4dD48cmVjdCB4PSIxNDIuNzUiIHk9IjM3NC40NDIwNCIgd2lkdGg9Ijc3IiBoZWlnaHQ9IjAuNTU3OTU5OTk5OTk5OTgiIGZpbGw9IiMxNTU0OWEiIHJ4PSIyIi8+PHRleHQgeD0iMTgxLjc1IiB5PSIzNjcuNDQyMDQiIGZpbGw9IiMxNTU0OWEiIGZvbnQtc2l6ZT0iMTMiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjEuNDwvdGV4dD48cmVjdCB4PSIzNjQuMjUiIHk9IjIxMi4xMjY3MiIgd2lkdGg9Ijc3IiBoZWlnaHQ9IjE2Mi44NzMyOCIgZmlsbD0iIzE1NTQ5YSIgcng9IjIiLz48dGV4dCB4PSI0MDMuMjUiIHk9IjIwNS4xMjY3MiIgZmlsbD0iIzE1NTQ5YSIgZm9udC1zaXplPSIxMyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+NDIxLjI8L3RleHQ+PHJlY3QgeD0iNTg1Ljc1IiB5PSIxNTkuODY0NDY2NjY2NjY2NyIgd2lkdGg9Ijc3IiBoZWlnaHQ9IjIxNS4xMzU1MzMzMzMzMzMzIiBmaWxsPSIjMTU1NDlhIiByeD0iMiIvPjx0ZXh0IHg9IjYyNC43NSIgeT0iMTUyLjg2NDQ2NjY2NjY2NjciIGZpbGw9IiMxNTU0OWEiIGZvbnQtc2l6ZT0iMTMiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjU1Ni40PC90ZXh0PjxyZWN0IHg9IjgwNy4yNSIgeT0iMTU2LjU2MTU2IiB3aWR0aD0iNzciIGhlaWdodD0iMjE4LjQzODQ0IiBmaWxsPSIjMTU1NDlhIiByeD0iMiIvPjx0ZXh0IHg9Ijg0Ni4yNSIgeT0iMTQ5LjU2MTU2IiBmaWxsPSIjMTU1NDlhIiBmb250LXNpemU9IjEzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj41NjQuOTwvdGV4dD48dGV4dCB4PSIxODIuNzUiIHk9IjQwNCIgZmlsbD0iIzE2MzE0ZCIgZm9udC1zaXplPSIxNSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+VW5pZm9ybTwvdGV4dD48dGV4dCB4PSI0MDQuMjUiIHk9IjQwNCIgZmlsbD0iIzE2MzE0ZCIgZm9udC1zaXplPSIxNSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MjAlIHRvIG9uZTwvdGV4dD48dGV4dCB4PSI2MjUuNzUiIHk9IjQwNCIgZmlsbD0iIzE2MzE0ZCIgZm9udC1zaXplPSIxNSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+ODAlIHRvIG9uZTwvdGV4dD48dGV4dCB4PSI4NDcuMjUiIHk9IjQwNCIgZmlsbD0iIzE2MzE0ZCIgZm9udC1zaXplPSIxNSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+T25lIHBheWVyPC90ZXh0PjwvZz48L3N2Zz4=" alt="Cumulative row lock time by account distribution" /></p>
+<h3 id="p7-horizontal-scaling">P7 · Horizontal scaling</h3>
+<p>The test HPA was restored to 2–4 replicas with a 65% CPU target. The first 600 RPS run started at four replicas following the policy change. Its results remain in the archive as P7-600. A second series started with two ready replicas to control for that transition.</p>
+<div class="data"><table>
+<thead>
+<tr>
+<th>Experiment</th>
+<th style="text-align: right;">Window</th>
+<th>Replicas</th>
+<th style="text-align: right;">Postings/s</th>
+<th style="text-align: right;">P95 ms</th>
+<th style="text-align: right;">P99 ms</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V-600, fixed 600 RPS</td>
+<td style="text-align: right;">300 s</td>
+<td>2</td>
+<td style="text-align: right;">599.2</td>
+<td style="text-align: right;">4.1</td>
+<td style="text-align: right;">15.8</td>
+</tr>
+<tr>
+<td>A-600, HPA at 600 RPS</td>
+<td style="text-align: right;">300 s</td>
+<td>2</td>
+<td style="text-align: right;">595.5</td>
+<td style="text-align: right;">4.4</td>
+<td style="text-align: right;">19.0</td>
+</tr>
+<tr>
+<td>M-32, fixed 32 clients</td>
+<td style="text-align: right;">45 s</td>
+<td>2</td>
+<td style="text-align: right;">3,103</td>
+<td style="text-align: right;">25.1</td>
+<td style="text-align: right;">31.8</td>
+</tr>
+<tr>
+<td>P7-32, initial scale-out</td>
+<td style="text-align: right;">45 s</td>
+<td>2 → 4</td>
+<td style="text-align: right;">2,744</td>
+<td style="text-align: right;">27.3</td>
+<td style="text-align: right;">58.3</td>
+</tr>
+<tr>
+<td>A-32, repeated scale-out</td>
+<td style="text-align: right;">45 s</td>
+<td>2 → 4</td>
+<td style="text-align: right;">2,964</td>
+<td style="text-align: right;">25.6</td>
+<td style="text-align: right;">47.5</td>
+</tr>
+<tr>
+<td>A-32-ready, same concurrency</td>
+<td style="text-align: right;">45 s</td>
+<td>4</td>
+<td style="text-align: right;">3,274</td>
+<td style="text-align: right;">27.0</td>
+<td style="text-align: right;">32.5</td>
+</tr>
+</tbody>
+</table></div>
+<p>The 600 RPS repeat missed 1,337 scheduled slots. CPU stayed below the target during the measured five minutes. A separate 32-client burst was necessary to trigger scaling within the request budget.</p>
+<p>At 06:28:02 UTC two new Pods were created. Both became ready at 06:28:18, approximately two seconds before the timed burst ended. In the next run, the four success counters increased by 24,772, 24,747, 24,747 and 24,762 over the same 30-second interval. All replicas received traffic.</p>
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAwIDQ5MCIgd2lkdGg9IjEwMDAiIGhlaWdodD0iNDkwIj48dGl0bGU+SFBBIHJlc291cmNlIGFuZCByZXBsaWNhIHNhbXBsZXM8L3RpdGxlPjxyZWN0IHdpZHRoPSIxMDAwIiBoZWlnaHQ9IjQ5MCIgZmlsbD0iI2Y2ZjhmYyIvPjxnIGZvbnQtZmFtaWx5PSJTZWdvZSBVSSxBcmlhbCxzYW5zLXNlcmlmIiBmaWxsPSIjMTYzMTRkIj48dGV4dCB4PSIzMiIgeT0iMzkiIGZpbGw9IiMxNjMxNGQiIGZvbnQtc2l6ZT0iMjQiPkhQQSByZXNwb25zZSBkdXJpbmcgdGhlIHJlcGVhdCBleHBlcmltZW50PC90ZXh0Pjx0ZXh0IHg9IjMyIiB5PSI2OCIgZmlsbD0iIzE2MzE0ZCIgZm9udC1zaXplPSIxNiI+Q1BVIGFzIGEgcGVyY2VudGFnZSBvZiB0aGUgNTAwbSByZXF1ZXN0IHBlciByZXBsaWNhLiBEYXNoZWQgbGluZSBzaG93cyB0aGUgNjUlIHRhcmdldC48L3RleHQ+PHRleHQgeD0iMzYiIHk9IjMxNSIgZmlsbD0iIzE2MzE0ZCIgZm9udC1zaXplPSIxNSI+MCU8L3RleHQ+PHBhdGggZD0iTTkwIDMxMEg5NDAiIHN0cm9rZT0iI2Q0ZGZlOSIgc3Ryb2tlLWRhc2hhcnJheT0iNSAzIi8+PHRleHQgeD0iMzYiIHk9IjI0NS40NSIgZmlsbD0iIzE2MzE0ZCIgZm9udC1zaXplPSIxNSI+NjUlPC90ZXh0PjxwYXRoIGQ9Ik05MCAyNDAuNDVIOTQwIiBzdHJva2U9IiNhYzQ2MjUiIHN0cm9rZS1kYXNoYXJyYXk9IjUgMyIvPjx0ZXh0IHg9IjM2IiB5PSIyMDgiIGZpbGw9IiMxNjMxNGQiIGZvbnQtc2l6ZT0iMTUiPjEwMCU8L3RleHQ+PHBhdGggZD0iTTkwIDIwM0g5NDAiIHN0cm9rZT0iI2Q0ZGZlOSIgc3Ryb2tlLWRhc2hhcnJheT0iNSAzIi8+PHRleHQgeD0iMzYiIHk9IjE1NC41IiBmaWxsPSIjMTYzMTRkIiBmb250LXNpemU9IjE1Ij4xNTAlPC90ZXh0PjxwYXRoIGQ9Ik05MCAxNDkuNUg5NDAiIHN0cm9rZT0iI2Q0ZGZlOSIgc3Ryb2tlLWRhc2hhcnJheT0iNSAzIi8+PHRleHQgeD0iMzYiIHk9IjEwMSIgZmlsbD0iIzE2MzE0ZCIgZm9udC1zaXplPSIxNSI+MjAwJTwvdGV4dD48cGF0aCBkPSJNOTAgOTZIOTQwIiBzdHJva2U9IiNkNGRmZTkiIHN0cm9rZS1kYXNoYXJyYXk9IjUgMyIvPjxyZWN0IHg9IjE2OS45NTY2NjY2NjY2NjY2OCIgeT0iODgiIHdpZHRoPSIzODYuMzY2MDA3MzE2Mjg3OSIgaGVpZ2h0PSIyMjUiIGZpbGw9IiMxNTU0OWEiIG9wYWNpdHk9Ii4wNyIvPjx0ZXh0IHg9IjE2My45NTY2NjY2NjY2NjY2OCIgeT0iMzM3IiBmaWxsPSIjMTYzMTRkIiBmb250LXNpemU9IjE0Ij42MDAgUlBTPC90ZXh0PjxyZWN0IHg9IjY3Ni40NTIzNDg0ODQ4NDg1IiB5PSI4OCIgd2lkdGg9IjU4LjAyNzk5MzAwNDA5MDk0NSIgaGVpZ2h0PSIyMjUiIGZpbGw9IiMxNTU0OWEiIG9wYWNpdHk9Ii4wNyIvPjx0ZXh0IHg9IjY3MC40NTIzNDg0ODQ4NDg1IiB5PSIzMzciIGZpbGw9IiMxNjMxNGQiIGZvbnQtc2l6ZT0iMTQiPjMyIHVzZXJzPC90ZXh0PjxyZWN0IHg9Ijg1My43MzAxNTE1MTUxNTE1IiB5PSI4OCIgd2lkdGg9IjU3Ljk4MjEyODA1NDk5OTk3NiIgaGVpZ2h0PSIyMjUiIGZpbGw9IiMxNTU0OWEiIG9wYWNpdHk9Ii4wNyIvPjx0ZXh0IHg9Ijg0Ny43MzAxNTE1MTUxNTE1IiB5PSIzMzciIGZpbGw9IiMxNjMxNGQiIGZvbnQtc2l6ZT0iMTQiPjMyIHVzZXJzPC90ZXh0PjxjaXJjbGUgY3g9IjEyNS41NTMxODE4MTgxODE4MyIgY3k9IjMxMCIgcj0iNCIgZmlsbD0iIzE1NTQ5YSIvPjxjaXJjbGUgY3g9IjEyNS41NTMxODE4MTgxODE4MyIgY3k9IjM2NCIgcj0iNCIgZmlsbD0iIzAwODU3MiIvPjxjaXJjbGUgY3g9IjE2OS43MzY0MzkzOTM5Mzk0IiBjeT0iMjg4LjYiIHI9IjQiIGZpbGw9IiMxNTU0OWEiLz48cGF0aCBkPSJNMTI1LjU1MzE4MTgxODE4MTgzIDMxMEwxNjkuNzM2NDM5MzkzOTM5NCAyODguNiIgc3Ryb2tlPSIjMTU1NDlhIiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiLz48Y2lyY2xlIGN4PSIxNjkuNzM2NDM5MzkzOTM5NCIgY3k9IjM5NCIgcj0iNCIgZmlsbD0iIzAwODU3MiIvPjxjaXJjbGUgY3g9IjIxMi40Mjk2MjEyMTIxMjEyMiIgY3k9IjI4My4yNSIgcj0iNCIgZmlsbD0iIzE1NTQ5YSIvPjxwYXRoIGQ9Ik0xNjkuNzM2NDM5MzkzOTM5NCAyODguNkwyMTIuNDI5NjIxMjEyMTIxMjIgMjgzLjI1IiBzdHJva2U9IiMxNTU0OWEiIHN0cm9rZS13aWR0aD0iMiIgZmlsbD0ibm9uZSIvPjxjaXJjbGUgY3g9IjIxMi40Mjk2MjEyMTIxMjEyMiIgY3k9IjM5NCIgcj0iNCIgZmlsbD0iIzAwODU3MiIvPjxjaXJjbGUgY3g9IjI1NC44MzE3NDI0MjQyNDI0IiBjeT0iMjgwLjA0IiByPSI0IiBmaWxsPSIjMTU1NDlhIi8+PHBhdGggZD0iTTIxMi40Mjk2MjEyMTIxMjEyMiAyODMuMjVMMjU0LjgzMTc0MjQyNDI0MjQgMjgwLjA0IiBzdHJva2U9IiMxNTU0OWEiIHN0cm9rZS13aWR0aD0iMiIgZmlsbD0ibm9uZSIvPjxjaXJjbGUgY3g9IjI1NC44MzE3NDI0MjQyNDI0IiBjeT0iMzk0IiByPSI0IiBmaWxsPSIjMDA4NTcyIi8+PGNpcmNsZSBjeD0iMjk4LjE3Nzg3ODc4Nzg3ODc0IiBjeT0iMjgxLjExIiByPSI0IiBmaWxsPSIjMTU1NDlhIi8+PHBhdGggZD0iTTI1NC44MzE3NDI0MjQyNDI0IDI4MC4wNEwyOTguMTc3ODc4Nzg3ODc4NzQgMjgxLjExIiBzdHJva2U9IiMxNTU0OWEiIHN0cm9rZS13aWR0aD0iMiIgZmlsbD0ibm9uZSIvPjxjaXJjbGUgY3g9IjI5OC4xNzc4Nzg3ODc4Nzg3NCIgY3k9IjM5NCIgcj0iNCIgZmlsbD0iIzAwODU3MiIvPjxjaXJjbGUgY3g9IjM0MS44NDM0MDkwOTA5MDkwNiIgY3k9IjI4MS4xMSIgcj0iNCIgZmlsbD0iIzE1NTQ5YSIvPjxwYXRoIGQ9Ik0yOTguMTc3ODc4Nzg3ODc4NzQgMjgxLjExTDM0MS44NDM0MDkwOTA5MDkwNiAyODEuMTEiIHN0cm9rZT0iIzE1NTQ5YSIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIi8+PGNpcmNsZSBjeD0iMzQxLjg0MzQwOTA5MDkwOTA2IiBjeT0iMzk0IiByPSI0IiBmaWxsPSIjMDA4NTcyIi8+PGNpcmNsZSBjeD0iMzg1LjM0NjY2NjY2NjY2NjY0IiBjeT0iMjgxLjExIiByPSI0IiBmaWxsPSIjMTU1NDlhIi8+PHBhdGggZD0iTTM0MS44NDM0MDkwOTA5MDkwNiAyODEuMTFMMzg1LjM0NjY2NjY2NjY2NjY0IDI4MS4xMSIgc3Ryb2tlPSIjMTU1NDlhIiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiLz48Y2lyY2xlIGN4PSIzODUuMzQ2NjY2NjY2NjY2NjQiIGN5PSIzOTQiIHI9IjQiIGZpbGw9IiMwMDg1NzIiLz48Y2lyY2xlIGN4PSI0NDMuMzYxNzQyNDI0MjQyNDQiIGN5PSIyODEuMTEiIHI9IjQiIGZpbGw9IiMxNTU0OWEiLz48cGF0aCBkPSJNMzg1LjM0NjY2NjY2NjY2NjY0IDI4MS4xMUw0NDMuMzYxNzQyNDI0MjQyNDQgMjgxLjExIiBzdHJva2U9IiMxNTU0OWEiIHN0cm9rZS13aWR0aD0iMiIgZmlsbD0ibm9uZSIvPjxjaXJjbGUgY3g9IjQ0My4zNjE3NDI0MjQyNDI0NCIgY3k9IjM5NCIgcj0iNCIgZmlsbD0iIzAwODU3MiIvPjxjaXJjbGUgY3g9IjQ4Ny43NzY4MTgxODE4MTgxNiIgY3k9IjI4MC4wNCIgcj0iNCIgZmlsbD0iIzE1NTQ5YSIvPjxwYXRoIGQ9Ik00NDMuMzYxNzQyNDI0MjQyNDQgMjgxLjExTDQ4Ny43NzY4MTgxODE4MTgxNiAyODAuMDQiIHN0cm9rZT0iIzE1NTQ5YSIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIi8+PGNpcmNsZSBjeD0iNDg3Ljc3NjgxODE4MTgxODE2IiBjeT0iMzk0IiByPSI0IiBmaWxsPSIjMDA4NTcyIi8+PGNpcmNsZSBjeD0iNTMyLjc3OTE2NjY2NjY2NjciIGN5PSIyODAuMDQiIHI9IjQiIGZpbGw9IiMxNTU0OWEiLz48cGF0aCBkPSJNNDg3Ljc3NjgxODE4MTgxODE2IDI4MC4wNEw1MzIuNzc5MTY2NjY2NjY2NyAyODAuMDQiIHN0cm9rZT0iIzE1NTQ5YSIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIi8+PGNpcmNsZSBjeD0iNTMyLjc3OTE2NjY2NjY2NjciIGN5PSIzOTQiIHI9IjQiIGZpbGw9IiMwMDg1NzIiLz48Y2lyY2xlIGN4PSI1NzYuMjI0NDY5Njk2OTY5NyIgY3k9IjI4MS4xMSIgcj0iNCIgZmlsbD0iIzE1NTQ5YSIvPjxwYXRoIGQ9Ik01MzIuNzc5MTY2NjY2NjY2NyAyODAuMDRMNTc2LjIyNDQ2OTY5Njk2OTcgMjgxLjExIiBzdHJva2U9IiMxNTU0OWEiIHN0cm9rZS13aWR0aD0iMiIgZmlsbD0ibm9uZSIvPjxjaXJjbGUgY3g9IjU3Ni4yMjQ0Njk2OTY5Njk3IiBjeT0iMzk0IiByPSI0IiBmaWxsPSIjMDA4NTcyIi8+PGNpcmNsZSBjeD0iNjIwLjc1NTQ1NDU0NTQ1NDUiIGN5PSIyODQuMzIiIHI9IjQiIGZpbGw9IiMxNTU0OWEiLz48cGF0aCBkPSJNNTc2LjIyNDQ2OTY5Njk2OTcgMjgxLjExTDYyMC43NTU0NTQ1NDU0NTQ1IDI4NC4zMiIgc3Ryb2tlPSIjMTU1NDlhIiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiLz48Y2lyY2xlIGN4PSI2MjAuNzU1NDU0NTQ1NDU0NSIgY3k9IjM5NCIgcj0iNCIgZmlsbD0iIzAwODU3MiIvPjxjaXJjbGUgY3g9IjY2My42MzAyMjcyNzI3MjczIiBjeT0iMzEwIiByPSI0IiBmaWxsPSIjMTU1NDlhIi8+PHBhdGggZD0iTTYyMC43NTU0NTQ1NDU0NTQ1IDI4NC4zMkw2NjMuNjMwMjI3MjcyNzI3MyAzMTAiIHN0cm9rZT0iIzE1NTQ5YSIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIi8+PGNpcmNsZSBjeD0iNjYzLjYzMDIyNzI3MjcyNzMiIGN5PSIzOTQiIHI9IjQiIGZpbGw9IiMwMDg1NzIiLz48Y2lyY2xlIGN4PSI3MDUuODQxNzQyNDI0MjQyNCIgY3k9IjIzOC4zMSIgcj0iNCIgZmlsbD0iIzE1NTQ5YSIvPjxwYXRoIGQ9Ik02NjMuNjMwMjI3MjcyNzI3MyAzMTBMNzA1Ljg0MTc0MjQyNDI0MjQgMjM4LjMxIiBzdHJva2U9IiMxNTU0OWEiIHN0cm9rZS13aWR0aD0iMiIgZmlsbD0ibm9uZSIvPjxjaXJjbGUgY3g9IjcwNS44NDE3NDI0MjQyNDI0IiBjeT0iMzk0IiByPSI0IiBmaWxsPSIjMDA4NTcyIi8+PGNpcmNsZSBjeD0iNzUxLjY5NDA5MDkwOTA5MSIgY3k9IjE0My4wNzk5OTk5OTk5OTk5OCIgcj0iNCIgZmlsbD0iIzE1NTQ5YSIvPjxwYXRoIGQ9Ik03MDUuODQxNzQyNDI0MjQyNCAyMzguMzFMNzUxLjY5NDA5MDkwOTA5MSAxNDMuMDc5OTk5OTk5OTk5OTgiIHN0cm9rZT0iIzE1NTQ5YSIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIi8+PGNpcmNsZSBjeD0iNzUxLjY5NDA5MDkwOTA5MSIgY3k9IjM2NCIgcj0iNCIgZmlsbD0iIzAwODU3MiIvPjxjaXJjbGUgY3g9Ijc5NC4yMzY1OTA5MDkwOTEiIGN5PSIyNzcuOSIgcj0iNCIgZmlsbD0iIzE1NTQ5YSIvPjxwYXRoIGQ9Ik03NTEuNjk0MDkwOTA5MDkxIDE0My4wNzk5OTk5OTk5OTk5OEw3OTQuMjM2NTkwOTA5MDkxIDI3Ny45IiBzdHJva2U9IiMxNTU0OWEiIHN0cm9rZS13aWR0aD0iMiIgZmlsbD0ibm9uZSIvPjxjaXJjbGUgY3g9Ijc5NC4yMzY1OTA5MDkwOTEiIGN5PSIzNjQiIHI9IjQiIGZpbGw9IiMwMDg1NzIiLz48Y2lyY2xlIGN4PSI4NzcuMzAyMTk2OTY5Njk3IiBjeT0iOTguMTM5OTk5OTk5OTk5OTkiIHI9IjQiIGZpbGw9IiMxNTU0OWEiLz48cGF0aCBkPSJNNzk0LjIzNjU5MDkwOTA5MSAyNzcuOUw4NzcuMzAyMTk2OTY5Njk3IDk4LjEzOTk5OTk5OTk5OTk5IiBzdHJva2U9IiMxNTU0OWEiIHN0cm9rZS13aWR0aD0iMiIgZmlsbD0ibm9uZSIvPjxjaXJjbGUgY3g9Ijg3Ny4zMDIxOTY5Njk2OTciIGN5PSIzNjQiIHI9IjQiIGZpbGw9IiMwMDg1NzIiLz48Y2lyY2xlIGN4PSI5MTkuMzIxODE4MTgxODE4MSIgY3k9IjIwMC44NiIgcj0iNCIgZmlsbD0iIzE1NTQ5YSIvPjxwYXRoIGQ9Ik04NzcuMzAyMTk2OTY5Njk3IDk4LjEzOTk5OTk5OTk5OTk5TDkxOS4zMjE4MTgxODE4MTgxIDIwMC44NiIgc3Ryb2tlPSIjMTU1NDlhIiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiLz48Y2lyY2xlIGN4PSI5MTkuMzIxODE4MTgxODE4MSIgY3k9IjM2NCIgcj0iNCIgZmlsbD0iIzAwODU3MiIvPjx0ZXh0IHg9IjMwIiB5PSIzNjgiIGZpbGw9IiMxNjMxNGQiIGZvbnQtc2l6ZT0iMTUiPjQgcG9kczwvdGV4dD48dGV4dCB4PSIzMCIgeT0iMzk4IiBmaWxsPSIjMTYzMTRkIiBmb250LXNpemU9IjE1Ij4yIHBvZHM8L3RleHQ+PHRleHQgeD0iNzIiIHk9IjQzMCIgZmlsbD0iIzE2MzE0ZCIgZm9udC1zaXplPSIxNSI+MDY6MjA8L3RleHQ+PHRleHQgeD0iMjI2LjU0NTQ1NDU0NTQ1NDUzIiB5PSI0MzAiIGZpbGw9IiMxNjMxNGQiIGZvbnQtc2l6ZT0iMTUiPjA2OjIyPC90ZXh0Pjx0ZXh0IHg9IjM4MS4wOTA5MDkwOTA5MDkwNyIgeT0iNDMwIiBmaWxsPSIjMTYzMTRkIiBmb250LXNpemU9IjE1Ij4wNjoyNDwvdGV4dD48dGV4dCB4PSI1MzUuNjM2MzYzNjM2MzYzNiIgeT0iNDMwIiBmaWxsPSIjMTYzMTRkIiBmb250LXNpemU9IjE1Ij4wNjoyNjwvdGV4dD48dGV4dCB4PSI2OTAuMTgxODE4MTgxODE4MSIgeT0iNDMwIiBmaWxsPSIjMTYzMTRkIiBmb250LXNpemU9IjE1Ij4wNjoyODwvdGV4dD48dGV4dCB4PSI4NDQuNzI3MjcyNzI3MjcyNyIgeT0iNDMwIiBmaWxsPSIjMTYzMTRkIiBmb250LXNpemU9IjE1Ij4wNjozMDwvdGV4dD48dGV4dCB4PSIzMiIgeT0iNDY2IiBmaWxsPSIjMTYzMTRkIiBmb250LXNpemU9IjE1Ij5VVEMgICAvICAgQmx1ZSBiYW5kcyBtYXJrIHRpbWVkIHRyYWZmaWMuIEdyZWVuIHBvaW50cyBzaG93IG9ic2VydmVkIHJlcGxpY2EgY291bnRzLjwvdGV4dD48L2c+PC9zdmc+" alt="CPU and replica observations during the repeat" /></p>
+<p>The highest sampled HPA reading was <strong>198% of requested CPU</strong>. Each replica requested 0.5 core. A single Pod peaked at 1.761 cores in the resource samples, 88.1% of its two-core limit. These measurements use different sampling windows. Neither measures whole-node utilization.</p>
+<p>The <a href="evidence/baseline/hpa-events.txt">HPA event record</a> shows the return to two replicas at 06:36:18 UTC. Both were ready at final inspection. The two-worker cluster, original demo monitoring and demo deployment remained in place. The test PodMonitor, temporary workers, calibration endpoint and discovery Service were removed.</p>
+<p>At the same 32 clients, four ready replicas delivered 5.5% more TPS than M-32. Sampled peak pool waiters fell from 12 to zero, while mean connection hold time rose from 5.24 to 7.36 ms. Scaling also doubled the aggregate pool ceiling to 40 connections. The small gain at one concurrency level does not establish a four-replica capacity ceiling. Longer post-scale runs and higher concurrency would be needed.</p>
+</details>
+<h2 id="tuning-and-evidence">Tuning and evidence</h2>
+<details>
+<summary>Configuration trials · Pool size and virtual threads</summary>
+<h3 id="connection-pool-study">Connection pool study</h3>
+<p><strong>Selected 15 connections per replica.</strong> This pool size delivered the highest throughput at 32 clients. At 128 clients it improved throughput by 11.5% over a pool of 10, with P95 below 94 ms in both trials. <a href="#combined-load-check">Combined load check</a></p>
+<p>For a workload that prioritizes peak posting rate at 128 clients, 20 connections delivered 3,655 TPS, 5.4% more than 15. The highest P95 was 97.9 ms against the 100 ms target. At 32 clients, 15 and 20 delivered comparable throughput.</p>
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAwIDQ1OCIgd2lkdGg9IjEwMDAiIGhlaWdodD0iNDU4IiByb2xlPSJpbWciPjx0aXRsZT5UaHJvdWdocHV0IGJ5IG1heGltdW0gY29ubmVjdGlvbnMgcGVyIHJlcGxpY2E8L3RpdGxlPjxyZWN0IHdpZHRoPSIxMDAwIiBoZWlnaHQ9IjQ1OCIgcng9IjEwIiBmaWxsPSIjZjZmOGZjIi8+PGcgZm9udC1mYW1pbHk9IlNlZ29lIFVJLEFyaWFsLHNhbnMtc2VyaWYiIGZpbGw9IiMxNjMxNGQiPjx0ZXh0IHg9IjM2IiB5PSI0MiIgZmlsbD0iIzE2MzE0ZCIgZm9udC1zaXplPSIyNSIgdGV4dC1hbmNob3I9InN0YXJ0Ij5UaHJvdWdocHV0IGJ5IG1heGltdW0gY29ubmVjdGlvbnMgcGVyIHJlcGxpY2E8L3RleHQ+PHRleHQgeD0iMzYiIHk9IjcyIiBmaWxsPSIjNDM1OTcxIiBmb250LXNpemU9IjE2IiB0ZXh0LWFuY2hvcj0ic3RhcnQiPlR3byByZXBsaWNhcyAgIC8gICA0NS1zZWNvbmQgcnVucyAgIC8gICBVbmlxdWUgcG9zdGluZ3MgcGVyIHNlY29uZDwvdGV4dD48cGF0aCBkPSJNNzIgMzc1SDk1OCIgc3Ryb2tlPSIjZDRkZmU5Ii8+PHRleHQgeD0iNjIiIHk9IjM4MCIgZmlsbD0iIzE2MzE0ZCIgZm9udC1zaXplPSIxMyIgdGV4dC1hbmNob3I9ImVuZCI+MDwvdGV4dD48cGF0aCBkPSJNNzIgMzE3SDk1OCIgc3Ryb2tlPSIjZDRkZmU5Ii8+PHRleHQgeD0iNjIiIHk9IjMyMiIgZmlsbD0iIzE2MzE0ZCIgZm9udC1zaXplPSIxMyIgdGV4dC1hbmNob3I9ImVuZCI+MTAwMDwvdGV4dD48cGF0aCBkPSJNNzIgMjU5SDk1OCIgc3Ryb2tlPSIjZDRkZmU5Ii8+PHRleHQgeD0iNjIiIHk9IjI2NCIgZmlsbD0iIzE2MzE0ZCIgZm9udC1zaXplPSIxMyIgdGV4dC1hbmNob3I9ImVuZCI+MjAwMDwvdGV4dD48cGF0aCBkPSJNNzIgMjAxSDk1OCIgc3Ryb2tlPSIjZDRkZmU5Ii8+PHRleHQgeD0iNjIiIHk9IjIwNiIgZmlsbD0iIzE2MzE0ZCIgZm9udC1zaXplPSIxMyIgdGV4dC1hbmNob3I9ImVuZCI+MzAwMDwvdGV4dD48cGF0aCBkPSJNNzIgMTQzSDk1OCIgc3Ryb2tlPSIjZDRkZmU5Ii8+PHRleHQgeD0iNjIiIHk9IjE0OCIgZmlsbD0iIzE2MzE0ZCIgZm9udC1zaXplPSIxMyIgdGV4dC1hbmNob3I9ImVuZCI+NDAwMDwvdGV4dD48dGV4dCB4PSI3MiIgeT0iMTA2IiBmaWxsPSIjMTU1NDlhIiBmb250LXNpemU9IjE2IiB0ZXh0LWFuY2hvcj0ic3RhcnQiPjMyIGNsaWVudHM8L3RleHQ+PHJlY3QgeD0iMTAyLjc1IiB5PSIyMzguODE2IiB3aWR0aD0iNzciIGhlaWdodD0iMTM2LjE4NCIgZmlsbD0iIzE1NTQ5YSIgcng9IjIiLz48dGV4dCB4PSIxNDEuNzUiIHk9IjIzMS44MTYiIGZpbGw9IiMxNTU0OWEiIGZvbnQtc2l6ZT0iMTMiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjIzNDg8L3RleHQ+PHJlY3QgeD0iMzI0LjI1IiB5PSIxOTAuNDQ0MDAwMDAwMDAwMDIiIHdpZHRoPSI3NyIgaGVpZ2h0PSIxODQuNTU1OTk5OTk5OTk5OTgiIGZpbGw9IiMxNTU0OWEiIHJ4PSIyIi8+PHRleHQgeD0iMzYzLjI1IiB5PSIxODMuNDQ0MDAwMDAwMDAwMDIiIGZpbGw9IiMxNTU0OWEiIGZvbnQtc2l6ZT0iMTMiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjMxODI8L3RleHQ+PHJlY3QgeD0iNTQ1Ljc1IiB5PSIxNzYuODcyIiB3aWR0aD0iNzciIGhlaWdodD0iMTk4LjEyOCIgZmlsbD0iIzE1NTQ5YSIgcng9IjIiLz48dGV4dCB4PSI1ODQuNzUiIHk9IjE2OS44NzIiIGZpbGw9IiMxNTU0OWEiIGZvbnQtc2l6ZT0iMTMiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjM0MTY8L3RleHQ+PHJlY3QgeD0iNzY3LjI1IiB5PSIxNzguNzI4IiB3aWR0aD0iNzciIGhlaWdodD0iMTk2LjI3MiIgZmlsbD0iIzE1NTQ5YSIgcng9IjIiLz48dGV4dCB4PSI4MDYuMjUiIHk9IjE3MS43MjgiIGZpbGw9IiMxNTU0OWEiIGZvbnQtc2l6ZT0iMTMiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjMzODQ8L3RleHQ+PHRleHQgeD0iMzE2IiB5PSIxMDYiIGZpbGw9IiMwMDg1NzIiIGZvbnQtc2l6ZT0iMTYiIHRleHQtYW5jaG9yPSJzdGFydCI+MTI4IGNsaWVudHM8L3RleHQ+PHJlY3QgeD0iMTgyLjc1IiB5PSIyMzkuMzk2IiB3aWR0aD0iNzciIGhlaWdodD0iMTM1LjYwNCIgZmlsbD0iIzAwODU3MiIgcng9IjIiLz48dGV4dCB4PSIyMjEuNzUiIHk9IjIzMi4zOTYiIGZpbGw9IiMwMDg1NzIiIGZvbnQtc2l6ZT0iMTMiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjIzMzg8L3RleHQ+PHJlY3QgeD0iNDA0LjI1IiB5PSIxOTQuNjIiIHdpZHRoPSI3NyIgaGVpZ2h0PSIxODAuMzgiIGZpbGw9IiMwMDg1NzIiIHJ4PSIyIi8+PHRleHQgeD0iNDQzLjI1IiB5PSIxODcuNjIiIGZpbGw9IiMwMDg1NzIiIGZvbnQtc2l6ZT0iMTMiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjMxMTA8L3RleHQ+PHJlY3QgeD0iNjI1Ljc1IiB5PSIxNzMuODU2IiB3aWR0aD0iNzciIGhlaWdodD0iMjAxLjE0NCIgZmlsbD0iIzAwODU3MiIgcng9IjIiLz48dGV4dCB4PSI2NjQuNzUiIHk9IjE2Ni44NTYiIGZpbGw9IiMwMDg1NzIiIGZvbnQtc2l6ZT0iMTMiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjM0Njg8L3RleHQ+PHJlY3QgeD0iODQ3LjI1IiB5PSIxNjMuMDEwMDAwMDAwMDAwMDIiIHdpZHRoPSI3NyIgaGVpZ2h0PSIyMTEuOTg5OTk5OTk5OTk5OTgiIGZpbGw9IiMwMDg1NzIiIHJ4PSIyIi8+PHRleHQgeD0iODg2LjI1IiB5PSIxNTYuMDEwMDAwMDAwMDAwMDIiIGZpbGw9IiMwMDg1NzIiIGZvbnQtc2l6ZT0iMTMiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjM2NTU8L3RleHQ+PHRleHQgeD0iMTgyLjc1IiB5PSI0MDQiIGZpbGw9IiMxNjMxNGQiIGZvbnQtc2l6ZT0iMTUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjUgY29ubmVjdGlvbnM8L3RleHQ+PHRleHQgeD0iNDA0LjI1IiB5PSI0MDQiIGZpbGw9IiMxNjMxNGQiIGZvbnQtc2l6ZT0iMTUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjEwIGNvbm5lY3Rpb25zPC90ZXh0Pjx0ZXh0IHg9IjYyNS43NSIgeT0iNDA0IiBmaWxsPSIjMTYzMTRkIiBmb250LXNpemU9IjE1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4xNSBjb25uZWN0aW9uczwvdGV4dD48dGV4dCB4PSI4NDcuMjUiIHk9IjQwNCIgZmlsbD0iIzE2MzE0ZCIgZm9udC1zaXplPSIxNSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MjAgY29ubmVjdGlvbnM8L3RleHQ+PC9nPjwvc3ZnPg==" alt="Posting throughput for four connection pool sizes" /></p>
+<h4 id="results">Results</h4>
+<p>TPS is the sum of successful postings divided by combined elapsed time across both trials. Latency columns show the higher of the two independently measured percentiles. Each sample includes new transfers between uniformly selected accounts.</p>
+<div class="data"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Clients</th>
+<th style="text-align: right;">Connections per replica</th>
+<th style="text-align: right;">Total pool ceiling</th>
+<th style="text-align: right;">Confirmed postings</th>
+<th style="text-align: right;">TPS</th>
+<th style="text-align: right;">Higher P95 (ms)</th>
+<th style="text-align: right;">Higher P99 (ms)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">211,400</td>
+<td style="text-align: right;">2,348</td>
+<td style="text-align: right;">27.4</td>
+<td style="text-align: right;">40.1</td>
+</tr>
+<tr>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">286,459</td>
+<td style="text-align: right;">3,182</td>
+<td style="text-align: right;">24.7</td>
+<td style="text-align: right;">29.3</td>
+</tr>
+<tr>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">307,590</td>
+<td style="text-align: right;">3,416</td>
+<td style="text-align: right;">26.3</td>
+<td style="text-align: right;">30.6</td>
+</tr>
+<tr>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">304,881</td>
+<td style="text-align: right;">3,384</td>
+<td style="text-align: right;">27.5</td>
+<td style="text-align: right;">31.7</td>
+</tr>
+<tr>
+<td style="text-align: right;">128</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">210,746</td>
+<td style="text-align: right;">2,338</td>
+<td style="text-align: right;">117.1</td>
+<td style="text-align: right;">189.4</td>
+</tr>
+<tr>
+<td style="text-align: right;">128</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">280,177</td>
+<td style="text-align: right;">3,110</td>
+<td style="text-align: right;">90.4</td>
+<td style="text-align: right;">143.6</td>
+</tr>
+<tr>
+<td style="text-align: right;">128</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">312,436</td>
+<td style="text-align: right;">3,468</td>
+<td style="text-align: right;">93.4</td>
+<td style="text-align: right;">139.1</td>
+</tr>
+<tr>
+<td style="text-align: right;">128</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">329,224</td>
+<td style="text-align: right;">3,655</td>
+<td style="text-align: right;">97.9</td>
+<td style="text-align: right;">136.7</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="where-the-time-went">Where the time went</h4>
+<p>At 128 clients, each trial kept the database pools busy. The ranges below give the two run-level means from HikariCP timer deltas within each measurement window. Peak waiters are the largest sampled sum across both replicas.</p>
+<div class="data"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Connections per replica</th>
+<th style="text-align: right;">Acquisition (ms)</th>
+<th style="text-align: right;">Connection held (ms)</th>
+<th style="text-align: right;">Peak waiters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">48.87–48.98</td>
+<td style="text-align: right;">3.40–3.42</td>
+<td style="text-align: right;">118</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">33.00–33.04</td>
+<td style="text-align: right;">5.36–5.37</td>
+<td style="text-align: right;">108</td>
+</tr>
+<tr>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">26.00–27.02</td>
+<td style="text-align: right;">7.31–7.46</td>
+<td style="text-align: right;">98</td>
+</tr>
+<tr>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">21.37–21.64</td>
+<td style="text-align: right;">9.18–9.29</td>
+<td style="text-align: right;">88</td>
+</tr>
+</tbody>
+</table></div>
+<p>A larger pool reduced the time spent waiting for a connection. It also increased the time that each transaction occupied a connection. Moving from 10 to 20 doubled the number of available connections and increased throughput by 17.5% at 128 clients. Moving from 15 to 20 raised the total pool ceiling by one third for a further 5.4% throughput gain. The 15-connection setting preserves more P95 headroom and uses 30 connections across two replicas, or 60 at the configured four-replica HPA maximum.</p>
+<h4 id="experimental-design">Experimental design</h4>
+<ul>
+<li>Only the pool limit changed. Each of the two workers hosted one service replica.</li>
+<li>Each pool size was tested twice at 32 and 128 clients, reversing the order for the second round.</li>
+<li>Each trial measured 45 seconds of continuous transfers after a 45-second warm-up.</li>
+<li>Clients transferred CNY 1.00 between 10,000 accounts using a unique ID for each transfer.</li>
+</ul>
+<h4 id="reconciliation-and-evidence">Reconciliation and evidence</h4>
+<p>All 16 measured trials reconciled. <strong>2,242,913 completed transfers matched 2,242,913 successful detail rows.</strong> There were zero errors, timeouts, unexpected rejections, missing details, negative balances or account mismatches. The difference between opening and closing funds was CNY 0.00 in every trial. After cleanup the final SQL check found zero accounts and zero transaction details in the test schema.</p>
+<p><a href="evidence/connection-pool/summary.csv">Run summary</a> · <a href="evidence/connection-pool/seconds.csv.gz">Interval data</a> · <a href="evidence/connection-pool/windows.csv">Connection and database counters</a> · <a href="evidence/connection-pool/resources.csv">Resource samples</a> · <a href="evidence/connection-pool/runs.json">Trial plans and audits</a> · <a href="evidence/connection-pool/metrics.ndjson.gz">Raw snapshots</a></p>
+<h3 id="java-21-virtual-threads-short-comparison">Java 21 virtual threads · Short comparison</h3>
+<p>Two replicas served 128 clients across 10,000 accounts. Both trials used 10 connections per replica and a 30-second measurement window. Only the service thread model changed.</p>
+<div class="data"><table>
+<thead>
+<tr>
+<th>Service setting</th>
+<th style="text-align: right;">Unique postings</th>
+<th style="text-align: right;">TPS</th>
+<th style="text-align: right;">P50 ms</th>
+<th style="text-align: right;">P95 ms</th>
+<th style="text-align: right;">P99 ms</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Disabled</td>
+<td style="text-align: right;">85,426</td>
+<td style="text-align: right;">2,843</td>
+<td style="text-align: right;">18.4</td>
+<td style="text-align: right;">115.5</td>
+<td style="text-align: right;">191.5</td>
+</tr>
+<tr>
+<td>Enabled</td>
+<td style="text-align: right;">90,668</td>
+<td style="text-align: right;">3,014</td>
+<td style="text-align: right;">23.1</td>
+<td style="text-align: right;">91.0</td>
+<td style="text-align: right;">126.2</td>
+</tr>
+</tbody>
+</table></div>
+<p>In this comparison, virtual threads increased throughput by 6.0% and reduced P99 by 34.1%. Median latency rose by 4.8 ms. All 176,094 postings reconciled. The baseline totals exclude these runs.</p>
+<p><a href="evidence/virtual-threads/summary.csv">Comparison data</a> · <a href="evidence/virtual-threads/windows.csv">Metric windows</a> · <a href="evidence/virtual-threads/runs.json">Run records</a></p>
+</details>
+<details>
+<summary>Method · Environment, generator calibration and audits</summary>
+<h3 id="environment-and-measurement">Environment and measurement</h3>
+<div class="data"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Configuration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cluster</td>
+<td>Two existing ACK workers, 4 vCPU and 8 GiB each. One baseline transaction replica per node</td>
+</tr>
+<tr>
+<td>Service</td>
+<td>Two replicas, each limited to 2 CPU cores, 768 MiB of memory and 10 database connections</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td>RDS MySQL 8.0 and Tair with synthetic accounts</td>
+</tr>
+<tr>
+<td>Client</td>
+<td>Separate load generator Pod with 0.5 CPU core. The C-series control used 1 core</td>
+</tr>
+<tr>
+<td>Observation</td>
+<td>Micrometer, MySQL counters and Kubernetes resource metrics</td>
+</tr>
+<tr>
+<td>Scope</td>
+<td>Two replicas throughout the capacity tests. Scaling was measured separately</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each trial measured a fresh batch after a 30-second warm-up. The standard workload moved CNY 1 between 10,000 accounts. Reported rates exclude warm-up and reconciliation.</p>
+<p>The client measured request latency from HTTP dispatch through body parsing and classification. HdrHistogram recorded individual observations. RPS counts completed requests. TPS counts first successful postings confirmed against database detail rows. Both use elapsed time including final in-flight completions. A replay contributes one completion and zero new postings. Each run has its own percentiles.</p>
+<p>The engineering targets for uniform transfers were P95 ≤ 100 ms, P99 ≤ 250 ms, technical errors ≤ 0.1%, no unexpected rejections, and clean reconciliation. Strict fixed-rate acceptance additionally required zero missed slots for three full five-minute runs. These targets were selected for this exercise.</p>
+<h3 id="p0-generator-calibration">P0 · Generator calibration</h3>
+<p>A separate internal responder consumed the transfer body and returned a fixed success payload. The client used the same HTTP and JSON stack. The responder had no database credentials. These calls generated no ledger entries.</p>
+<div class="data"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Planned RPS</th>
+<th style="text-align: right;">Completed in 60 s</th>
+<th style="text-align: right;">Late slots</th>
+<th style="text-align: right;">P99 ms</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">5,992</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">28.9</td>
+</tr>
+<tr>
+<td style="text-align: right;">250</td>
+<td style="text-align: right;">15,000</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.5</td>
+</tr>
+<tr>
+<td style="text-align: right;">500</td>
+<td style="text-align: right;">29,992</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">0.5</td>
+</tr>
+<tr>
+<td style="text-align: right;">1,000</td>
+<td style="text-align: right;">59,981</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">0.5</td>
+</tr>
+<tr>
+<td style="text-align: right;">1,500</td>
+<td style="text-align: right;">87,752</td>
+<td style="text-align: right;">2,248</td>
+<td style="text-align: right;">47.9</td>
+</tr>
+</tbody>
+</table></div>
+<p>At 1,500 RPS the fixed-rate path missed 2.50% of slots. Scheduled workers skip overdue slots instead of issuing a catch-up burst. Closed-loop clients send the next request after a response and have no scheduler slots. The two models measure different constraints.</p>
+<h3 id="financial-integrity-and-operational-checks">Financial integrity and operational checks</h3>
+<p>Each batch used new account and transaction prefixes. The ledger reconstructed expected balances from the submitted transfer identities and persisted outcomes, checked each account, and compared opening and closing totals. It checked source, destination, amount, currency, response agreement, missing and unexpected details, and negative balances. The audit result was recorded before scoped deletion.</p>
+<div class="data"><table>
+<thead>
+<tr>
+<th>Gate across business trials</th>
+<th style="text-align: right;">Observed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Completed, reconciled batches</td>
+<td style="text-align: right;">54 / 54</td>
+</tr>
+<tr>
+<td>Technical errors, HTTP timeouts, conflicting replies</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Business rejections, unresolved transfers, invalid details</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Mismatched accounts or negative balances</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Absolute balance difference in every batch</td>
+<td style="text-align: right;">CNY 0.00</td>
+</tr>
+<tr>
+<td>Scheduled slots skipped due to late dispatch</td>
+<td style="text-align: right;">3,248</td>
+</tr>
+<tr>
+<td>Scheduled slots skipped due to all in-flight permits being used</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Remaining test accounts and transaction details, verified by final SQL counts</td>
+<td style="text-align: right;">0 / 0</td>
+</tr>
+</tbody>
+</table></div>
+<p>The results cover these workloads only. They do not test crash recovery or prove correctness under every possible failure.</p>
+<h3 id="interpretation">Interpretation</h3>
+<ol>
+<li>Use 32 simultaneous senders as the reference operating point for the uniform workload. At 128 clients throughput was similar and tail latency was significantly higher.</li>
+<li>The <a href="#connection-pool-study">connection pool study</a> compares four pool settings under matched workloads.</li>
+<li>Use the concentrated-account trials when planning for merchant settlement. Account distribution materially changed posting throughput at the same concurrency.</li>
+</ol>
+<h3 id="measurement-sources">Measurement sources</h3>
+<p>Each <code>runs.json</code> contains plans, totals and audit results. The corresponding <code>seconds.csv.gz</code> contains the one-second samples, keyed by run name.</p>
+<ul>
+<li><a href="evidence/baseline/summary.csv">Run summary</a>, <a href="evidence/baseline/endpoints.csv">per-endpoint distributions</a>, <a href="evidence/baseline/seconds.csv.gz">interval statistics</a> and <a href="evidence/baseline/runs.json">plans, timings and audit results</a>. P0 captured the job start only. Subsequent runs also record the exact measured start in UTC. Warm-up uses separate test accounts.</li>
+<li><a href="evidence/baseline/windows.csv">Metric windows</a>, <a href="evidence/baseline/metrics.ndjson.gz">raw numeric snapshots</a>, <a href="evidence/baseline/resources.csv">Kubernetes resource samples</a>, <a href="evidence/baseline/hpa.csv">HPA status</a> and <a href="evidence/baseline/readiness.csv">Pod readiness observations</a>. Cumulative counters are differenced between the first and last observations inside each measured window. Pool deltas are omitted when the sampled Pod set changes. Gauge peaks are sampled lower bounds.</li>
+<li>The ARMS collector recognized the test PodMonitor and established connections. Per-Pod Micrometer snapshots, timestamped Kubernetes samples and global InnoDB counters on the shared instance supplied the measurements. The in-cluster generator recorded each completed run.</li>
+<li>Service image SHA-256 <code>28a6e99d230346785c60afbc91399306f74658e20d4fcf845d77df6a7c8c98fa</code>. Console base SHA-256 <code>5627a168123b3f1d119cbc1f794c972509e4b92fb0790132c94fd0ae87c8b6b2</code>. Business-test JAR SHA-256 <code>072c0dfc5d5545fa6c2d563a6d10175e4984a469e028772226ca57749dd2b769</code>.</li>
+<li><a href="../testing.md#performance-console">Execution instructions</a>. Supplemental trials use M for matched windows, V for rate verification, R for repeated account access, H for high-contention tests, C for the generator CPU control and A for the autoscaling repeat.</li>
+</ul>
+</details>
+</article></main>
+</body></html>

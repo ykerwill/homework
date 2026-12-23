@@ -1,0 +1,24 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: banking-perf
+
+resources:
+  - ../k8s
+  - console.yaml
+
+configMapGenerator:
+  - name: transaction-config
+    behavior: merge
+    literals:
+      - SPRING_DATASOURCE_URL=jdbc:mysql://mysql:3306/core_banking_test
+      - SPRING_DATA_REDIS_DATABASE=15
+      - PERF_DB_HOST=mysql
+
+patches:
+  - target:
+      kind: Deployment
+      name: transaction-service
+    patch: |-
+      - op: add
+        path: /spec/template/spec/imagePullSecrets
+        value: [{name: acr-pull}]

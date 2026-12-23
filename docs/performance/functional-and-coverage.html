@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Functional tests and coverage</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#203449;background:#f6f8fb;font:16px/1.65 system-ui,sans-serif}
+header{background:#102e4c;color:white;font-weight:650;font-size:13px;padding:18px 5vw;letter-spacing:.14em}
+main{max-width:1260px;margin:32px auto;display:grid;grid-template-columns:236px minmax(0,1fr);gap:20px;padding:0 18px}
+nav{align-self:start;position:sticky;top:18px;display:grid;gap:6px;font-size:13px;max-height:92vh;overflow:auto}
+a{color:#10599c;text-underline-offset:3px}nav a{text-decoration:none;padding:5px 10px;border-left:2px solid #cad6e4}
+nav a:hover{background:#e4edf7;border-color:#126397}article{min-width:0;background:#fff;padding:clamp(16px,4vw,52px);border:1px solid #dee6ef}
+h1,h2,h3{line-height:1.22;color:#12324e;text-wrap:balance}h1{margin:0 0 12px;font-size:clamp(27px,3vw,41px);letter-spacing:-.035em}
+h1+p{font-size:14px;color:#08736c}h2{margin:46px 0 16px;padding-top:24px;border-top:1px solid #dae2ec;font-size:24px;scroll-margin-top:12px}
+img{display:block;max-width:100%;height:auto;margin:26px auto}code{overflow-wrap:anywhere;font-size:.86em}
+.data{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.4;font-variant-numeric:tabular-nums}
+td,th{padding:10px 9px;text-align:left;border-bottom:1px solid #dde5ed}th{background:#193f60;color:white}tr:nth-child(even){background:#f3f7fa}
+li{margin-bottom:9px}strong{font-weight:650}
+@media(max-width:850px){main{display:block;margin:0;padding:0}nav{position:static;padding:12px;display:flex;overflow:auto;white-space:nowrap}}
+@media print{body{background:white;font-size:10pt}header,nav{display:none}main{display:block;margin:0;padding:0}article{padding:0;border:none}
+h2,h3{break-after:avoid}table,img,tr{break-inside:avoid}table{font-size:8.5pt}td,th{padding:5px}th{background:white;color:#102e4c}.data{overflow:visible}}
+nav a:nth-child(3){margin-bottom:8px}nav a:nth-child(-n+3){font-weight:650}nav a[href="functional-and-coverage.html"]{background:#e3f0f0;color:#065f59;border-color:#065f59}summary{cursor:pointer;color:#10599c;font-weight:650;padding:16px 0;border-top:1px solid #dbe4ed}details{margin-top:24px}@media print{details::details-content{display:block}summary{display:none}}
+</style>
+</head>
+<body>
+<header>ABC BANK &nbsp; / &nbsp; ENGINEERING &nbsp; / &nbsp; TEST REPORTS</header>
+<main><nav aria-label="Contents">
+<a href="functional-and-coverage.html">Functional tests</a>
+<a href="performance-test-report.html">Performance tests</a>
+<a href="resilience-test-report.html">Resilience tests</a>
+<a href="#local-functional-tests">Local functional tests</a><a href="#code-coverage">Code coverage</a><a href="#concurrent-debit-test">Concurrent debit test</a></nav>
+<article><h1 id="functional-tests-and-coverage">Functional tests and coverage</h1>
+<p><strong>23 December 2026 · JDK 21 · MySQL 8 · Redis</strong></p>
+<h2 id="local-functional-tests">Local functional tests</h2>
+<p><strong>148 passed across 15 JUnit suites.</strong> Zero failures, errors or skips. The full Maven run enabled both database and cache tests. Counts include parameterized invocations.</p>
+<div class="data"><table>
+<thead>
+<tr>
+<th>Test level</th>
+<th style="text-align: right;">Suites</th>
+<th style="text-align: right;">Passed</th>
+<th>Scope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unit</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">48</td>
+<td>Posting and retry rules, SQL error classification, UTC mapping, request IDs and access logs</td>
+</tr>
+<tr>
+<td>Component</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">56</td>
+<td>HTTP contract with mocked services (45), application context and configuration (11)</td>
+</tr>
+<tr>
+<td>Integration</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">37</td>
+<td>MySQL (29), Redis and recovery (7), end-to-end HTTP transfer (1)</td>
+</tr>
+<tr>
+<td>Test tooling</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">7</td>
+<td>Load plans, replay accounting and throughput calculations</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="evidence/functional/suites.csv">JUnit results by suite</a> · <a href="../testing.md#integration-tests">Run the suite</a></p>
+<h2 id="code-coverage">Code coverage</h2>
+<p><strong>97.87% line coverage · 90.56% branch coverage</strong> across 35 production classes.</p>
+<details>
+<summary>Coverage counters and financial assertions</summary>
+<h3 id="production-code-coverage">Production code coverage</h3>
+<div class="data"><table>
+<thead>
+<tr>
+<th>Counter</th>
+<th style="text-align: right;">Covered</th>
+<th style="text-align: right;">Missed</th>
+<th style="text-align: right;">Coverage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Instructions</td>
+<td style="text-align: right;">2,497</td>
+<td style="text-align: right;">59</td>
+<td style="text-align: right;">97.69%</td>
+</tr>
+<tr>
+<td>Branches</td>
+<td style="text-align: right;">259</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">90.56%</td>
+</tr>
+<tr>
+<td>Lines</td>
+<td style="text-align: right;">596</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">97.87%</td>
+</tr>
+<tr>
+<td>Methods</td>
+<td style="text-align: right;">176</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">98.32%</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="financial-controls">Financial controls</h3>
+<div class="data"><table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Exercise</th>
+<th>Observed result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Replay safety</td>
+<td>Submit the same payment 20 times concurrently</td>
+<td>One debit. A replay remains successful even after the available balance is exhausted.</td>
+</tr>
+<tr>
+<td>Conflicting instructions</td>
+<td>Race different amounts under one transaction ID</td>
+<td>Only the winning amount posts.</td>
+</tr>
+<tr>
+<td>Finality</td>
+<td>Retry a rejection after the balance changes</td>
+<td>The recorded rejection remains final.</td>
+</tr>
+<tr>
+<td>Atomic posting</td>
+<td>Force an incomplete balance update</td>
+<td>Both the debit and the detail insertion roll back.</td>
+</tr>
+<tr>
+<td>Currency and amount</td>
+<td>Exercise mismatched currencies, frozen or missing accounts, overflow and fractional amounts</td>
+<td>Invalid transfers leave funds unchanged. Two valid fractional transfers exhaust the intended amount exactly.</td>
+</tr>
+<tr>
+<td>Contention</td>
+<td>Compete for one payer and separately credit one account from 100 sources</td>
+<td>No overdraft or lost credit.</td>
+</tr>
+<tr>
+<td>Dependency faults</td>
+<td>Hold a database lock and interrupt the cache connection</td>
+<td>Transient lock contention is retried. The database serves account data during cache interruption.</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h2 id="concurrent-debit-test">Concurrent debit test</h2>
+<p><strong>ACK acceptance test.</strong> On two replicas, 1,000 clients each tried to transfer CNY 1 from the same CNY 100 balance. Exactly 100 transfers posted and 900 were declined. The payer finished at zero and all 1,001 balances reconciled.</p>
+<details>
+<summary>ACK acceptance results · R4</summary>
+<h3 id="concurrent-debit-acceptance-test">Concurrent debit acceptance test</h3>
+<p>Across two ACK replicas, 1,000 clients simultaneously submitted transfers from one payer to distinct recipients. Each request used a unique transaction ID. The payer had CNY 100.00 available for CNY 1.00 transfers.</p>
+<div class="data"><table>
+<thead>
+<tr>
+<th>Measure</th>
+<th style="text-align: right;">Expected</th>
+<th style="text-align: right;">Observed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Successful postings</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">100</td>
+</tr>
+<tr>
+<td>Insufficient funds</td>
+<td style="text-align: right;">900</td>
+<td style="text-align: right;">900</td>
+</tr>
+<tr>
+<td>Payer closing balance</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+</tr>
+<tr>
+<td>Total funds before and after, CNY</td>
+<td style="text-align: right;">100,100.00</td>
+<td style="text-align: right;">100,100.00</td>
+</tr>
+<tr>
+<td>Invalid details, unresolved requests, negative balances and account differences</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>The client performed zero retries. The audit matched each account against the observed outcomes as well as checking the aggregate balance. This catches a credit sent to the wrong recipient even when aggregate funds are conserved.</p>
+</details>
+<p><a href="evidence/functional/coverage.csv">Coverage by class</a> · <a href="evidence/functional/race.txt">ACK audit</a></p>
+<p>This ACK exercise ran separately from the 148 local tests.</p>
+</article></main>
+</body></html>

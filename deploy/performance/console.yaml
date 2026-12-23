@@ -1,0 +1,71 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: performance-console
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: performance-console
+  template:
+    metadata:
+      labels:
+        app: performance-console
+        transaction-client: "true"
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-pull
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: performance-console
+          image: localhost/performance-console:0.1.0
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          env:
+            - name: PERF_DB_HOST
+              valueFrom:
+                configMapKeyRef:
+                  name: transaction-config
+                  key: PERF_DB_HOST
+            - name: PERF_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: console-login
+                  key: password
+          envFrom:
+            - secretRef:
+                name: transaction-credentials
+          resources:
+            requests:
+              cpu: 250m
+              memory: 256Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: tmp
+          emptyDir:
+            sizeLimit: 32Mi
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: performance-console
+spec:
+  podSelector:
+    matchLabels:
+      app: performance-console
+  policyTypes: [Ingress]
+  ingress: []

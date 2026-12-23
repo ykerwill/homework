@@ -1,0 +1,4 @@
+UTC                    EVENT               INFO
+2026-12-23T11:51:37Z   SuccessfulRescale   New size: 3; reason: All metrics below target
+2026-12-23T11:52:37Z   SuccessfulRescale   New size: 2; reason: All metrics below target
+2026-12-23T11:46:22Z   SuccessfulRescale   New size: 4; reason: cpu resource utilization (percentage of request) above target

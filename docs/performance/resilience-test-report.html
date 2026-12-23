@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Resilience tests</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#203449;background:#f6f8fb;font:16px/1.65 system-ui,sans-serif}
+header{background:#102e4c;color:white;font-weight:650;font-size:13px;padding:18px 5vw;letter-spacing:.14em}
+main{max-width:1260px;margin:32px auto;display:grid;grid-template-columns:236px minmax(0,1fr);gap:20px;padding:0 18px}
+nav{align-self:start;position:sticky;top:18px;display:grid;gap:6px;font-size:13px;max-height:92vh;overflow:auto}
+a{color:#10599c;text-underline-offset:3px}nav a{text-decoration:none;padding:5px 10px;border-left:2px solid #cad6e4}
+nav a:hover{background:#e4edf7;border-color:#126397}article{min-width:0;background:#fff;padding:clamp(16px,4vw,52px);border:1px solid #dee6ef}
+h1,h2,h3{line-height:1.22;color:#12324e;text-wrap:balance}h1{margin:0 0 12px;font-size:clamp(27px,3vw,41px);letter-spacing:-.035em}
+h1+p{font-size:14px;color:#08736c}h2{margin:46px 0 16px;padding-top:24px;border-top:1px solid #dae2ec;font-size:24px;scroll-margin-top:12px}
+img{display:block;max-width:100%;height:auto;margin:26px auto}code{overflow-wrap:anywhere;font-size:.86em}
+.data{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.4;font-variant-numeric:tabular-nums}
+td,th{padding:10px 9px;text-align:left;border-bottom:1px solid #dde5ed}th{background:#193f60;color:white}tr:nth-child(even){background:#f3f7fa}
+li{margin-bottom:9px}strong{font-weight:650}
+@media(max-width:850px){main{display:block;margin:0;padding:0}nav{position:static;padding:12px;display:flex;overflow:auto;white-space:nowrap}}
+@media print{body{background:white;font-size:10pt}header,nav{display:none}main{display:block;margin:0;padding:0}article{padding:0;border:none}
+h2,h3{break-after:avoid}table,img,tr{break-inside:avoid}table{font-size:8.5pt}td,th{padding:5px}th{background:white;color:#102e4c}.data{overflow:visible}}
+nav a:nth-child(3){margin-bottom:8px}nav a:nth-child(-n+3){font-weight:650}nav a[href="resilience-test-report.html"]{background:#e3f0f0;color:#065f59;border-color:#065f59}summary{cursor:pointer;color:#10599c;font-weight:650;padding:16px 0;border-top:1px solid #dbe4ed}details{margin-top:24px}@media print{details::details-content{display:block}summary{display:none}}
+</style>
+</head>
+<body>
+<header>ABC BANK &nbsp; / &nbsp; ENGINEERING &nbsp; / &nbsp; TEST REPORTS</header>
+<main><nav aria-label="Contents">
+<a href="functional-and-coverage.html">Functional tests</a>
+<a href="performance-test-report.html">Performance tests</a>
+<a href="resilience-test-report.html">Resilience tests</a>
+<a href="#service-recovery">Service recovery</a><a href="#transaction-and-dependency-failures">Transaction and dependency failures</a><a href="#financial-reconciliation">Financial reconciliation</a></nav>
+<article><h1 id="resilience-tests">Resilience tests</h1>
+<p><strong>23 December 2026 · ACK Beijing · Two workers · RDS MySQL</strong></p>
+<h2 id="service-recovery">Service recovery</h2>
+<p>All 60,000 measured transfers completed during the worker reboot, including 20 recovered by retry. Clients resumed normal service before both endpoints were ready.</p>
+<div class="data"><table>
+<thead>
+<tr>
+<th>Fault</th>
+<th>Load</th>
+<th>Affected transfers recovered</th>
+<th>Redundancy restored</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R2 · Graceful Pod replacement</td>
+<td>One paced client</td>
+<td>No retry needed</td>
+<td>New Pod ready 11 s after creation</td>
+</tr>
+<tr>
+<td>R5 · JVM killed</td>
+<td>200/s</td>
+<td>1 of 1 in paced traffic, plus the separate locked request</td>
+<td>Pod ready 13 s after exit</td>
+</tr>
+<tr>
+<td>R6 · Worker forced restart</td>
+<td>100/s</td>
+<td>20 of 20</td>
+<td>Two ready endpoints about 73 s after submission</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each row uses its own observed start event and workload. For R6, client recovery preceded full redundancy by roughly 49 seconds. The surviving worker carried the measured load during that interval.</p>
+<details>
+<summary>Pod replacement · R2</summary>
+<h3 id="r2-pod-replacement-under-continuous-transfers">R2 · Pod replacement under continuous transfers</h3>
+<p>A single client used the Kubernetes ClusterIP service, waited 40 ms between confirmed operations and cycled through the 64 accounts. It could retry transient failures up to three times using the same transaction ID. A per-replica counter identified the Pod that had processed the first 100 transfers. Kubernetes received a standard deletion request for that Pod, allowing graceful termination. The second replica remained ready.</p>
+<div class="data"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Event</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>09:57:37.983</td>
+<td>Traffic started</td>
+</tr>
+<tr>
+<td>09:57:42.919</td>
+<td>The selected replica had processed 100 transfers</td>
+</tr>
+<tr>
+<td>09:57:47.638</td>
+<td>The test operator issued the Pod deletion</td>
+</tr>
+<tr>
+<td>09:57:49</td>
+<td>Kubernetes created the replacement</td>
+</tr>
+<tr>
+<td>09:57:57.911</td>
+<td>The client reached 400 confirmations while the replacement was starting</td>
+</tr>
+<tr>
+<td>09:58:00</td>
+<td>The replacement reached Ready</td>
+</tr>
+<tr>
+<td>09:59:38.077</td>
+<td>The client finished 2,533 operations and verified the first receipt again</td>
+</tr>
+</tbody>
+</table></div>
+<p>The longest observed interval between confirmations was <strong>450 ms</strong>, including client pacing. No client retry was needed in this experiment. The additional replay of the first ID returned the original receipt and did not create another posting. The 11-second readiness interval measures replacement startup, not an application outage.</p>
+</details>
+<details>
+<summary>Abrupt JVM exit · R5</summary>
+<h3 id="r5-abrupt-jvm-termination-under-load">R5 · Abrupt JVM termination under load</h3>
+<p><strong>All 36,000 measured transfers were confirmed.</strong> One first attempt lost its connection and succeeded on retry with the same transaction ID. The generator remained on the other worker. Each of 180 one-second scheduling buckets contained 200 confirmed operations.</p>
+<p>We terminated the JVM with SIGKILL while a transfer was waiting for a database lock. Kubernetes restarted the container in the same Pod.</p>
+<div class="data"><table>
+<thead>
+<tr>
+<th>UTC</th>
+<th>Observation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>12:28:37.319</td>
+<td>Warm-up began. Of 6,000 slots, 5,935 were dispatched and 65 skipped at the in-flight cap.</td>
+</tr>
+<tr>
+<td>12:29:07.318</td>
+<td>The 180-second measurement began through ClusterIP at 200 transfers/s, with 64 in-flight slots.</td>
+</tr>
+<tr>
+<td>12:30:11.129</td>
+<td>A separate request targeted the selected replica while the probe held the beneficiary row lock.</td>
+</tr>
+<tr>
+<td>12:30:13.000</td>
+<td>The container exited with code 137 and restarted within the same recorded second.</td>
+</tr>
+<tr>
+<td>12:30:13.092</td>
+<td>The client observed a connection failure for one paced transfer and for the separate locked request.</td>
+</tr>
+<tr>
+<td>12:30:13.251</td>
+<td>The locked request had zero persisted details before resubmission and one afterward. The surviving replica returned an identical receipt on replay.</td>
+</tr>
+<tr>
+<td>12:30:26.000</td>
+<td>The original Pod returned to Ready, 13 seconds after termination.</td>
+</tr>
+<tr>
+<td>12:32:07.700</td>
+<td>All 10,000 account balances and 41,936 postings reconciled.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The first-attempt success rate for measured traffic was 35,999/36,000 (99.9972%). The longest gap between paced confirmations across warm-up and measurement was 59.265 ms. In the second containing termination, P95 was 9.497 ms and P99 was 23.727 ms, measured from scheduled dispatch through final confirmation. The separate lock probe used the same ID across bounded lock failures until the connection broke. It tested interruption before posting. Its single successful posting and the warm-up transfers are included only in the audit total.</p>
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5NjAiIGhlaWdodD0iMzMyIiB2aWV3Qm94PSIwIDAgOTYwIDMzMiIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTQiIGZpbGw9IiMxOTNmNjAiPgo8dGl0bGU+U2NoZWR1bGVkIHRyYW5zZmVyIHRvIGNvbmZpcm1hdGlvbiBsYXRlbmN5LCAyMDAgdHJhbnNmZXJzIHBlciBzZWNvbmQ8L3RpdGxlPgo8cmVjdCB3aWR0aD0iOTYwIiBoZWlnaHQ9IjMzMiIgcng9IjEwIiBmaWxsPSIjZjRmOGZiIi8+CjxyZWN0IHg9IjM3Ny4yNjQiIHk9IjUyIiB3aWR0aD0iNjIuNCIgaGVpZ2h0PSIyMjIiIGZpbGw9IiNmYmU2Y2IiLz4KPHRleHQgeD0iMTgiIHk9IjMwIj5tczwvdGV4dD48dGV4dCB4PSIzNjcuMjY0IiB0ZXh0LWFuY2hvcj0iZW5kIiB5PSIzMCI+SlZNIGV4aXQ8L3RleHQ+PHRleHQgeD0iNDQ5LjY2NDAwMDAwMDAwMDA0IiB5PSIzMCI+UmVhZHkgYWdhaW4gKCsxMyBzKTwvdGV4dD4KPHBhdGggZD0iTTYyIDI3NGg4NjQiIHN0cm9rZT0iI2NhZDZkZiIvPjx0ZXh0IHRleHQtYW5jaG9yPSJlbmQiIHg9IjUzIiB5PSIyNzkiPjA8L3RleHQ+PHBhdGggZD0iTTYyIDIyMS41aDg2NCIgc3Ryb2tlPSIjY2FkNmRmIi8+PHRleHQgdGV4dC1hbmNob3I9ImVuZCIgeD0iNTMiIHk9IjIyNi41Ij45NTwvdGV4dD48cGF0aCBkPSJNNjIgMTY5aDg2NCIgc3Ryb2tlPSIjY2FkNmRmIi8+PHRleHQgdGV4dC1hbmNob3I9ImVuZCIgeD0iNTMiIHk9IjE3NCI+MTkwPC90ZXh0PjxwYXRoIGQ9Ik02MiAxMTYuNWg4NjQiIHN0cm9rZT0iI2NhZDZkZiIvPjx0ZXh0IHRleHQtYW5jaG9yPSJlbmQiIHg9IjUzIiB5PSIxMjEuNSI+Mjg1PC90ZXh0PjxwYXRoIGQ9Ik02MiA2NGg4NjQiIHN0cm9rZT0iI2NhZDZkZiIvPjx0ZXh0IHRleHQtYW5jaG9yPSJlbmQiIHg9IjUzIiB5PSI2OSI+MzgwPC90ZXh0Pgo8dGV4dCB4PSI2MiIgeT0iMzA0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4wczwvdGV4dD48dGV4dCB4PSIyMDYiIHk9IjMwNCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MzBzPC90ZXh0Pjx0ZXh0IHg9IjM1MCIgeT0iMzA0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj42MHM8L3RleHQ+PHRleHQgeD0iNDk0IiB5PSIzMDQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjkwczwvdGV4dD48dGV4dCB4PSI2MzgiIHk9IjMwNCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MTIwczwvdGV4dD48dGV4dCB4PSI3ODIiIHk9IjMwNCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MTUwczwvdGV4dD48dGV4dCB4PSI5MjYiIHk9IjMwNCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MTgwczwvdGV4dD4KPGcgc3Ryb2tlPSIjMzI1ZGEyIiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjIuMiI+PHBvbHlsaW5lIHBvaW50cz0iNjQuNCwyNjMuOSA2OS4yLDI2OC41IDc0LjAsMjQzLjMgNzguOCwyNjMuNiA4My42LDI3MC4wIDg4LjQsMjY3LjIgOTMuMiwyNjYuNiA5OC4wLDI2OS4xIDEwMi44LDI2NS41IDEwNy42LDI2OC42IDExMi40LDI2Ny4yIDExNy4yLDI3MC4yIDEyMi4wLDI3MC42IDEyNi44LDI2My4yIDEzMS42LDI2My43IDEzNi40LDI2NC4xIDE0MS4yLDI2OS42IDE0Ni4wLDI2Ni45IDE1MC44LDI2OC42IDE1NS42LDI2Ny40IDE2MC40LDI3MC4xIDE2NS4yLDI2OS4yIDE3MC4wLDI2OC41IDE3NC44LDI2NC4zIDE3OS42LDI2Ni4zIDE4NC40LDI2OS40IDE4OS4yLDI2NC4xIDE5NC4wLDI2OS45IDE5OC44LDI2Ny4yIDIwMy42LDI3MC43IDIwOC40LDI2Ni40IDIxMy4yLDI2OC41IDIxOC4wLDI2OC42IDIyMi44LDI2NS42IDIyNy42LDI2Ni43IDIzMi40LDI2My44IDIzNy4yLDI2OC4zIDI0Mi4wLDI2OC42IDI0Ni44LDI2Ny44IDI1MS42LDI2My42IDI1Ni40LDI2My44IDI2MS4yLDI2NS40IDI2Ni4wLDI2Ni41IDI3MC44LDI2Ni42IDI3NS42LDI2NC4yIDI4MC40LDI2OC4yIDI4NS4yLDI2Ny4wIDI5MC4wLDI2OS41IDI5NC44LDI2OS44IDI5OS42LDI2OC4zIDMwNC40LDI3MS4yIDMwOS4yLDI2NC40IDMxNC4wLDI2OC4xIDMxOC44LDI2My41IDMyMy42LDI2MS45IDMyOC40LDI2Ni41IDMzMy4yLDI2Ny43IDMzOC4wLDI2Ny44IDM0Mi44LDI2Mi40IDM0Ny42LDI2Ni42IDM1Mi40LDI2NS4wIDM1Ny4yLDI2Ny4xIDM2Mi4wLDI2MS4xIDM2Ni44LDI2My40IDM3MS42LDI2Ni4yIDM3Ni40LDI2MC45IDM4MS4yLDI2NS44IDM4Ni4wLDI2NC4zIDM5MC44LDI3MC43IDM5NS42LDI2Ny43IDQwMC40LDI2NS45IDQwNS4yLDI2MS42IDQxMC4wLDI2Ny4yIDQxNC44LDI2Ni42IDQxOS42LDI2OS41IDQyNC40LDI2OC4zIDQyOS4yLDI2My4xIDQzNC4wLDI1OS45IDQzOC44LDI2NS4xIDQ0My42LDY4LjMgNDQ4LjQsMjU3LjUgNDUzLjIsMjYyLjUgNDU4LjAsMjYyLjQgNDYyLjgsMjYxLjYgNDY3LjYsMjY1LjggNDcyLjQsMjYzLjAgNDc3LjIsMjY1LjggNDgyLjAsMjY4LjUgNDg2LjgsMjYyLjMgNDkxLjYsMjYzLjcgNDk2LjQsMjY1LjYgNTAxLjIsMjY1LjYgNTA2LjAsMjY1LjYgNTEwLjgsMjU0LjIgNTE1LjYsMjY5LjcgNTIwLjQsMjY1LjkgNTI1LjIsMjYzLjMgNTMwLjAsMjY0LjkgNTM0LjgsMjYzLjAgNTM5LjYsMjcwLjcgNTQ0LjQsMjY0LjUgNTQ5LjIsMjY5LjggNTU0LjAsMjY4LjIgNTU4LjgsMjY5LjcgNTYzLjYsMjYzLjEgNTY4LjQsMjY2LjAgNTczLjIsMjY1LjIgNTc4LjAsMjY5LjkgNTgyLjgsMjY0LjMgNTg3LjYsMjY5LjAgNTkyLjQsMjY2LjcgNTk3LjIsMjY0LjQgNjAyLjAsMjY4LjggNjA2LjgsMjYzLjkgNjExLjYsMjY3LjkgNjE2LjQsMjY1LjcgNjIxLjIsMjY4LjcgNjI2LjAsMjY4LjUgNjMwLjgsMjY4LjQgNjM1LjYsMjY3LjYgNjQwLjQsMjYyLjUgNjQ1LjIsMjYyLjcgNjUwLjAsMjYxLjcgNjU0LjgsMjY2LjEgNjU5LjYsMjY1LjYgNjY0LjQsMjY3LjcgNjY5LjIsMjYyLjAgNjc0LjAsMjYxLjAgNjc4LjgsMjYzLjUgNjgzLjYsMjY0LjkgNjg4LjQsMjY0LjcgNjkzLjIsMjY3LjggNjk4LjAsMjY0LjQgNzAyLjgsMjcwLjEgNzA3LjYsMjY2LjIgNzEyLjQsMjY1LjUgNzE3LjIsMjY4LjIgNzIyLjAsMjY4LjEgNzI2LjgsMjY1LjAgNzMxLjYsMjY1LjQgNzM2LjQsMjY1LjYgNzQxLjIsMjY1LjUgNzQ2LjAsMjY3LjMgNzUwLjgsMjcwLjQgNzU1LjYsMjY5LjcgNzYwLjQsMjY2LjMgNzY1LjIsMjY1LjUgNzcwLjAsMjY3LjEgNzc0LjgsMjcxLjIgNzc5LjYsMjY4LjkgNzg0LjQsMjY1LjMgNzg5LjIsMjY2LjQgNzk0LjAsMjY5LjUgNzk4LjgsMjY2LjUgODAzLjYsMjYzLjggODA4LjQsMjY5LjkgODEzLjIsMjcwLjEgODE4LjAsMjY5LjggODIyLjgsMjY5LjYgODI3LjYsMjY2LjggODMyLjQsMjYzLjcgODM3LjIsMjY5LjMgODQyLjAsMjY2LjggODQ2LjgsMjYzLjIgODUxLjYsMjY1LjcgODU2LjQsMjY5LjUgODYxLjIsMjY5LjQgODY2LjAsMjY0LjMgODcwLjgsMjYzLjIgODc1LjYsMjY3LjIgODgwLjQsMjY1LjUgODg1LjIsMjY0LjMgODkwLjAsMjY1LjMgODk0LjgsMjY3LjUgODk5LjYsMjY0LjAgOTA0LjQsMjY0LjIgOTA5LjIsMjY1LjYgOTE0LjAsMjY0LjcgOTE4LjgsMjYzLjYgOTIzLjYsMjYwLjYiLz48cGF0aCBkPSJNNzcwIDI1aDIxIi8+PC9nPjx0ZXh0IHg9Ijc5OCIgeT0iMzAiPlA5OTwvdGV4dD48ZyBzdHJva2U9IiMwNDc2NmUiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMi4yIj48cG9seWxpbmUgcG9pbnRzPSI2NC40LDI3MS4xIDY5LjIsMjcxLjEgNzQuMCwyNjMuMSA3OC44LDI3MS40IDgzLjYsMjcxLjIgODguNCwyNzEuMyA5My4yLDI3MS40IDk4LjAsMjcxLjMgMTAyLjgsMjcwLjkgMTA3LjYsMjcxLjQgMTEyLjQsMjcxLjUgMTE3LjIsMjcxLjYgMTIyLjAsMjcxLjQgMTI2LjgsMjcxLjQgMTMxLjYsMjcxLjEgMTM2LjQsMjcwLjkgMTQxLjIsMjcxLjUgMTQ2LjAsMjcxLjYgMTUwLjgsMjcxLjUgMTU1LjYsMjcxLjMgMTYwLjQsMjcxLjYgMTY1LjIsMjcxLjMgMTcwLjAsMjcxLjQgMTc0LjgsMjcxLjMgMTc5LjYsMjcxLjUgMTg0LjQsMjcxLjIgMTg5LjIsMjcxLjMgMTk0LjAsMjcxLjYgMTk4LjgsMjcxLjYgMjAzLjYsMjcxLjUgMjA4LjQsMjcxLjYgMjEzLjIsMjcxLjUgMjE4LjAsMjcxLjcgMjIyLjgsMjcxLjQgMjI3LjYsMjcxLjQgMjMyLjQsMjY5LjUgMjM3LjIsMjcxLjIgMjQyLjAsMjcxLjUgMjQ2LjgsMjcxLjYgMjUxLjYsMjcxLjYgMjU2LjQsMjcxLjMgMjYxLjIsMjcxLjYgMjY2LjAsMjcxLjYgMjcwLjgsMjcxLjUgMjc1LjYsMjcxLjYgMjgwLjQsMjcxLjUgMjg1LjIsMjcxLjIgMjkwLjAsMjcxLjcgMjk0LjgsMjcxLjYgMjk5LjYsMjcxLjYgMzA0LjQsMjcxLjcgMzA5LjIsMjcxLjYgMzE0LjAsMjcxLjcgMzE4LjgsMjcxLjEgMzIzLjYsMjcxLjcgMzI4LjQsMjcwLjkgMzMzLjIsMjcxLjQgMzM4LjAsMjcxLjMgMzQyLjgsMjcxLjUgMzQ3LjYsMjcxLjMgMzUyLjQsMjcxLjQgMzU3LjIsMjcxLjYgMzYyLjAsMjcxLjUgMzY2LjgsMjcxLjUgMzcxLjYsMjcxLjYgMzc2LjQsMjY4LjggMzgxLjIsMjY4LjIgMzg2LjAsMjcxLjYgMzkwLjgsMjcxLjUgMzk1LjYsMjcxLjQgNDAwLjQsMjcxLjMgNDA1LjIsMjcxLjQgNDEwLjAsMjcxLjYgNDE0LjgsMjcxLjYgNDE5LjYsMjcxLjUgNDI0LjQsMjcxLjcgNDI5LjIsMjcxLjUgNDM0LjAsMjcxLjcgNDM4LjgsMjcxLjcgNDQzLjYsMjcxLjMgNDQ4LjQsMjYyLjYgNDUzLjIsMjY5LjAgNDU4LjAsMjY4LjkgNDYyLjgsMjY5LjIgNDY3LjYsMjcwLjYgNDcyLjQsMjcwLjMgNDc3LjIsMjcwLjggNDgyLjAsMjcwLjkgNDg2LjgsMjcwLjcgNDkxLjYsMjcwLjcgNDk2LjQsMjcxLjAgNTAxLjIsMjcwLjkgNTA2LjAsMjcwLjcgNTEwLjgsMjY4LjIgNTE1LjYsMjcxLjMgNTIwLjQsMjcxLjIgNTI1LjIsMjcxLjIgNTMwLjAsMjcxLjMgNTM0LjgsMjcxLjMgNTM5LjYsMjcxLjYgNTQ0LjQsMjcxLjUgNTQ5LjIsMjcxLjUgNTU0LjAsMjcxLjQgNTU4LjgsMjcxLjQgNTYzLjYsMjcxLjQgNTY4LjQsMjcwLjQgNTczLjIsMjcxLjMgNTc4LjAsMjcxLjQgNTgyLjgsMjcxLjYgNTg3LjYsMjcxLjIgNTkyLjQsMjcxLjQgNTk3LjIsMjcxLjUgNjAyLjAsMjcxLjYgNjA2LjgsMjcxLjUgNjExLjYsMjcxLjYgNjE2LjQsMjcxLjIgNjIxLjIsMjcxLjUgNjI2LjAsMjcxLjUgNjMwLjgsMjcxLjcgNjM1LjYsMjcxLjYgNjQwLjQsMjcxLjUgNjQ1LjIsMjcxLjYgNjUwLjAsMjcxLjIgNjU0LjgsMjcxLjQgNjU5LjYsMjcxLjYgNjY0LjQsMjcxLjIgNjY5LjIsMjcxLjUgNjc0LjAsMjcxLjIgNjc4LjgsMjcxLjEgNjgzLjYsMjcxLjUgNjg4LjQsMjcxLjUgNjkzLjIsMjcxLjYgNjk4LjAsMjcxLjMgNzAyLjgsMjcxLjIgNzA3LjYsMjcxLjcgNzEyLjQsMjcwLjYgNzE3LjIsMjcxLjYgNzIyLjAsMjcxLjcgNzI2LjgsMjcxLjcgNzMxLjYsMjcxLjMgNzM2LjQsMjcxLjcgNzQxLjIsMjcxLjYgNzQ2LjAsMjcxLjMgNzUwLjgsMjcxLjQgNzU1LjYsMjcxLjYgNzYwLjQsMjcxLjcgNzY1LjIsMjcxLjUgNzcwLjAsMjcxLjcgNzc0LjgsMjcxLjggNzc5LjYsMjcxLjYgNzg0LjQsMjcxLjIgNzg5LjIsMjcxLjYgNzk0LjAsMjcxLjcgNzk4LjgsMjcxLjYgODAzLjYsMjcxLjcgODA4LjQsMjcxLjYgODEzLjIsMjcxLjYgODE4LjAsMjcxLjcgODIyLjgsMjcxLjYgODI3LjYsMjcxLjYgODMyLjQsMjcxLjcgODM3LjIsMjcxLjUgODQyLjAsMjcxLjcgODQ2LjgsMjcxLjQgODUxLjYsMjcxLjcgODU2LjQsMjcxLjMgODYxLjIsMjcxLjcgODY2LjAsMjcxLjYgODcwLjgsMjcxLjYgODc1LjYsMjcxLjUgODgwLjQsMjcxLjQgODg1LjIsMjcxLjYgODkwLjAsMjcxLjEgODk0LjgsMjcxLjMgODk5LjYsMjcxLjcgOTA0LjQsMjcxLjcgOTA5LjIsMjcxLjMgOTE0LjAsMjcxLjUgOTE4LjgsMjcxLjUgOTIzLjYsMjcxLjUiLz48cGF0aCBkPSJNODU1IDI1aDIxIi8+PC9nPjx0ZXh0IHg9Ijg4MyIgeT0iMzAiPlA5NTwvdGV4dD4KPC9zdmc+Cg==" alt="Per-second P95 and P99 during JVM recovery" /></p>
+<p>The shaded interval covers the container restart through Pod readiness. Each point groups transfers by scheduled second and includes any client retry delay.</p>
+<p><a href="evidence/resilience/crash.txt">Client trace</a> · <a href="evidence/resilience/crash-status.json">Container status</a> · <a href="evidence/resilience/crash-seconds.csv">One-second distributions</a> · <a href="../../src/test/java/com/abcbank/transaction/performance/FaultTraffic.java">Traffic probe</a></p>
+</details>
+<details>
+<summary>Worker reboot · R6</summary>
+<h3 id="r6-forced-reboot-of-one-ack-worker">R6 · Forced reboot of one ACK worker</h3>
+<p><strong>All 60,000 measured transfers were confirmed.</strong> The service continued posting through the surviving replica. Twenty transfers timed out on their first attempt. Eighteen succeeded on the second attempt and two on the third, using the original transaction ID each time. No transfer required a replay after the run.</p>
+<h4 id="workload-and-fault-boundary">Workload and fault boundary</h4>
+<p>The ACK node pool had two 4-vCPU, 8-GiB workers and node auto-repair was disabled. Each hosted one transaction replica with virtual threads and a pool of 15 connections. The runner stayed on the surviving worker and sent one-yuan transfers through ClusterIP at 100/s, with 128 in-flight slots and up to four attempts per logical transfer. It also probed each Pod's readiness directly once per second. These observations remained available while the monitoring collector on the rebooted worker restarted.</p>
+<p>A 30-second warm-up preceded the 600-second measurement. The operator submitted one forced ECS restart without draining the target. Console response time moved submission from planned second 60 to measured second 125.3. No worker was added or replaced. The target's boot ID changed and Kubernetes recorded a reboot. The other worker retained its boot ID. The node watch did not observe a NotReady transition.</p>
+<h4 id="recovery-timeline">Recovery timeline</h4>
+<div class="data"><table>
+<thead>
+<tr>
+<th>UTC</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>12:54:00.696</td>
+<td>Measurement began after 3,000 successful warm-up transfers.</td>
+</tr>
+<tr>
+<td>12:56:05.995</td>
+<td>The console client initiated the restart action. This timestamp anchors the estimates below.</td>
+</tr>
+<tr>
+<td>12:56:09.498</td>
+<td>The target's first failed readiness check timed out. The surviving replica continued to return HTTP 200.</td>
+</tr>
+<tr>
+<td>12:56:09.920</td>
+<td>The first transfer timeout reached the client.</td>
+</tr>
+<tr>
+<td>12:56:26</td>
+<td>The EndpointSlice change left only the survivor available.</td>
+</tr>
+<tr>
+<td>12:56:27</td>
+<td>Kubernetes recorded the worker reboot. Terway could not initially allocate the Pod network while its local socket was unavailable.</td>
+</tr>
+<tr>
+<td>12:56:29.696</td>
+<td>All 20 affected transfers had recovered. The runner had confirmed all 17,900 operations due so far, including warm-up.</td>
+</tr>
+<tr>
+<td>12:57:12</td>
+<td>Network allocation succeeded and the target container started.</td>
+</tr>
+<tr>
+<td>12:57:17.803</td>
+<td>The direct readiness probe received HTTP 200 again after 69 consecutive failed checks.</td>
+</tr>
+<tr>
+<td>12:57:19</td>
+<td>Kubernetes marked the Pod Ready and both service endpoints were ready again.</td>
+</tr>
+<tr>
+<td>13:04:01.206</td>
+<td>The database audit confirmed 63,000 postings and zero account differences.</td>
+</tr>
+</tbody>
+</table></div>
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5NjAiIGhlaWdodD0iMzgyIiB2aWV3Qm94PSIwIDAgOTYwIDM4MiIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTQiIGZpbGw9IiMxOTNmNjAiPjx0aXRsZT5PbmUtc2Vjb25kIHRyYW5zZmVyIGNvbmZpcm1hdGlvbnMgYW5kIHJlcGxpY2EgcmVhZGluZXNzIGR1cmluZyB0aGUgV29ya2VyIHJlYm9vdDwvdGl0bGU+PHJlY3Qgd2lkdGg9Ijk2MCIgaGVpZ2h0PSIzODIiIHJ4PSIxMCIgZmlsbD0iI2Y0ZjhmYiIvPjx0ZXh0IHg9IjE4IiB5PSIyNSIgZm9udC13ZWlnaHQ9ImJvbGQiPkNvbmZpcm1lZCB0cmFuc2ZlcnMgLyBzZWNvbmQ8L3RleHQ+PHRleHQgeD0iOTMwIiB0ZXh0LWFuY2hvcj0iZW5kIiB5PSIyNSI+U2Vjb25kcyBmcm9tIHN0YXJ0IG9mIG1lYXN1cmVkIHRyYWZmaWM8L3RleHQ+PHJlY3QgeD0iMjMwLjc5OTk5OTk5OTk5OTk4IiB5PSI0OSIgd2lkdGg9IjUyNC40IiBoZWlnaHQ9IjE0MyIgZmlsbD0iI2ZiZTZjYiIvPjxwYXRoIGQ9Ik05NCAxOTJoODM2IiBzdHJva2U9IiNjYWQ2ZGYiLz48dGV4dCB4PSI4MCIgeT0iMTk3IiB0ZXh0LWFuY2hvcj0iZW5kIj4wPC90ZXh0PjxwYXRoIGQ9Ik05NCAxNTkuNWg4MzYiIHN0cm9rZT0iI2NhZDZkZiIvPjx0ZXh0IHg9IjgwIiB5PSIxNjQuNSIgdGV4dC1hbmNob3I9ImVuZCI+MjU8L3RleHQ+PHBhdGggZD0iTTk0IDEyN2g4MzYiIHN0cm9rZT0iI2NhZDZkZiIvPjx0ZXh0IHg9IjgwIiB5PSIxMzIiIHRleHQtYW5jaG9yPSJlbmQiPjUwPC90ZXh0PjxwYXRoIGQ9Ik05NCA5NC41aDgzNiIgc3Ryb2tlPSIjY2FkNmRmIi8+PHRleHQgeD0iODAiIHk9Ijk5LjUiIHRleHQtYW5jaG9yPSJlbmQiPjc1PC90ZXh0PjxwYXRoIGQ9Ik05NCA2Mmg4MzYiIHN0cm9rZT0iI2NhZDZkZiIvPjx0ZXh0IHg9IjgwIiB5PSI2NyIgdGV4dC1hbmNob3I9ImVuZCI+MTAwPC90ZXh0Pjxwb2x5bGluZSBwb2ludHM9Ijk3LjgsNjIuMCAxMDUuNCw2Mi4wIDExMy4wLDYyLjAgMTIwLjYsNjIuMCAxMjguMiw2Mi4wIDEzNS44LDYyLjAgMTQzLjQsNjIuMCAxNTEuMCw2Mi4wIDE1OC42LDYyLjAgMTY2LjIsNjIuMCAxNzMuOCw2Mi4wIDE4MS40LDYyLjAgMTg5LjAsNjIuMCAxOTYuNiw2Mi4wIDIwNC4yLDYyLjAgMjExLjgsNjIuMCAyMTkuNCw2Mi4wIDIyNy4wLDY0LjYgMjM0LjYsNjMuMyAyNDIuMiw1OS40IDI0OS44LDYwLjcgMjU3LjQsNjMuMyAyNjUuMCw2My4zIDI3Mi42LDU5LjQgMjgwLjIsNjQuNiAyODcuOCw2MC43IDI5NS40LDYwLjcgMzAzLjAsNjQuNiAzMTAuNiw2MC43IDMxOC4yLDYwLjcgMzI1LjgsNjQuNiAzMzMuNCw2MC43IDM0MS4wLDYwLjcgMzQ4LjYsNjQuNiAzNTYuMiw2MC43IDM2My44LDYwLjcgMzcxLjQsNjMuMyAzNzkuMCw2My4zIDM4Ni42LDU5LjQgMzk0LjIsNjIuMCA0MDEuOCw2Mi4wIDQwOS40LDYyLjAgNDE3LjAsNjIuMCA0MjQuNiw2Mi4wIDQzMi4yLDYyLjAgNDM5LjgsNjIuMCA0NDcuNCw2Mi4wIDQ1NS4wLDYyLjAgNDYyLjYsNjIuMCA0NzAuMiw2Mi4wIDQ3Ny44LDYyLjAgNDg1LjQsNjIuMCA0OTMuMCw2Mi4wIDUwMC42LDYyLjAgNTA4LjIsNjIuMCA1MTUuOCw2Mi4wIDUyMy40LDYyLjAgNTMxLjAsNjIuMCA1MzguNiw2Mi4wIDU0Ni4yLDYyLjAgNTUzLjgsNjIuMCA1NjEuNCw2Mi4wIDU2OS4wLDYyLjAgNTc2LjYsNjIuMCA1ODQuMiw2Mi4wIDU5MS44LDYyLjAgNTk5LjQsNjIuMCA2MDcuMCw2Mi4wIDYxNC42LDYyLjAgNjIyLjIsNjIuMCA2MjkuOCw2Mi4wIDYzNy40LDYyLjAgNjQ1LjAsNjIuMCA2NTIuNiw2Mi4wIDY2MC4yLDYyLjAgNjY3LjgsNjIuMCA2NzUuNCw2Mi4wIDY4My4wLDYyLjAgNjkwLjYsNjIuMCA2OTguMiw2Mi4wIDcwNS44LDYyLjAgNzEzLjQsNjIuMCA3MjEuMCw2Mi4wIDcyOC42LDYyLjAgNzM2LjIsNjIuMCA3NDMuOCw2Mi4wIDc1MS40LDYyLjAgNzU5LjAsNjIuMCA3NjYuNiw2Mi4wIDc3NC4yLDYzLjMgNzgxLjgsNjIuMCA3ODkuNCw2MC43IDc5Ny4wLDYyLjAgODA0LjYsNjIuMCA4MTIuMiw2Mi4wIDgxOS44LDYyLjAgODI3LjQsNjIuMCA4MzUuMCw2Mi4wIDg0Mi42LDYyLjAgODUwLjIsNjIuMCA4NTcuOCw2Mi4wIDg2NS40LDYyLjAgODczLjAsNjIuMCA4ODAuNiw2Mi4wIDg4OC4yLDYyLjAgODk1LjgsNjIuMCA5MDMuNCw2Mi4wIDkxMS4wLDYyLjAgOTE4LjYsNjIuMCA5MjYuMiw2Mi4wIiBmaWxsPSJub25lIiBzdHJva2U9IiMyMjU1OGMiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHRleHQgeD0iOTQiIHk9IjIxNCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MTEwczwvdGV4dD48dGV4dCB4PSIyMDgiIHk9IjIxNCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MTI1czwvdGV4dD48dGV4dCB4PSIzOTgiIHk9IjIxNCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MTUwczwvdGV4dD48dGV4dCB4PSI1ODgiIHk9IjIxNCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MTc1czwvdGV4dD48dGV4dCB4PSI3NzAuNCIgeT0iMjE0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4xOTlzPC90ZXh0Pjx0ZXh0IHg9IjkzMCIgeT0iMjE0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4yMjBzPC90ZXh0Pjx0ZXh0IHg9IjgwIiB5PSIyNDUiIHRleHQtYW5jaG9yPSJlbmQiPlRhcmdldDwvdGV4dD48cGF0aCBkPSJNOTQgMjQwaDgzNiIgc3Ryb2tlPSIjMDQ4Njc0IiBzdHJva2Utd2lkdGg9IjE0Ii8+PHBhdGggZD0iTTIzMC43OTk5OTk5OTk5OTk5OCAyNDBINzU1LjE5OTk5OTk5OTk5OTkiIHN0cm9rZT0iI2NjNjUyYyIgc3Ryb2tlLXdpZHRoPSIxNCIvPjx0ZXh0IHg9IjgwIiB5PSIyNzQiIHRleHQtYW5jaG9yPSJlbmQiPlN1cnZpdm9yPC90ZXh0PjxwYXRoIGQ9Ik05NCAyNjloODM2IiBzdHJva2U9IiMwNDg2NzQiIHN0cm9rZS13aWR0aD0iMTQiLz48cGF0aCBkPSJNMjEwLjI3OTk5OTk5OTk5OTk3IDQ2VjI4NSIgc3Ryb2tlPSIjMTkzZjYwIiBzdHJva2UtZGFzaGFycmF5PSI1IDQiLz48dGV4dCB4PSIyMTAuMjc5OTk5OTk5OTk5OTciIHk9IjMwOCIgdGV4dC1hbmNob3I9InN0YXJ0Ij5SZWJvb3QgcmVxdWVzdGVkPC90ZXh0PjxwYXRoIGQ9Ik03NzAuNCA0NlYyODUiIHN0cm9rZT0iIzE5M2Y2MCIgc3Ryb2tlLWRhc2hhcnJheT0iNSA0Ii8+PHRleHQgeD0iNzcwLjQiIHk9IjMwOCIgdGV4dC1hbmNob3I9ImVuZCI+VHdvIGVuZHBvaW50cyByZWFkeTwvdGV4dD48dGV4dCB4PSI5NCIgeT0iMzUxIiBmaWxsPSIjMDQ3NjZlIj5HcmVlbjogSFRUUCAyMDA8L3RleHQ+PHRleHQgeD0iMzMwIiB5PSIzNTEiIGZpbGw9IiNhYjQ4MTUiPk9yYW5nZTogbm8gcmVhZGluZXNzIHJlc3BvbnNlPC90ZXh0Pjx0ZXh0IHg9IjkzMCIgeT0iMzUxIiB0ZXh0LWFuY2hvcj0iZW5kIj4xIHByb2JlIHBlciBzZWNvbmQgcGVyIFBvZDwvdGV4dD48L3N2Zz4=" alt="Confirmed transactions and direct Pod readiness during the Worker restart" /></p>
+<p>The service had <strong>one ready endpoint for 53 seconds</strong>. Full redundancy returned about <strong>73 seconds after the restart request</strong>. Client confirmations continued throughout. The longest gap between paced confirmations, including warm-up, was 94.351 ms. No measured second had fewer than 98 confirmations.</p>
+<h4 id="transaction-results">Transaction results</h4>
+<div class="data"><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th style="text-align: right;">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Planned / dispatched / confirmed</td>
+<td style="text-align: right;">60,000 / 60,000 / 60,000</td>
+</tr>
+<tr>
+<td>First-attempt successes</td>
+<td style="text-align: right;">59,980 (99.9667%)</td>
+</tr>
+<tr>
+<td>Additional HTTP attempts</td>
+<td style="text-align: right;">22</td>
+</tr>
+<tr>
+<td>Timeouts across all attempts</td>
+<td style="text-align: right;">20 connection, 2 request</td>
+</tr>
+<tr>
+<td>Recovered logical transfers</td>
+<td style="text-align: right;">20 of 20</td>
+</tr>
+<tr>
+<td>Scheduled slots missed</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Unresolved or duplicate postings</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table></div>
+<div class="data"><table>
+<thead>
+<tr>
+<th>Elapsed seconds</th>
+<th style="text-align: right;">Confirmations in interval</th>
+<th style="text-align: right;">First failures by scheduled second</th>
+<th style="text-align: right;">Highest one-second P95 / P99 (ms)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–124</td>
+<td style="text-align: right;">12,500</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">6.521 / 26.642</td>
+</tr>
+<tr>
+<td>125–149</td>
+<td style="text-align: right;">2,500</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">5.346 / 1,553.878</td>
+</tr>
+<tr>
+<td>150–198</td>
+<td style="text-align: right;">4,900</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4.856 / 17.920</td>
+</tr>
+<tr>
+<td>199–599</td>
+<td style="text-align: right;">40,100</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">17.178 / 320.770</td>
+</tr>
+</tbody>
+</table></div>
+<p>The chart counts confirmations as they arrived. The percentiles group requests by scheduled second and include retries through final confirmation. During failover, the P99 spike shows the cost paid by a small number of clients even while throughput stayed near 100/s. The audit includes the 3,000 warm-up transfers. An independent database check after cleanup returned zero test accounts and zero transaction details.</p>
+<p><a href="evidence/resilience/node.txt">Client trace</a> · <a href="evidence/resilience/node-seconds.csv">Per-second results</a> · <a href="evidence/resilience/node-boots.txt">Boot ID comparisons</a> · <a href="evidence/resilience/node-events.txt">Node events</a> · <a href="evidence/resilience/node-pod-events.txt">Pod events</a> · <a href="evidence/resilience/node-pods.json">Replica status</a> · <a href="evidence/resilience/node-endpoints.txt">Endpoint watch</a> · <a href="evidence/resilience/node-counts.txt">Cleanup check</a></p>
+</details>
+<h2 id="transaction-and-dependency-failures">Transaction and dependency failures</h2>
+<p>After lock retries expired, both balances remained unchanged. Reusing the original ID after releasing the lock succeeded. During Redis interruption, the transfer posted once and a replay returned the same receipt.</p>
+<details>
+<summary>Lock conflicts, timeouts and replay · R1</summary>
+<h3 id="r1-retry-and-transaction-interruption">R1 · Retry and transaction interruption</h3>
+<div class="data"><table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Injection</th>
+<th>Observed result</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Transient lock contention</td>
+<td>Hold the payer row until the application retry counter increments, then release it</td>
+<td>One retry, success code 0000, one posting</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>Retry exhaustion</td>
+<td>Retain the row lock across all three attempts</td>
+<td>Two retries, HTTP 503 with code 9001. Neither account changed and no detail row existed. After release, the same request succeeded on the other replica</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>Lost client acknowledgement</td>
+<td>Impose a 250 ms client deadline while the payer row is locked</td>
+<td>At timeout there was no committed row. After unlocking, the original transaction committed before resubmission. The other replica returned an identical receipt for the same ID</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>Conflicting request</td>
+<td>Change the amount from 1.00 to 2.00 while retaining the ID</td>
+<td>HTTP 409 with code 1003. Original posting preserved</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>Concurrent duplicate delivery</td>
+<td>Release 16 callers together, eight per replica, using one transfer ID</td>
+<td>16 identical successful receipts and one database posting</td>
+<td>Pass</td>
+</tr>
+</tbody>
+</table></div>
+<p>The lock test measured the change in the selected replica's Micrometer retry counter. The timeout test checked committed state through a separate database connection, then queried the stored receipt before replay. It compared the full receipt, including timestamps.</p>
+</details>
+<details>
+<summary>Redis outage and recovery · R3</summary>
+<h3 id="r3-redis-disconnection-and-recovery">R3 · Redis disconnection and recovery</h3>
+<p>We disconnected one test Pod from Redis and blocked reconnection. The probe called the application services directly. Redis remained available to other clients.</p>
+<div class="data"><table>
+<thead>
+<tr>
+<th>UTC</th>
+<th>Observation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>11:49:19.436</td>
+<td>The payer summary was present in Redis at CNY 100.00.</td>
+</tr>
+<tr>
+<td>11:49:20.068</td>
+<td>With Redis unreachable, a CNY 1.00 transfer committed. The payer balance and both summaries read CNY 99.00 and 101.00 as appropriate.</td>
+</tr>
+<tr>
+<td>11:49:28.723</td>
+<td>The proxy had blocked Redis for 6.782 s, exceeding the five-second TTL. Connectivity returned 2.308 s after reopening. The expired key was absent, then a fresh summary populated it with CNY 99.00.</td>
+</tr>
+<tr>
+<td>11:49:28.796</td>
+<td>Repeating the original request returned the identical receipt. The audit found exactly one posting.</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h2 id="financial-reconciliation">Financial reconciliation</h2>
+<p>All five fault scenarios reconciled. The audit also includes the separate <a href="functional-and-coverage.html#concurrent-debit-test">concurrent debit test</a> recorded as R4.</p>
+<details>
+<summary>Test conditions, batch totals and evidence</summary>
+<h3 id="test-conditions">Test conditions</h3>
+<p>R1 and R2 ran on two replicas on separate workers. Each test started with CNY 640,000 across 64 accounts.</p>
+<p>The pass criteria were a replacement reaching Ready, a confirmed result for each logical transfer, at most one posting per transaction ID, unchanged balances when retries were exhausted, and agreement between expected and persisted account balances. All observations below use UTC.</p>
+<h3 id="ledger-reconciliation">Ledger reconciliation</h3>
+<div class="data"><table>
+<thead>
+<tr>
+<th>Batch</th>
+<th style="text-align: right;">Posted</th>
+<th style="text-align: right;">Opening CNY</th>
+<th style="text-align: right;">Closing CNY</th>
+<th style="text-align: right;">Difference</th>
+<th style="text-align: right;">Unresolved</th>
+<th style="text-align: right;">Account mismatches</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Retry and replay</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">640,000.00</td>
+<td style="text-align: right;">640,000.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Pod replacement</td>
+<td style="text-align: right;">2,533</td>
+<td style="text-align: right;">640,000.00</td>
+<td style="text-align: right;">640,000.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Redis interruption</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">200.00</td>
+<td style="text-align: right;">200.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Balance exhaustion</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">100,100.00</td>
+<td style="text-align: right;">100,100.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>JVM termination</td>
+<td style="text-align: right;">41,936</td>
+<td style="text-align: right;">1,000,000,000.00</td>
+<td style="text-align: right;">1,000,000,000.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Worker reboot</td>
+<td style="text-align: right;">63,000</td>
+<td style="text-align: right;">1,000,000,000.00</td>
+<td style="text-align: right;">1,000,000,000.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>The audit checked transaction IDs, payer, beneficiary, amount, currency and outcome, then reconstructed the expected balance of every account. All six batches had zero invalid details and zero negative balances. Scoped cleanup followed each passing audit.</p>
+<h3 id="evidence">Evidence</h3>
+<p><a href="evidence/resilience/retry.txt">Retry observations</a> · <a href="evidence/resilience/traffic.txt">Traffic progress</a> · <a href="evidence/resilience/pods.txt">Kubernetes timestamps</a> · <a href="evidence/resilience/database.txt">Final SQL counts</a> · <a href="../../src/test/java/com/abcbank/transaction/performance/RecoveryProbe.java">Probe source</a> · <a href="../testing.md#performance-console">Execution instructions</a></p>
+<p><a href="evidence/resilience/redis.txt">Redis observations</a> · <a href="evidence/functional/race.txt">Concurrent debit audit</a> · <a href="evidence/resilience/final-counts.txt">Final test database counts</a></p>
+</details>
+</article></main>
+</body></html>

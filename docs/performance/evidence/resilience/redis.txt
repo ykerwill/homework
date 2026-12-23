@@ -1,0 +1,6 @@
+REDIS_TEST 2026-12-23T11:49:19.316723783Z PREPARE PTe6dde61a9a1b4351-
+REDIS_TEST 2026-12-23T11:49:19.436307530Z CACHED opening=100.00
+REDIS_TEST 2026-12-23T11:49:20.068401257Z OFFLINE committed=1 balance=99.00 summaries=99.00,101.00
+REDIS_TEST 2026-12-23T11:49:28.723373942Z RESTORED blockedMs=6782 reconnectMs=2308 cached=99.00 identicalReceipt=true
+REDIS_TEST 2026-12-23T11:49:28.796349525Z AUDIT {"opening":"200.00","closing":"200.00","difference":"0.00","posted":1,"rejected":0,"unresolved":0,"invalidDetails":0,"mismatches":0,"negatives":0,"passed":true}
+REDIS_TEST 2026-12-23T11:49:28.804376407Z PASS redis

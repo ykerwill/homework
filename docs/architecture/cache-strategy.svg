@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 626" width="1120" height="626" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif">
+<title id="title">Which reads use Redis?</title>
+<desc id="desc">Only account summaries may read Redis. A normal miss fills Redis from MySQL. On a Redis read error MySQL serves the request directly. Successful postings evict both keys.</desc>
+<defs>
+<marker id="a23588c" viewBox="0 0 10 10" markerWidth="8" markerHeight="8" refX="9" refY="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#23588c"/></marker>
+<marker id="a076b68" viewBox="0 0 10 10" markerWidth="8" markerHeight="8" refX="9" refY="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#076b68"/></marker>
+<marker id="a44617a" viewBox="0 0 10 10" markerWidth="8" markerHeight="8" refX="9" refY="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#44617a"/></marker>
+<marker id="a995212" viewBox="0 0 10 10" markerWidth="8" markerHeight="8" refX="9" refY="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#995212"/></marker>
+</defs>
+<rect x="1" y="1" width="1118" height="624" rx="16" fill="#ffffff" stroke="#c8d8e3" stroke-width="1.5"/>
+<rect x="28" y="24" width="52" height="38" rx="7" fill="#123450" stroke="#123450" stroke-width="1.5"/>
+<text x="54" y="50" font-size="20" fill="#ffffff" font-weight="700" text-anchor="middle">06</text>
+<text x="98" y="52" font-size="27" fill="#123450" font-weight="700" text-anchor="start">Which reads use Redis?</text>
+<path d="M28 82H1092" stroke="#c8d8e3" stroke-width="1.5" fill="none"/>
+<rect x="26" y="103" width="1068" height="135" rx="10" fill="#f5f8fb" stroke="#c8d8e3" stroke-width="1.5"/>
+<text x="46" y="152" font-size="21" fill="#123450" font-weight="700" text-anchor="start">Authoritative reads</text>
+<text x="46" y="182" font-size="17" fill="#44617a" font-weight="400" text-anchor="start">Balances and receipts</text>
+<rect x="312" y="128" width="308" height="84" rx="10" fill="#ecf3fc" stroke="#c8d8e3" stroke-width="1.5"/>
+<text x="466" y="166" font-size="21" fill="#23588c" font-weight="700" text-anchor="middle">MySQL primary</text>
+<text x="466" y="192" font-size="17" fill="#44617a" font-weight="400" text-anchor="middle">Read committed data</text>
+<path d="M260 170H312" stroke="#23588c" stroke-width="2" fill="none" marker-end="url(#a23588c)"/>
+<path d="M620 170H766" stroke="#23588c" stroke-width="2" fill="none" marker-end="url(#a23588c)"/>
+<rect x="766" y="128" width="300" height="84" rx="10" fill="#ffffff" stroke="#c8d8e3" stroke-width="1.5"/>
+<text x="916" y="166" font-size="21" fill="#173b57" font-weight="700" text-anchor="middle">HTTP response</text>
+<text x="916" y="192" font-size="17" fill="#44617a" font-weight="400" text-anchor="middle">Balance or stored outcome</text>
+<rect x="26" y="257" width="1068" height="177" rx="10" fill="#f5f8fb" stroke="#c8d8e3" stroke-width="1.5"/>
+<text x="46" y="319" font-size="21" fill="#123450" font-weight="700" text-anchor="start">Account summary</text>
+<text x="46" y="351" font-size="17" fill="#44617a" font-weight="400" text-anchor="start" font-family="Consolas, monospace">GET bal:{account_no}</text>
+<rect x="312" y="302" width="225" height="84" rx="10" fill="#e5f5f1" stroke="#c8d8e3" stroke-width="1.5"/>
+<text x="424.5" y="340" font-size="21" fill="#076b68" font-weight="700" text-anchor="middle">Redis lookup</text>
+<text x="424.5" y="366" font-size="17" fill="#44617a" font-weight="400" text-anchor="middle">Validate four fields</text>
+<path d="M260 344H312" stroke="#076b68" stroke-width="2" fill="none" marker-end="url(#a076b68)"/>
+<path d="M537 321H765" stroke="#076b68" stroke-width="2" fill="none" marker-end="url(#a076b68)"/>
+<text x="649" y="310" font-size="17" fill="#076b68" font-weight="700" text-anchor="middle">Valid hit</text>
+<rect x="766" y="281" width="300" height="63" rx="10" fill="#e5f5f1" stroke="#c8d8e3" stroke-width="1.5"/>
+<text x="916" y="320" font-size="19" fill="#076b68" font-weight="700" text-anchor="middle">Return cached summary</text>
+<path d="M537 377H765" stroke="#23588c" stroke-width="2" fill="none" marker-end="url(#a23588c)"/>
+<text x="648" y="365" font-size="17" fill="#23588c" font-weight="700" text-anchor="middle">Miss or invalid</text>
+<rect x="766" y="354" width="300" height="62" rx="10" fill="#ecf3fc" stroke="#c8d8e3" stroke-width="1.5"/>
+<text x="916" y="380" font-size="18" fill="#23588c" font-weight="700" text-anchor="middle">Read MySQL and fill</text>
+<text x="916" y="403" font-size="16" fill="#44617a" font-weight="400" text-anchor="middle">TTL 5 seconds</text>
+<text x="401" y="418" font-size="17" fill="#44617a" font-weight="400" text-anchor="middle">On a Redis read error, serve from MySQL and skip the fill.</text>
+<rect x="26" y="454" width="1068" height="135" rx="10" fill="#f5f8fb" stroke="#c8d8e3" stroke-width="1.5"/>
+<text x="46" y="503" font-size="21" fill="#123450" font-weight="700" text-anchor="start">Successful posting</text>
+<text x="46" y="533" font-size="17" fill="#44617a" font-weight="400" text-anchor="start">After commit</text>
+<rect x="312" y="479" width="308" height="84" rx="10" fill="#e5f5f1" stroke="#c8d8e3" stroke-width="1.5"/>
+<text x="466" y="517" font-size="21" fill="#076b68" font-weight="700" text-anchor="middle">Delete both keys</text>
+<text x="466" y="543" font-size="17" fill="#44617a" font-weight="400" text-anchor="middle">Best effort</text>
+<path d="M260 521H312" stroke="#076b68" stroke-width="2" fill="none" marker-end="url(#a076b68)"/>
+<path d="M620 521H766" stroke="#076b68" stroke-width="2" fill="none" marker-end="url(#a076b68)"/>
+<rect x="766" y="479" width="300" height="84" rx="10" fill="#ffffff" stroke="#c8d8e3" stroke-width="1.5"/>
+<text x="916" y="517" font-size="21" fill="#173b57" font-weight="700" text-anchor="middle">Return receipt</text>
+<text x="916" y="543" font-size="17" fill="#44617a" font-weight="400" text-anchor="middle">MySQL outcome stands</text>
+</svg>

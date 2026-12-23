@@ -1,0 +1,5 @@
+2026-12-23T10:32:26.969557141Z START race PT08866386e3bf485d-
+2026-12-23T10:32:27.201587116Z RELEASE clients=1000 replicas=2
+2026-12-23T10:32:31.934981247Z RACE posted=100 insufficient=900 payerClosing=0.00 clientRetries=0
+2026-12-23T10:32:32.071807829Z AUDIT {"opening":"100100.00","closing":"100100.00","difference":"0.00","posted":100,"rejected":900,"unresolved":0,"invalidDetails":0,"mismatches":0,"negatives":0,"passed":true}
+2026-12-23T10:32:32.089758742Z PASS race

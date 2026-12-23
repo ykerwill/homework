@@ -1,0 +1,17 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: transaction-service
+spec:
+  selector:
+    matchLabels:
+      app: transaction-service
+  podMetricsEndpoints:
+    - port: http
+      path: /actuator/prometheus
+      interval: 30s
+      scrapeTimeout: 5s
+      metricRelabelings:
+        - action: keep
+          sourceLabels: [__name__]
+          regex: 'bank_transfer_(responses|retries)_total|jvm_memory_(used|max)_bytes|jvm_gc_pause_seconds_(count|sum|max)|process_cpu_usage|hikaricp_connections_(active|idle|pending|max|timeout_total)|http_server_requests_seconds_(count|sum|max)'

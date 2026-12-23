@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" width="1120" height="620" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif">
+<title id="title">Request paths and data ownership</title>
+<desc id="desc">Internal clients address one stateless service. Only MySQL commits transfers. Redis serves summaries. The runner also seeds and reconciles test accounts.</desc>
+<defs>
+<marker id="a23588c" viewBox="0 0 10 10" markerWidth="8" markerHeight="8" refX="9" refY="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#23588c"/></marker>
+<marker id="a076b68" viewBox="0 0 10 10" markerWidth="8" markerHeight="8" refX="9" refY="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#076b68"/></marker>
+<marker id="a44617a" viewBox="0 0 10 10" markerWidth="8" markerHeight="8" refX="9" refY="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#44617a"/></marker>
+<marker id="a995212" viewBox="0 0 10 10" markerWidth="8" markerHeight="8" refX="9" refY="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#995212"/></marker>
+</defs>
+<rect x="1" y="1" width="1118" height="618" rx="16" fill="#ffffff" stroke="#c8d8e3" stroke-width="1.5"/>
+<rect x="28" y="24" width="52" height="38" rx="7" fill="#123450" stroke="#123450" stroke-width="1.5"/>
+<text x="54" y="50" font-size="20" fill="#ffffff" font-weight="700" text-anchor="middle">01</text>
+<text x="98" y="52" font-size="27" fill="#123450" font-weight="700" text-anchor="start">Request paths and data ownership</text>
+<path d="M28 82H1092" stroke="#c8d8e3" stroke-width="1.5" fill="none"/>
+<g id="clients">
+<text x="30" y="120" font-size="16" fill="#44617a" font-weight="700" text-anchor="start">CALLERS</text>
+<rect x="28" y="154" width="241" height="84" rx="10" fill="#ffffff" stroke="#c8d8e3" stroke-width="1.5"/>
+<text x="148.5" y="192" font-size="21" fill="#173b57" font-weight="700" text-anchor="middle">API client</text>
+<text x="148.5" y="218" font-size="17" fill="#44617a" font-weight="400" text-anchor="middle">Private access</text>
+<rect x="28" y="312" width="241" height="84" rx="10" fill="#ecf3fc" stroke="#c8d8e3" stroke-width="1.5"/>
+<text x="148.5" y="350" font-size="21" fill="#23588c" font-weight="700" text-anchor="middle">Test runner</text>
+<text x="148.5" y="376" font-size="17" fill="#44617a" font-weight="400" text-anchor="middle">Synthetic transfers</text>
+<path d="M269 196H361" stroke="#23588c" stroke-width="2" fill="none" marker-end="url(#a23588c)"/>
+<path d="M269 354H308V218H361" stroke="#23588c" stroke-width="2" fill="none" marker-end="url(#a23588c)"/>
+<text x="311" y="180" font-size="16" fill="#23588c" font-weight="700" text-anchor="middle">HTTP</text>
+</g>
+<g id="application">
+<rect x="362" y="110" width="382" height="386" rx="10" fill="#f5f8fb" stroke="#c8d8e3" stroke-width="1.5"/>
+<text x="388" y="143" font-size="16" fill="#44617a" font-weight="700" text-anchor="start">TRANSACTION SERVICE</text>
+<rect x="385" y="163" width="336" height="84" rx="10" fill="#123450" stroke="#c8d8e3" stroke-width="1.5"/>
+<text x="553" y="201" font-size="21" fill="#ffffff" font-weight="700" text-anchor="middle">Spring MVC</text>
+<text x="553" y="227" font-size="17" fill="#ffffff" font-weight="400" text-anchor="middle">ClusterIP  /  port 8080</text>
+<path d="M553 247V278" stroke="#23588c" stroke-width="2" fill="none" marker-end="url(#a23588c)"/>
+<rect x="385" y="279" width="336" height="84" rx="10" fill="#ecf3fc" stroke="#c8d8e3" stroke-width="1.5"/>
+<text x="553" y="317" font-size="21" fill="#23588c" font-weight="700" text-anchor="middle">Transfer processing</text>
+<text x="553" y="343" font-size="17" fill="#44617a" font-weight="400" text-anchor="middle">Lock, post and read receipts</text>
+<rect x="385" y="390" width="336" height="84" rx="10" fill="#e5f5f1" stroke="#c8d8e3" stroke-width="1.5"/>
+<text x="553" y="428" font-size="21" fill="#076b68" font-weight="700" text-anchor="middle">Account queries</text>
+<text x="553" y="454" font-size="17" fill="#44617a" font-weight="400" text-anchor="middle">Balance and summary</text>
+<path d="M385 205H373V432H385" stroke="#23588c" stroke-width="2" fill="none" marker-end="url(#a23588c)"/>
+</g>
+<g id="stores">
+<text x="847" y="120" font-size="16" fill="#44617a" font-weight="700" text-anchor="start">MANAGED STORES</text>
+<rect x="843" y="235" width="248" height="84" rx="10" fill="#ecf3fc" stroke="#c8d8e3" stroke-width="1.5"/>
+<text x="967" y="273" font-size="21" fill="#23588c" font-weight="700" text-anchor="middle">RDS MySQL</text>
+<text x="967" y="299" font-size="17" fill="#44617a" font-weight="400" text-anchor="middle">Balances and details</text>
+<rect x="843" y="391" width="248" height="84" rx="10" fill="#e5f5f1" stroke="#c8d8e3" stroke-width="1.5"/>
+<text x="967" y="429" font-size="21" fill="#076b68" font-weight="700" text-anchor="middle">Tair Redis</text>
+<text x="967" y="455" font-size="17" fill="#44617a" font-weight="400" text-anchor="middle">Summary  /  5 s TTL</text>
+<path d="M721 306H775V258H843" stroke="#23588c" stroke-width="2" fill="none" marker-end="url(#a23588c)"/>
+<path d="M721 414H792V299H843" stroke="#23588c" stroke-width="2" fill="none" marker-end="url(#a23588c)"/>
+<path d="M721 453H843" stroke="#076b68" stroke-width="2" fill="none" marker-end="url(#a076b68)"/>
+<path d="M721 342H825V412H843" stroke="#076b68" stroke-width="2" fill="none" stroke-dasharray="7 5" marker-end="url(#a076b68)"/>
+<text x="783" y="485" font-size="16" fill="#076b68" font-weight="700" text-anchor="middle">Read or fill</text>
+</g>
+<g id="fixture">
+<path d="M148 396V523H1103V277H1091" stroke="#995212" stroke-width="2" fill="none" stroke-dasharray="7 5" marker-end="url(#a995212)"/>
+<text x="562" y="548" font-size="17" fill="#995212" font-weight="600" text-anchor="middle">The test runner seeds accounts, reconciles postings and removes batch data.</text>
+</g>
+<path d="M42 584h48" stroke="#23588c" stroke-width="2" fill="none" marker-end="url(#a23588c)"/>
+<text x="103" y="590" font-size="17" fill="#173b57" font-weight="400" text-anchor="start">HTTP or SQL</text>
+<path d="M302 584h48" stroke="#076b68" stroke-width="2" fill="none" marker-end="url(#a076b68)"/>
+<text x="363" y="590" font-size="17" fill="#173b57" font-weight="400" text-anchor="start">Summary cache</text>
+<path d="M587 584h48" stroke="#076b68" stroke-width="2" fill="none" stroke-dasharray="7 5" marker-end="url(#a076b68)"/>
+<text x="648" y="590" font-size="17" fill="#173b57" font-weight="400" text-anchor="start">Invalidate both keys after commit</text>
+</svg>

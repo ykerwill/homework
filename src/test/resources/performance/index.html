@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>交易压测台 · ABC Bank</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/console.css">
+  <script defer src="/console.js"></script>
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="brand" viewBox="0 0 36 36"><path fill="currentColor" d="M2 28 15 5h6L8 28zm10 0L23 9l4 7-7 12z"/><path fill="#37cfb4" d="m23 28 6-10 6 10z"/></symbol>
+  <symbol id="out" viewBox="0 0 24 24"><path d="M10 4H4v16h6m5-13 5 5-5 5M8 12h12"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+  <symbol id="tune" viewBox="0 0 24 24"><path d="M3 7h4m5 0h9M3 17h10m5 0h3"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4v16l14-8z"/></symbol>
+  <symbol id="audit" viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 9h8m-8 5 3 2 5-5"/></symbol>
+</svg>
+<main id="login" hidden>
+  <div class="loginCard">
+    <section class="splash">
+      <div class="brand"><svg><use href="#brand"/></svg>ABC Bank</div>
+      <div><small>TRANSACTION LAB</small><h1>交易压测台</h1><p>模拟并发交易，监测性能与资金一致性。</p></div>
+      <svg id="waves" viewBox="0 0 500 210" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <span class="stamp">LOCAL &nbsp; / &nbsp; SANDBOX</span>
+    </section>
+    <form id="signIn">
+      <h2>登录控制台</h2><p>仅用于本机模拟账户测试</p>
+      <label>用户名<input name="user" value="tester" autocomplete="username" required></label>
+      <label>密码<input type="password" name="password" placeholder="请输入密码" autocomplete="current-password" required></label>
+      <div id="loginError" role="alert"></div>
+      <button class="primary">登录 <span>→</span></button>
+    </form>
+  </div>
+</main>
+<div id="app" hidden>
+<header><nav>
+  <div class="brand"><svg><use href="#brand"/></svg>ABC Bank</div><i></i><strong>交易压测台</strong>
+  <span class="spacer"></span><span class="local"><b></b>本机测试环境</span><i></i>
+  <span class="avatar">T</span><span>tester</span><button class="icon" id="logout" title="退出登录" aria-label="退出登录"><svg><use href="#out"/></svg></button>
+</nav></header>
+<main class="page">
+  <div class="title">
+    <div><h1>性能测试</h1><p id="target">transaction-service &nbsp; / &nbsp; core_banking_test</p></div>
+    <span class="spacer"></span><span id="phase" class="pill" role="status">就绪</span>
+    <button id="export" disabled><svg><use href="#download"/></svg>导出报告</button>
+  </div>
+  <div id="notice" role="status" hidden></div>
+  <div class="layout">
+    <form class="panel settings" id="controls">
+      <div class="line"><svg><use href="#tune"/></svg><h2>测试配置</h2><span class="spacer"></span><button type="reset" id="reset">重置</button></div>
+      <fieldset id="fields">
+        <label>测试场景<select name="scenario">
+          <option value="transfer">账户转账</option><option value="debit">同一账户并发扣款</option>
+          <option value="balance">实时余额查询</option><option value="summary">账户概览 · Redis</option>
+          <option value="receipt">交易回执查询</option><option value="mixed">混合读写 · 各 50%</option>
+        </select></label>
+        <div class="modes"><label><input type="radio" name="mode" value="users" checked><span>固定并发</span></label><label><input type="radio" name="mode" value="rate"><span>固定速率</span></label></div>
+        <div class="pairs">
+          <label><span id="userLabel">并发用户</span><input name="users" type="number" min="1" max="300" required value="20"></label>
+          <label>持续时间<div class="unit"><input name="seconds" type="number" min="1" max="300" required value="30"><span>秒</span></div></label>
+          <label id="sleepField">请求间隔<div class="unit"><input name="sleepMs" type="number" min="0" max="5000" required value="50"><span>ms</span></div></label>
+          <label id="rateField" hidden>目标速率<div class="unit"><input name="rate" type="number" min="1" max="5000" required value="100"><span>RPS</span></div></label>
+          <label>预热时间<div class="unit"><input name="warmup" type="number" min="0" max="60" value="3" required><span>秒</span></div></label>
+          <label>账户数量<input name="accounts" type="number" min="2" max="10000" required value="1000"></label>
+          <label id="amountField">每笔金额<div class="unit"><input name="amount" inputmode="decimal" pattern="[0-9]{1,9}([.][0-9]{1,2})?" required value="1.00"><span>元</span></div></label>
+        </div>
+        <details><summary>高级设置</summary>
+          <div class="pairs">
+            <label id="rampField">逐步升压<div class="unit"><input name="ramp" type="number" min="0" max="60" required value="0"><span>秒</span></div></label>
+            <label>随机种子<input name="seed" type="number" min="0" max="99999999" required value="42"></label>
+            <label id="hotField">集中收款比例<div class="unit"><input name="hot" type="number" min="0" max="100" required value="0"><span>%</span></div></label>
+            <label id="repeatField">重放比例<div class="unit"><input name="repeats" type="number" min="0" max="50" required value="0"><span>%</span></div></label>
+            <label class="wide">单户期初余额<div class="unit"><input name="opening" inputmode="decimal" required value="100000.00" pattern="[0-9]{1,9}([.][0-9]{1,2})?"><span>元</span></div></label>
+          </div>
+        </details>
+      </fieldset>
+      <button id="start" class="primary"><svg><use href="#play"/></svg>开始测试</button>
+      <button id="stop" type="button" hidden>■ &nbsp; 停止测试</button>
+      <p class="help">自动准备测试账户，结束后逐户对账</p>
+    </form>
+    <div class="results">
+      <section class="metrics" id="metrics"></section>
+      <section class="panel graph">
+        <div class="line"><h2>实时吞吐量</h2><span class="spacer"></span><span class="legend"><b></b>请求 RPS</span><span class="legend green"><b></b>入账 TPS</span></div>
+        <div id="plot"></div>
+        <div class="line time"><span id="elapsed">00:00</span><progress id="progress" max="30" value="0"></progress><span id="duration">00:30</span></div>
+      </section>
+      <section class="panel counters"><div class="line"><h2>请求明细</h2><span class="spacer"></span><span id="percentiles"></span></div><div id="counts"></div></section>
+      <section class="panel audit">
+        <div class="line">
+          <svg><use href="#audit"/></svg>
+          <h2>账务核对</h2>
+          <span class="spacer"></span>
+          <span class="pill" id="auditResult">待核对</span>
+        </div>
+        <div id="ledger"></div>
+        <div id="auditDetail" hidden></div>
+      </section>
+    </div>
+  </div>
+  <footer><span>ABC Bank &nbsp; / &nbsp; Transaction Lab</span><span id="batch">JDK 21 · Virtual Threads</span></footer>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,95 @@
+[
+  {
+    "measuredAt": "2026-12-23T10:38:12.003403909Z",
+    "start": "2026-12-23T10:37:10.718394856Z",
+    "name": "endurance",
+    "run": {
+      "phase": "complete",
+      "batch": "PT3ebac504f8454046-",
+      "message": "",
+      "done": true,
+      "plan": {
+        "scenario": "mixed",
+        "users": 128,
+        "seconds": 3600,
+        "warmup": 60,
+        "ramp": 0,
+        "sleepMs": 0,
+        "rate": 50,
+        "accounts": 10000,
+        "opening": 100000,
+        "amount": 1,
+        "hot": 0,
+        "repeats": 0,
+        "seed": 42
+      },
+      "stats": {
+        "elapsed": 3600.000096026,
+        "requests": 179998,
+        "posted": 89999,
+        "reads": 89999,
+        "replays": 0,
+        "rejectedReplays": 0,
+        "rejected": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "conflicts": 0,
+        "dropped": 2,
+        "rps": 49.99944311076486,
+        "tps": 24.99972155538243,
+        "average": 2.851931804797831,
+        "p50": 3.655,
+        "p95": 4.835,
+        "p99": 11.719,
+        "max": 51.391,
+        "late": 2,
+        "busy": 0,
+        "endpoints": {
+          "balance": {
+            "requests": 44999,
+            "p50": 0.723,
+            "p95": 1.132,
+            "p99": 1.698
+          },
+          "summary": {
+            "requests": 45000,
+            "p50": 1.195,
+            "p95": 1.873,
+            "p99": 6.839
+          },
+          "transfer": {
+            "requests": 89999,
+            "p50": 4.275,
+            "p95": 5.175,
+            "p99": 19.599
+          }
+        },
+        "scheduled": {
+          "requests": 179998,
+          "p50": 3.759,
+          "p95": 4.959,
+          "p99": 11.903
+        },
+        "dispatch": {
+          "requests": 179998,
+          "p50": 0.094,
+          "p95": 0.125,
+          "p99": 0.148
+        }
+      },
+      "audit": {
+        "opening": "1000000000.00",
+        "closing": "1000000000.00",
+        "difference": "0.00",
+        "posted": 89999,
+        "rejected": 0,
+        "unresolved": 0,
+        "invalidDetails": 0,
+        "mismatches": 0,
+        "negatives": 0,
+        "passed": true
+      }
+    },
+    "end": "2026-12-23T11:43:12.569292924Z"
+  }
+]

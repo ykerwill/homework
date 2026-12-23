@@ -1,0 +1,5 @@
+**
+!target/transaction-service-*.jar
+!target/test-classes/com/abcbank/transaction/performance/*.class
+target/test-classes/com/abcbank/transaction/performance/*Test.class
+!target/test-classes/performance/*
